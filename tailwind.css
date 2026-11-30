@@ -21,6 +21,10 @@
 @source "./theme/single-balt_policy.php";
 @source "./theme/taxonomy-balt_policy_category.php";
 @source "./theme/js/live-search.js";
+@source "./theme/template-parts/content";
+@source "./theme/*.php";
+@source "./theme/inc/accordion.php";
+@source "./javascript/accordion-editor.js";
 
 @import "./tailwind/tailwind-theme.css";
 

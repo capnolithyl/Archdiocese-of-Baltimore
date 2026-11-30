@@ -48,7 +48,7 @@
 	@apply [outline:2px_solid_var(--wp--preset--color--primary,_#002d62)] outline-offset-[3px];
 }
 .balt-accordion-section .wp-block-accordion-heading__toggle-icon {
-	@apply inline-flex flex-[0_0_18px] w-[18px] h-[18px] items-center justify-center text-[0] text-primary;
+	@apply inline-flex flex-[0_0_18px] w-[18px] h-[18px] items-center justify-center text-[0px] text-primary;
 	transition: transform 260ms ease;
 }
 .balt-accordion-section .wp-block-accordion-heading__toggle-icon > * {

@@ -21,7 +21,7 @@ for (const style of ['balt-eyebrow', 'balt-lead']) {
 	assert.ok(pattern.includes('is-style-' + style));
 	assert.ok(css.includes('p.is-style-' + style));
 }
-for (const token of ['aspect-ratio: 4 / 3', '5rem', '6rem', '3rem', 'min-height: 48px', 'has-media-on-the-right', 'is-stacked-on-mobile', 'prefers-reduced-motion', 'is-style-outline', 'is-image-fill-element']) {
+for (const token of ['aspect-[4/3]', '5rem', '6rem', '3rem', 'min-h-[48px]', 'has-media-on-the-right', 'is-stacked-on-mobile', 'prefers-reduced-motion', 'is-style-outline', 'is-image-fill-element']) {
 	assert.ok(css.includes(token), 'Missing design or native-control safeguard: ' + token);
 }
 for (const path of ['theme/style.css','theme/style-editor.css']) {

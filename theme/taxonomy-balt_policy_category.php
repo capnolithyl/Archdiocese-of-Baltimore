@@ -16,14 +16,14 @@ wp_enqueue_script( 'balt-policy-filter', get_template_directory_uri() . '/assets
 			<?php endif; ?>
 			<?php get_template_part( 'template-parts/components/policy-filter', null, array( 'placeholder' => sprintf( __( 'Search %s...', 'baltimore' ), $term->name ) ) ); ?>
 		</div>
-		<div class="balt-policy-groups mt-5 grid grid-cols-1 gap-x-8 sm:mt-8 sm:grid-cols-2 min-[992px]:grid-cols-3 min-[992px]:gap-x-12">
+		<div class="balt-policy-groups mt-5 grid grid-cols-1 gap-x-8 sm:mt-8 sm:grid-cols-2 desktop:grid-cols-3 desktop:gap-x-12">
 			<?php foreach ( $groups as $group ) : ?>
 				<section class="balt-policy-group min-w-0 border-t border-[#e5e7eb] py-6" data-policy-group>
-					<h2><a data-policy-item href="<?php echo esc_url( get_permalink( $group['parent'] ) ); ?>"><span class="balt-policy-star flex-[0_0_15px] text-center text-base leading-[20.625px] text-secondary" aria-hidden="true">★</span><span><?php echo esc_html( get_the_title( $group['parent'] ) ); ?></span></a></h2>
+					<h2 class="m-0 font-body text-[15px] font-bold leading-[20.625px]"><a class="flex items-start gap-3 text-primary no-underline wrap-anywhere" data-policy-item href="<?php echo esc_url( get_permalink( $group['parent'] ) ); ?>"><span class="balt-policy-star flex-[0_0_15px] text-center text-base leading-[20.625px] text-secondary" aria-hidden="true">★</span><span><?php echo esc_html( get_the_title( $group['parent'] ) ); ?></span></a></h2>
 					<?php if ( $group['children'] ) : ?>
-						<ul>
+						<ul class="m-0 list-none p-0">
 							<?php foreach ( $group['children'] as $child ) : ?>
-								<li data-policy-item><a href="<?php echo esc_url( get_permalink( $child ) ); ?>"><?php echo esc_html( get_the_title( $child ) ); ?></a></li>
+								<li class="mt-3 text-[15px] font-medium leading-[20.625px]" data-policy-item><a class="flex items-start gap-3 text-primary no-underline wrap-anywhere" href="<?php echo esc_url( get_permalink( $child ) ); ?>"><?php echo esc_html( get_the_title( $child ) ); ?></a></li>
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
