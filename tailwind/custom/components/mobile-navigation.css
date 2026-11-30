@@ -9,21 +9,9 @@
 	}
 
 	.balt-mobile-drawer {
-		position: fixed;
 		inset: var(--wp-admin-bar-height, 0px) 0 0 auto;
-		box-sizing: border-box;
-		width: min(400px, 100%);
 		height: calc(100vh - var(--wp-admin-bar-height, 0px));
 		height: calc(100dvh - var(--wp-admin-bar-height, 0px));
-		max-width: none;
-		max-height: none;
-		margin: 0;
-		padding: 0;
-		border: 0;
-		overflow: hidden;
-		background: #e4e4e4;
-		color: #1f2e44;
-		font-family: var(--font-body, sans-serif);
 	}
 
 	.balt-mobile-drawer::backdrop {
@@ -35,66 +23,13 @@
 		animation: balt-mobile-drawer-enter 260ms ease-out both;
 	}
 
-	.balt-mobile-drawer__shell {
-		display: flex;
-		width: 100%;
-		height: 100%;
-		min-height: 0;
-		flex-direction: column;
-	}
-
-	.balt-mobile-drawer__toolbar {
-		display: flex;
-		height: 72px;
-		flex: 0 0 72px;
-		align-items: center;
-		justify-content: flex-end;
-		padding: 0 16px;
-		border-bottom: 1px solid rgb(30 45 68 / 5%);
-	}
-
-	.balt-mobile-drawer__close {
-		display: flex;
-		width: 44px;
-		height: 44px;
-		align-items: center;
-		justify-content: center;
-		border: 0;
-		background: transparent;
-		color: #1f476e;
-		cursor: pointer;
-	}
-
-	.balt-mobile-drawer__viewport {
-		min-height: 0;
-		flex: 1 1 auto;
-		overflow: hidden;
-	}
-
 	/*
 	 * Each view takes exactly one drawer width. Avoid a 200%-wide flex track:
 	 * percentage flex bases can produce half-shifted panels and clipped links.
 	 */
-	.balt-mobile-drawer__track {
-		position: relative;
-		width: 100%;
-		height: 100%;
-		min-width: 0;
-	}
 
 	.balt-mobile-drawer__root,
 	.balt-mobile-drawer__detail {
-		position: absolute;
-		inset: 0;
-		box-sizing: border-box;
-		width: 100%;
-		min-width: 0;
-		height: 100%;
-		padding: 0 16px;
-		overflow-x: hidden;
-		overflow-y: auto;
-		overscroll-behavior: contain;
-		scrollbar-width: thin;
 		transform: translateX(0);
 		transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
 	}
@@ -258,42 +193,6 @@
 		transform: rotate(225deg);
 	}
 
-	.balt-mobile-drawer__detail-header {
-		display: grid;
-		grid-template-columns: max-content minmax(0, 1fr);
-		min-height: 64px;
-		align-items: center;
-		gap: 14px;
-		border-bottom: 1px solid #d7dade;
-	}
-
-	.balt-mobile-drawer__back {
-		display: inline-flex;
-		height: 44px;
-		align-items: center;
-		gap: 4px;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		color: #1d4974;
-		font-size: 14px;
-		font-weight: 500;
-		line-height: 24px;
-		cursor: pointer;
-	}
-
-	.balt-mobile-drawer__detail-title {
-		display: flex;
-		min-width: 0;
-		height: 44px;
-		align-items: center;
-		margin: 0;
-		color: #1f2e44;
-		font-size: 16px;
-		font-weight: 600;
-		line-height: 24px;
-	}
-
 	.balt-mobile-drawer__detail-menu li {
 		display: flex;
 		width: 100%;
@@ -311,63 +210,16 @@
 		text-decoration: none;
 	}
 
-
 	.balt-mobile-primary-menu a:hover,
 	.balt-mobile-utility-menu a:hover,
 	.balt-mobile-drawer__detail a:hover {
 		color: #c81f2b;
 	}
 
-	.balt-mobile-drawer__footer {
-		display: flex;
-		flex: 0 0 auto;
-		flex-direction: column;
-		gap: 8px;
-		padding: 10px 16px max(16px, env(safe-area-inset-bottom));
-		background: #e4e4e4;
-	}
-
-	.balt-mobile-drawer__actions {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 12px;
-	}
-
-	.balt-mobile-drawer__action {
-		display: flex;
-		min-height: 46px;
-		align-items: center;
-		justify-content: center;
-		padding: 8px;
-		border: 1.5px solid #163d6e;
-		border-radius: 999px;
-		background: transparent;
-		color: #163d6e;
-		font-family: inherit;
-		font-size: 14px;
-		font-weight: 600;
-		text-decoration: none;
-		cursor: pointer;
-	}
-
-	.balt-mobile-drawer__action--help {
+	.balt-mobile-drawer__action.balt-mobile-drawer__action--help {
 		border-color: #d21f2b;
 		background: #d21f2b;
 		color: #fff;
-	}
-
-	.balt-mobile-drawer__search {
-		display: flex;
-		width: 44px;
-		height: 44px;
-		align-items: center;
-		justify-content: center;
-		align-self: flex-end;
-		border: 0;
-		border-radius: 50%;
-		background: #dfe2e5;
-		color: #203f64;
-		cursor: pointer;
 	}
 
 	.balt-mobile-drawer :focus-visible {
