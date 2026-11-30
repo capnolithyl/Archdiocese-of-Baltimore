@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			get_template_part( 'template-parts/layout/section-navigation', null, array( 'post_id' => get_the_ID() ) );
 			?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'balt-interior-page__article' ); ?>>
-				<div <?php balt_content_class( 'entry-content balt-interior-page__content' ); ?>>
+				<div <?php balt_content_class( 'entry-content balt-interior-page__content mt-0' ); ?>>
 					<?php
 					the_content();
 					wp_link_pages(

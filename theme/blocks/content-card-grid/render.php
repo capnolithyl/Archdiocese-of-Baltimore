@@ -61,7 +61,7 @@ if ( 'directory' === get_field( 'style' ) ) {
 						<div class="balt-card-directory__search focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary box-border flex min-h-[43px] w-full items-center gap-2.5 rounded-sm border border-[#e5e7eb] bg-white px-4 py-2.5 text-[#6b6b7b] sm:w-[min(100%,320px)]" data-card-search<?php if ( ! $preview ) : ?> hidden<?php endif; ?>>
 							<label class="sr-only" for="<?php echo esc_attr( $search_id ); ?>"><?php esc_html_e( 'Filter displayed cards', 'baltimore' ); ?></label>
 							<span class="balt-card-directory__search-icon size-[14px] flex-[0_0_14px] bg-current" aria-hidden="true"></span>
-							<input class="min-w-0 w-full flex-[1_1_0] border-0 bg-transparent p-0 font-inherit text-sm leading-[21px] text-foreground outline-none placeholder:text-[#6b6b7b] placeholder:opacity-100" type="search" id="<?php echo esc_attr( $search_id ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" autocomplete="off"<?php if ( $preview ) : ?> disabled<?php endif; ?>>
+							<input class="min-w-0 w-full flex-[1_1_0] border-0 bg-transparent p-0 [font-family:inherit] [font-weight:inherit] text-sm leading-[21px] text-foreground outline-none placeholder:text-[#6b6b7b] placeholder:opacity-100" type="search" id="<?php echo esc_attr( $search_id ); ?>" placeholder="<?php echo esc_attr( $placeholder ); ?>" autocomplete="off"<?php if ( $preview ) : ?> disabled<?php endif; ?>>
 						</div>
 					<?php endif; ?>
 				</header>
