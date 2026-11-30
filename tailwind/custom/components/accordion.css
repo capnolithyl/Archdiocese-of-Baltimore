@@ -2,26 +2,8 @@
  * Figma 320:2598, native core/accordion and nested blocks.
  * The original block markup, alignment anchors and Interactivity API stay intact.
  */
-.balt-accordion-section {
-	@apply [background:#f5f3ee] py-[clamp(3rem,_5.62vw,_6rem)] box-border;
-}
 .entry-content > .balt-accordion-section {
 	@apply [margin-block-start:0];
-}
-.balt-accordion-section__inner {
-	@apply box-border max-w-[900px] w-full px-[clamp(1.25rem,_3vw,_2.5rem)] mx-auto;
-}
-.balt-accordion-section__header {
-	@apply text-center [margin:0_0_48px];
-}
-.balt-accordion-section__header--left {
-	@apply text-left;
-}
-.balt-accordion-section .balt-accordion-section__eyebrow {
-	@apply m-0 font-body text-[14px] font-bold leading-[20px] tracking-[3px] uppercase text-tertiary;
-}
-.balt-accordion-section .balt-accordion-section__heading {
-	@apply m-0 font-heading text-[clamp(2rem,_3vw,_2.5rem)] font-extrabold leading-[1.5] text-foreground text-balance;
 }
 .balt-accordion-section__eyebrow + .balt-accordion-section__heading {
 	@apply mt-[12px];

@@ -19,16 +19,6 @@
 	@apply bg-primary shadow-lg;
 }
 
-.site-header__utility {
-	@apply h-[36px];
-	transition: height 200ms ease;
-}
-
-.site-header__main,
-.site-header__logo {
-	transition: height 200ms ease, padding 200ms ease, max-width 200ms ease;
-}
-
 .site-header[data-compact="true"] .site-header__utility {
 	@apply h-[28px];
 }
@@ -58,10 +48,6 @@
  * One-level utility navigation dropdown: navy panel, readable white links.
  * Keep this layer above the main header to prevent covering the submenu.
  */
-.site-header__utility {
-	@apply relative z-[30] overflow-visible;
-}
-
 .site-header__utility-menu > li {
 	@apply relative flex h-full items-center;
 }

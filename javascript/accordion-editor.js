@@ -15,9 +15,9 @@ wp.hooks.addFilter('editor.BlockEdit', 'baltimore/accordion-section', (BlockEdit
 		const heading = attributes.baltHeading || '';
 		const alignment = attributes.baltHeadingAlignment || 'default';
 		const header = eyebrow.trim() || heading.trim()
-			? el('header', { className: 'balt-accordion-section__header' + (alignment === 'left' ? ' balt-accordion-section__header--left' : '') },
-				eyebrow.trim() && el('p', { className: 'balt-accordion-section__eyebrow' }, eyebrow),
-				heading.trim() && el('h2', { className: 'balt-accordion-section__heading' }, heading))
+			? el('header', { className: 'balt-accordion-section__header m-0 mb-12' + (alignment === 'left' ? ' balt-accordion-section__header--left text-left' : ' text-center') },
+				eyebrow.trim() && el('p', { className: 'balt-accordion-section__eyebrow m-0 font-body text-sm font-bold leading-5 tracking-[3px] uppercase text-tertiary' }, eyebrow),
+				heading.trim() && el('h2', { className: 'balt-accordion-section__heading m-0 font-heading text-[clamp(2rem,3vw,2.5rem)] font-extrabold leading-[1.5] text-foreground text-balance' }, heading))
 			: null;
 		return el(Fragment, null,
 			isSelected && el(InspectorControls, null,
@@ -42,8 +42,8 @@ wp.hooks.addFilter('editor.BlockEdit', 'baltimore/accordion-section', (BlockEdit
 						],
 						onChange: (value) => setAttributes({ baltHeadingAlignment: value }),
 					}))),
-			el('div', { className: 'balt-accordion-section balt-accordion-section--editor' },
-				el('div', { className: 'balt-accordion-section__inner' }, header, el(BlockEdit, props)))
+			el('div', { className: 'balt-accordion-section balt-accordion-section--editor box-border bg-[#f5f3ee] py-[clamp(3rem,5.62vw,6rem)]' },
+				el('div', { className: 'balt-accordion-section__inner box-border mx-auto w-full max-w-[900px] px-[clamp(1.25rem,3vw,2.5rem)]' }, header, el(BlockEdit, props)))
 		);
 	};
 });
