@@ -1,64 +1,55 @@
 /* Policy category and detail layouts (Figma 357:8327, 357:5230). */
 .balt-policy-page {
 	--policy-blue: var(--wp--preset--color--primary, #002d62);
-	--policy-ink: var(--wp--preset--color--foreground, #0f1a2e);
 	--policy-border: #e5e7eb;
 }
-.balt-policy-page [hidden] { display: none !important; }
-.balt-policy-page .balt-interior-hero { min-height: 340px; }
+.balt-policy-page [hidden] { @apply hidden!; }
+.balt-policy-page .balt-interior-hero { @apply min-h-[340px]; }
 
-.balt-policy-page a:hover { text-decoration: underline; }
-.balt-policy-page :is(a,button,input):focus-visible { outline: 2px solid var(--policy-blue); outline-offset: 3px; }
+.balt-policy-page a:hover { @apply underline; }
+.balt-policy-page :is(a,button,input):focus-visible { @apply [outline:2px_solid_var(--policy-blue)] outline-offset-[3px]; }
 
-.balt-policy-group:nth-child(-n+3) { border-top-color: transparent; }
-.balt-policy-group h2 { margin: 0; font-family: inherit; font-size: 15px; font-weight: 700; line-height: 20.625px; }
-.balt-policy-group a { display: flex; align-items: flex-start; gap: 12px; color: var(--policy-blue); text-decoration: none; overflow-wrap: anywhere; }
+.balt-policy-group:nth-child(-n+3) { @apply border-t-transparent; }
+.balt-policy-group h2 { @apply m-0 [font-family:inherit] text-[15px] font-bold leading-[20.625px]; }
+.balt-policy-group a { @apply flex items-start gap-[12px] text-[color:var(--policy-blue)] no-underline wrap-anywhere; }
 
-.balt-policy-group ul { list-style: none; margin: 0; padding: 0; }
-.balt-policy-group li { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 20.625px; }
-.balt-policy-group li a::before { content: ''; flex: 0 0 9px; height: 9px; margin: 6px 3px 0; border-radius: 50%; background: var(--policy-blue); }
+.balt-policy-group ul { @apply list-none m-0 p-0; }
+.balt-policy-group li { @apply mt-[12px] text-[15px] font-medium leading-[20.625px]; }
+.balt-policy-group li a::before { content: ''; @apply flex-[0_0_9px] h-[9px] [margin:6px_3px_0] rounded-full [background:var(--policy-blue)]; }
 
-.balt-policy-sidebar__header .balt-policy-filter { width: 100%; }
+.balt-policy-sidebar__header .balt-policy-filter { @apply w-full; }
 
 .balt-policy-sidebar__list a {
-	position: relative;
-	display: block;
-	padding: 12px 28px;
-	color: var(--policy-blue);
-	font-size: 13px;
-	font-weight: 700;
-	line-height: 17.875px;
-	text-decoration: none;
-	overflow-wrap: anywhere;
+	@apply relative block py-[12px] px-[28px] text-[color:var(--policy-blue)] text-[13px] font-bold leading-[17.875px] no-underline wrap-anywhere;
 }
-.balt-policy-sidebar__list a:hover { background: #e5e7eb; }
-.balt-policy-sidebar__list a[aria-current="page"] { background: var(--policy-blue); color: #fff; }
-.balt-policy-sidebar__list a[aria-current="page"]::after { content: ''; position: absolute; inset-inline-start: 100%; top: 50%; transform: translateY(-50%); border-block: 11px solid transparent; border-inline-start: 11px solid var(--policy-blue); }
+.balt-policy-sidebar__list a:hover { @apply [background:#e5e7eb]; }
+.balt-policy-sidebar__list a[aria-current="page"] { @apply [background:var(--policy-blue)] text-white; }
+.balt-policy-sidebar__list a[aria-current="page"]::after { content: ''; @apply absolute start-full top-[50%]; transform: translateY(-50%); @apply [border-block:11px_solid_transparent] [border-inline-start:11px_solid_var(--policy-blue)]; }
 
-.balt-policy-document__body > p { margin: 0 0 16px; padding-inline-start: 40px; }
-.balt-policy-document__body :is(h2,h3,h4,h5,h6) { font-family: inherit; color: var(--policy-blue); font-size: 18px; font-weight: 700; line-height: 27px; margin: 32px 0 12px; }
-.balt-policy-document__body :is(ul,ol) { margin: 0 0 16px; padding-inline-start: 56px; }
-.balt-policy-document__body ul { list-style: disc; }
-.balt-policy-document__body ol { list-style: decimal; }
-.balt-policy-document__body li + li { margin-top: 8px; }
-.balt-policy-document__body a, .balt-policy-resources a { color: var(--policy-blue); text-decoration: underline; }
-.balt-policy-document__body img { max-width: 100%; height: auto; }
+.balt-policy-document__body > p { @apply [margin:0_0_16px] ps-[40px]; }
+.balt-policy-document__body :is(h2,h3,h4,h5,h6) { @apply [font-family:inherit] text-[color:var(--policy-blue)] text-[18px] font-bold leading-[27px] [margin:32px_0_12px]; }
+.balt-policy-document__body :is(ul,ol) { @apply [margin:0_0_16px] ps-[56px]; }
+.balt-policy-document__body ul { @apply list-disc; }
+.balt-policy-document__body ol { @apply list-decimal; }
+.balt-policy-document__body li + li { @apply mt-[8px]; }
+.balt-policy-document__body a, .balt-policy-resources a { @apply text-[color:var(--policy-blue)] underline; }
+.balt-policy-document__body img { @apply max-w-full h-auto; }
 
-.balt-policy-resources h2 { font-family: inherit; font-size: 18px; font-weight: 700; line-height: 27px; margin: 0 0 16px; }
-.balt-policy-resources ul { list-style: disc; padding-inline-start: 16px; margin: 0; color: #4a5565; font-size: 14px; line-height: 19.25px; }
-.balt-policy-resources li + li { margin-top: 8px; }
-.balt-policy-resources a { text-decoration: none; }
+.balt-policy-resources h2 { @apply [font-family:inherit] text-[18px] font-bold leading-[27px] [margin:0_0_16px]; }
+.balt-policy-resources ul { @apply list-disc ps-[16px] m-0 text-[#4a5565] text-[14px] leading-[19.25px]; }
+.balt-policy-resources li + li { @apply mt-[8px]; }
+.balt-policy-resources a { @apply no-underline; }
 
 @media(max-width: 991px) {
 
-	.balt-policy-group:nth-child(3) { border-top-color: var(--policy-border); }
+	.balt-policy-group:nth-child(3) { @apply border-t-[color:var(--policy-border)]; }
 
-	.balt-policy-sidebar__list a[aria-current="page"]::after { display: none; }
-	.balt-policy-document__body > p { padding-inline-start: 0; }
-	.balt-policy-document__body :is(ul,ol) { padding-inline-start: 24px; }
+	.balt-policy-sidebar__list a[aria-current="page"]::after { @apply hidden; }
+	.balt-policy-document__body > p { @apply ps-0; }
+	.balt-policy-document__body :is(ul,ol) { @apply ps-[24px]; }
 }
 @media(max-width: 639px) {
-	.balt-policy-page .balt-interior-hero { min-height: 300px; }
+	.balt-policy-page .balt-interior-hero { @apply min-h-[300px]; }
 
-	.balt-policy-group:nth-child(2) { border-top-color: var(--policy-border); }
+	.balt-policy-group:nth-child(2) { @apply border-t-[color:var(--policy-border)]; }
 }

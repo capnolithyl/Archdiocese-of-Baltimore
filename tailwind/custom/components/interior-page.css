@@ -4,45 +4,38 @@
  */
 
 .balt-interior-hero--title .balt-interior-hero__shade {
-	background: linear-gradient(120deg, #002d62, #0f1a2e);
+	@apply [background:linear-gradient(120deg,_#002d62,_#0f1a2e)];
 }
 
 /* Keep navigation directly below hero and inside the normal page flow. */
 
 .balt-section-nav__item + .balt-section-nav__item::before {
 	content: '|';
-	display: inline-block;
-	padding-inline: 4px;
-	color: rgb(0 45 98 / 40%);
-	font-size: 18px;
-	line-height: 28px;
+	@apply inline-block px-[4px] text-[rgb(0_45_98_/_40%)] text-[18px] leading-[28px];
 }
 
 .balt-section-nav__link:hover,
 .balt-section-nav__link:focus-visible {
-	color: var(--wp--preset--color--primary, #002d62);
-	background: rgb(0 45 98 / 8%);
-	text-decoration: underline;
+	@apply text-primary [background:rgb(0_45_98_/_8%)] underline;
 }
 
 .balt-section-nav__link:focus-visible {
-	outline: 2px solid var(--wp--preset--color--primary, #002d62);
-	outline-offset: -3px;
+	@apply [outline:2px_solid_var(--wp--preset--color--primary,_#002d62)] outline-offset-[-3px];
 }
 
 /* Gutenberg content begins immediately below the navigation. */
 
 .balt-interior-page__content > :first-child {
-	margin-top: 0;
+	@apply mt-0;
 }
 
 .balt-interior-page__content [id] {
-	scroll-margin-top: calc(124px + var(--wp-admin-bar-height, 0px));
+	@apply [scroll-margin-top:calc(124px_+_var(--wp-admin-bar-height,_0px))];
 }
 
 @media (max-width: 767px) {
 
 	.balt-interior-page__content [id] {
-		scroll-margin-top: calc(80px + var(--wp-admin-bar-height, 0px));
+		@apply [scroll-margin-top:calc(80px_+_var(--wp-admin-bar-height,_0px))];
 	}
 }

@@ -100,12 +100,12 @@
 
 .prose-baltimore
 	:where(h1):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-	font-size: var(--font-size-h1);
+	@apply text-[length:var(--font-size-h1)];
 }
 
 .prose-baltimore
 	:where(h2):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-	font-size: var(--font-size-h2);
+	@apply text-[length:var(--font-size-h2)];
 }
 
 .prose-baltimore
@@ -152,8 +152,7 @@
 .prose-baltimore
 	:where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
 	@apply border-secondary font-heading text-foreground my-8 border-l-4 pl-6 font-medium italic leading-relaxed;
-	font-size: clamp(1.25rem, 1.05rem + 0.75vw, 1.5rem);
-	quotes: none;
+	@apply text-[clamp(1.25rem,_1.05rem_+_0.75vw,_1.5rem)] [quotes:none];
 }
 
 .prose-baltimore

@@ -1,31 +1,25 @@
 /* Figma resource directory: both landing and category views use one shell. */
 
 .balt-resource-directory__category.is-current {
-	background: var(--wp--preset--color--primary, #002d62);
-	color: #fff;
+	@apply [background:var(--wp--preset--color--primary,_#002d62)] text-white;
 }
 .balt-resource-directory__category.is-current::after {
 	content: '';
-	position: absolute;
-	inset-inline-start: 100%;
-	top: 50%;
+	@apply absolute start-full top-[50%];
 	transform: translateY(-50%);
-	border-block: 11px solid transparent;
-	border-inline-start: 11px solid var(--wp--preset--color--primary, #002d62);
+	@apply [border-block:11px_solid_transparent] [border-inline-start:11px_solid_var(--wp--preset--color--primary,_#002d62)];
 }
 
-.balt-resource-directory__jump summary::-webkit-details-marker { display: none; }
+.balt-resource-directory__jump summary::-webkit-details-marker { @apply hidden; }
 
 .balt-resource-directory__jump[open] .balt-resource-directory__chevron { transform: rotate(225deg); }
 
 .balt-resource-directory :is(a, summary, section):focus-visible {
-	outline: 2px solid var(--wp--preset--color--primary, #002d62);
-	outline-offset: 3px;
+	@apply [outline:2px_solid_var(--wp--preset--color--primary,_#002d62)] outline-offset-[3px];
 }
 
 @media (max-width: 991px) {
-	.balt-resource-directory { grid-template-columns: minmax(0, 1fr); min-height: 0; }
 
-	.balt-resource-directory__category.is-current::after { display: none; }
+	.balt-resource-directory__category.is-current::after { @apply hidden; }
 
 }

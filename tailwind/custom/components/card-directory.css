@@ -4,4 +4,4 @@
 	mask: url("assets/header/search.svg") center / contain no-repeat;
 }
 
-.balt-card-directory [hidden] { display: none !important; }
+.balt-card-directory [hidden] { @apply hidden!; }

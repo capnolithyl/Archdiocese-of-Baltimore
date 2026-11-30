@@ -74,6 +74,5 @@
  * Keep this more specific than the general .entry-content > * max-width rule.
  */
 .entry-content > .balt-full-bleed {
-	width: 100%;
-	max-width: none;
+	@apply w-full max-w-none;
 }

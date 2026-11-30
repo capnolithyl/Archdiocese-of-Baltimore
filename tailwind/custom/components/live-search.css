@@ -1,18 +1,18 @@
 /* Fullscreen native dialog styled after the approved search prototype screenshots. */
-html.balt-search-open { overflow: hidden; }
+html.balt-search-open { @apply overflow-hidden; }
 
-.balt-search-dialog::backdrop { background: rgba(12, 45, 91, 0.89); }
-.balt-search-dialog[open] { display: block; }
+.balt-search-dialog::backdrop { @apply [background:rgba(12,_45,_91,_0.89)]; }
+.balt-search-dialog[open] { @apply block; }
 
-.balt-search-form .balt-search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.balt-search-form .balt-search-input::-webkit-search-cancel-button { -webkit-appearance: none; @apply appearance-none; }
 
 .balt-search-clear[hidden], .balt-search-feedback[hidden], .balt-search-popular[hidden],
-.balt-search-hint[hidden], .balt-search-message[hidden] { display: none; }
+.balt-search-hint[hidden], .balt-search-message[hidden] { @apply hidden; }
 
-.balt-search-result:hover, .balt-search-result[aria-selected='true'] { background: #eaf0f8; color: #123c72; }
+.balt-search-result:hover, .balt-search-result[aria-selected='true'] { @apply [background:#eaf0f8] text-[#123c72]; }
 .balt-search-result:focus-visible, .balt-search-close:focus-visible,
-.balt-search-clear:focus-visible, .balt-search-popular-links :focus-visible { outline: 2px solid #3b6fa8; outline-offset: 2px; }
+.balt-search-clear:focus-visible, .balt-search-popular-links :focus-visible { @apply [outline:2px_solid_#3b6fa8] outline-offset-[2px]; }
 
 @media (prefers-reduced-motion: reduce) {
-	.balt-search-dialog, .balt-search-card, .balt-search-result { animation: none; scroll-behavior: auto; transition: none; }
+	.balt-search-dialog, .balt-search-card, .balt-search-result { @apply animate-none scroll-auto transition-none; }
 }
