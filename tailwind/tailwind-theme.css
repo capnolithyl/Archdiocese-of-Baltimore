@@ -66,6 +66,7 @@
 
 	/* 992px desktop transition for the Image CTA Grid. Use rem for Tailwind breakpoint ordering. */
 	--breakpoint-desktop: 62rem;
+	--breakpoint-policy-resources: 75rem;
 
 	/* The recurring card/control corner treatments. Buttons use rounded-full. */
 	--radius-card: 1rem;

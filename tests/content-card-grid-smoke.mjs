@@ -25,7 +25,7 @@ assert.equal(fields.enable_card_search.type,'true_false');
 assert.ok(fields.enable_card_search.instructions.includes('Does not search linked pages'));
 for(const p of ['theme/style.css','theme/style-editor.css']){
  const css=read(p);
- for(const token of ['balt-card-directory__search','balt-card-directory__intro','1100px','382px','320px'])assert.ok(css.includes(token),p+' missing '+token);
+ for(const token of ['balt-card-directory','1100px','382px','320px'])assert.ok(css.includes(token),p+' missing '+token);
 }
 const {runInNewContext}=await import('node:vm');
 const cards=['Facilities & Real Estate','Fiscal Services','Human Resources'].map(t=>({hidden:false,querySelectorAll:()=>[{textContent:t}]}));
@@ -39,6 +39,9 @@ assert.equal(control.hidden,false);
 input.value='real FACILITIES';input.change();assert.deepEqual(cards.map(c=>c.hidden),[false,true,true]);assert.equal(status.textContent,'1 of 3 cards shown.');
 input.value='not found';input.change();assert.equal(grid.hidden,true);assert.equal(empty.hidden,false);
 input.value='';input.change();assert.equal(grid.hidden,false);assert.equal(empty.hidden,true);assert.ok(cards.every(c=>!c.hidden));
+const directory = read('theme/blocks/content-card-grid/render.php');
+for (const token of ['max-w-[1100px]','sm:w-[min(100%,320px)]','focus-within:outline-primary']) assert.ok(directory.includes(token), token);
+assert.ok(shared.includes('lg:min-h-[382px]'));
 console.log('Directory CSS and local search behavior passed');
 
 assert.deepEqual(Object.keys(fields.search_mode.choices),['cards','policies']);

@@ -94,7 +94,7 @@ check(!str_contains($center,'balt-card-directory'),'Standard layout remains defa
 echo "Directory header, optional search, editor and shared cards passed\n";
 
 $policy=grid_render(['style'=>'directory','cards'=>$rows,'enable_card_search'=>1,'search_mode'=>'policies']);
-foreach(['<form class="balt-card-directory__search"','name="post_type" value="balt_policy"','name="s"','role="search"'] as $token)check(str_contains($policy,$token),'Policy search missing '.$token);
+foreach(['<form class="balt-card-directory__search ','name="post_type" value="balt_policy"','name="s"','role="search"'] as $token)check(str_contains($policy,$token),'Policy search missing '.$token);
 check(!str_contains($policy,'data-card-search')&&!str_contains($policy,'data-card-empty'),'Policy search must not filter cards');
 check(!str_contains(grid_render(['style'=>'directory','cards'=>$rows,'enable_card_search'=>1,'search_mode'=>'policies'],true),'<form '),'Preview should not submit');
 echo "Policy search mode and compatibility passed\n";

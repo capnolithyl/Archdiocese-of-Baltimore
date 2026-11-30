@@ -75,7 +75,7 @@ $GLOBALS['fields']['balt_section_nav_links']=[
 ];
 test_ok(count(balt_interior_section_links(22))===3,'Unsafe/incomplete links not filtered');
 $nav=render_part('section-navigation',['post_id'=>22]);
-test_ok(substr_count($nav,'class="balt-section-nav__item"')===3,'Nav should render three links');
+test_ok(substr_count($nav,'class="balt-section-nav__item ')===3,'Nav should render three links');
 test_ok(str_contains($nav,'href="#mission"'),'Anchor lost');
 test_ok(str_contains($nav,'rel="noopener noreferrer"'),'External rel missing');
 $GLOBALS['fields']['balt_section_nav_enabled']=0;

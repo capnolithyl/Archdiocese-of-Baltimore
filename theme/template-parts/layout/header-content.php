@@ -19,7 +19,7 @@ $asset_base = get_template_directory_uri() . '/assets';
 	data-menu-open="false"
 >
 	<?php if ( has_nav_menu( 'dpi-top-bar' ) ) : ?>
-		<div class="site-header__utility hidden xl:block">
+		<div class="site-header__utility relative z-30 hidden h-9 overflow-visible transition-[height] duration-200 ease-[ease] xl:block">
 			<nav class="mx-auto flex h-full w-full max-w-[1504px] items-center justify-end px-6 sm:px-10" aria-label="<?php esc_attr_e( 'Utility Navigation', 'baltimore' ); ?>">
 				<?php
 				wp_nav_menu(
@@ -37,12 +37,12 @@ $asset_base = get_template_directory_uri() . '/assets';
 		</div>
 	<?php endif; ?>
 
-	<div class="site-header__main relative mx-auto flex h-20 w-full max-w-[1504px] items-center gap-4 px-6 sm:px-10 xl:h-[88px]">
+	<div class="site-header__main transition-[height,padding,max-width] duration-200 ease-[ease] relative mx-auto flex h-20 w-full max-w-[1504px] items-center gap-4 px-6 sm:px-10 xl:h-[88px]">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-header__brand relative z-10 shrink-0 no-underline" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 			<?php if ( $logo_id ) : ?>
-				<?php echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'site-header__logo h-14 w-auto max-w-[150px] object-contain xl:h-20 xl:max-w-[184px]', 'alt' => get_bloginfo( 'name' ) ) ); ?>
+				<?php echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'site-header__logo transition-[height,padding,max-width] duration-200 ease-[ease] h-14 w-auto max-w-[150px] object-contain xl:h-20 xl:max-w-[184px]', 'alt' => get_bloginfo( 'name' ) ) ); ?>
 			<?php else : ?>
-				<img class="site-header__logo h-14 w-auto max-w-[150px] object-contain xl:h-20 xl:max-w-[184px]" src="<?php echo esc_url( $asset_base . '/header/logo.png' ); ?>" width="184" height="80" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+				<img class="site-header__logo transition-[height,padding,max-width] duration-200 ease-[ease] h-14 w-auto max-w-[150px] object-contain xl:h-20 xl:max-w-[184px]" src="<?php echo esc_url( $asset_base . '/header/logo.png' ); ?>" width="184" height="80" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 			<?php endif; ?>
 		</a>
 
