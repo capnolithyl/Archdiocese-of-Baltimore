@@ -53,7 +53,7 @@ html {
  * primary headings return to the stronger foreground color.
  */
 body {
-	@apply bg-background text-body font-body text-base font-normal leading-[1.7];
+	@apply bg-background text-body font-body text-base leading-[1.7] font-normal;
 }
 
 /**
@@ -64,7 +64,7 @@ body {
  */
 h1,
 h2 {
-	@apply font-heading text-foreground font-semibold leading-tight text-balance;
+	@apply font-heading text-foreground leading-tight font-semibold text-balance;
 }
 
 h1 {
@@ -76,7 +76,7 @@ h2 {
 }
 
 h3 {
-	@apply font-body text-foreground text-base font-bold leading-snug text-balance;
+	@apply font-body text-foreground text-base leading-snug font-bold text-balance;
 	font-size: var(--font-size-h3);
 }
 
@@ -106,7 +106,7 @@ small {
  * override the default tertiary color when the design uses another accent.
  */
 .eyebrow {
-	@apply font-body text-tertiary text-sm font-bold leading-tight tracking-[0.18em] uppercase;
+	@apply font-body text-tertiary text-sm leading-tight font-bold tracking-[0.18em] uppercase;
 }
 
 /**
@@ -115,7 +115,7 @@ small {
  * taken from the recurring quote treatment in the Figma Make interior design.
  */
 blockquote {
-	@apply font-heading font-semibold leading-tight text-balance;
+	@apply font-heading leading-tight font-semibold text-balance;
 	font-size: clamp(2rem, 4vw, 3.5rem);
 }
 
