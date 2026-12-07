@@ -53,3 +53,19 @@ check(balt_policy_directory_url(new WP_Term())==='/custom-policy-directory/','Ex
 $GLOBALS['selected_page']=11;
 check(balt_policy_directory_url(new WP_Term())==='/policies/','Invalid selection falls back to published page');
 echo "Editable policy directory landing page resolution passed\n";
+
+function get_the_terms($id,$tax){return $GLOBALS['policy_terms'][$id]??false;}
+function get_term($id,$tax){return $GLOBALS['terms'][$id]??null;}
+function get_ancestors($id,$tax,$type){$out=[];while(($t=get_term($id,$tax))&&$t->parent){$out[]=$t->parent;$id=$t->parent;}return $out;}
+function wp_get_object_terms($id,$tax,$args){return get_the_terms($id,$tax)?:[];}
+function term_fixture($id,$parent,$name){$t=new WP_Term();$t->term_id=$id;$t->parent=$parent;$t->name=$name;return $t;}
+$root=term_fixture(10,0,'Facilities');$folder=term_fixture(11,10,'Construction');$deep=term_fixture(12,11,'Contracts');$other=term_fixture(20,0,'Other');
+$GLOBALS['terms']=[10=>$root,11=>$folder,12=>$deep,20=>$other];
+function nav_fixture($id,$title,$status='publish',$password=''){$p=policy_fixture($id,0,$status,$password);$p->post_title=$title;$p->menu_order=0;return $p;}
+$GLOBALS['policy_terms']=[100=>[$root,$folder],101=>[$deep],700=>[$root],102=>[$folder],103=>[$folder],900=>[$other]];
+$rows=balt_policy_navigation($root,[nav_fixture(700,'700 Deferred Maintenance'),nav_fixture(101,'101 Capital Projects'),nav_fixture(100,'100 Construction'),nav_fixture(102,'102 Protected','publish','secret'),nav_fixture(103,'103 Draft','draft'),nav_fixture(900,'900 Other')]);
+check(count($rows)===2&&$rows[0]['term']===$folder&&$rows[1]['term']===null,'Folders and standalone policies share numeric ordering');
+check(array_map(fn($p)=>$p->ID,$rows[0]['posts'])===[100,101],'All numbered documents, deeper terms, no protected or draft records');
+check($rows[1]['posts'][0]->ID===700,'Direct assignment stays standalone');
+check(balt_policy_root_term($deep)===$root&&balt_policy_term(100)===$folder,'Root and most specific assigned term resolve');
+echo "Taxonomy folders and standalone policy navigation passed\n";
