@@ -31,7 +31,14 @@
 			if (animate && !searching) {
 				const target = active ? panels.find(panel => panel.dataset.policyNavPanel === active) : list;
 				if (target?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-					target.animate([{transform: `translateX(${backwards ? '-0.75rem' : '0.75rem'})`, opacity: 0}, {transform:'translateX(0)', opacity:1}], {duration:180, easing:'ease-out'});
+					const direction = backwards ? -1 : 1;
+					// Clip the moving panel to its original viewport without clipping
+					// the active document's desktop arrow after the animation.
+					const initialClip = backwards ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+					target.animate([
+						{transform: `translateX(${direction * 100}%)`, clipPath: initialClip},
+						{transform: 'translateX(0)', clipPath: 'inset(0 0 0 0)'}
+					], {duration: 240, easing: 'ease-out'});
 				}
 			}
 		}

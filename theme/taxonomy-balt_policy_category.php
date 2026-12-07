@@ -5,7 +5,7 @@ $term = get_queried_object();
 $directory_url = balt_policy_directory_url( $term );
 global $wp_query;
 $entries = balt_policy_navigation( $term, $wp_query->posts );
-wp_enqueue_script( 'balt-policy-filter', get_template_directory_uri() . '/assets/js/policy-filter.js', array(), BALT_VERSION, true );
+wp_enqueue_script( 'balt-policy-filter', get_template_directory_uri() . '/assets/js/policy-filter.js', array(), md5_file( get_template_directory() . '/assets/js/policy-filter.js' ) ?: BALT_VERSION, true );
 ?>
 <main id="main" class="balt-policy-page bg-white font-body text-foreground">
 	<?php get_template_part( 'template-parts/layout/interior-hero', null, array( 'hero_title' => $term->name, 'eyebrow' => __( 'Archdiocese Policies', 'baltimore' ), 'image_id' => balt_policy_term_image( $term ) ) ); ?>
