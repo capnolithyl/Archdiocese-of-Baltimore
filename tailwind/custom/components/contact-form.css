@@ -4,14 +4,7 @@
  * All overrides are scoped to this block, never site-wide Gravity Forms.
  */
 .balt-contact-icon {
-	display: block;
-	flex: 0 0 18px;
-	width: 18px;
-	height: 18px;
-	background: var(--wp--preset--color--secondary, #c9a840);
-	mask-repeat: no-repeat;
-	mask-position: center;
-	mask-size: contain;
+	@apply block flex-[0_0_18px] w-[18px] h-[18px] [background:var(--wp--preset--color--secondary,_#c9a840)] mask-no-repeat mask-center mask-contain;
 }
 .balt-contact-icon--phone { mask-image: url("assets/footer/phone.svg"); }
 .balt-contact-icon--email { mask-image: url("assets/footer/email.svg"); }
@@ -36,57 +29,34 @@
 	--gf-ctrl-textarea-height: 102px;
 	--gf-form-gap-y: 16px;
 	--gf-form-gap-x: 16px;
-	color: rgba(255, 255, 255, .85);
-	font-family: var(--wp--preset--font-family--body, Lato, sans-serif);
+	@apply text-[rgba(255,_255,_255,_.85)] font-body;
 }
 .balt-contact-form .gform_wrapper .gform_fields {
-	row-gap: 16px;
-	column-gap: 16px;
+	@apply gap-y-[16px] gap-x-[16px];
 }
 .balt-contact-form .gform_wrapper .gform_body :is(.gfield_label, .gform-field-label, .ginput_complex label) {
-	color: rgba(255, 255, 255, .85);
-	font-size: 12px;
-	font-weight: 600;
-	line-height: 16px;
-	letter-spacing: .3px;
+	@apply text-[rgba(255,_255,_255,_.85)] text-[12px] font-semibold leading-[16px] tracking-[.3px];
 }
 .balt-contact-form .gform_wrapper .gfield_label,
 .balt-contact-form .gform_wrapper .ginput_complex label {
-	text-transform: uppercase;
-	margin-bottom: 6px;
+	@apply uppercase mb-[6px];
 }
 .balt-contact-form .gform_wrapper .gfield_required,
 .balt-contact-form .gform_wrapper .gfield_required_asterisk,
 .balt-contact-form .gform_wrapper .gfield_required_text {
-	color: #e4c76c !important;
-	font-size: 11px;
-	font-weight: 600;
-	font-style: normal;
+	@apply text-[#e4c76c]! text-[11px] font-semibold not-italic;
 }
 .balt-contact-form .gform_wrapper .gfield_required {
-	margin-inline-start: 4px;
+	@apply ms-[4px];
 }
 .balt-contact-form .gform_wrapper .gform_body :is(input:not([type]), input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="password"], input[type="search"], input[type="date"], input[type="time"], select, textarea) {
-	box-sizing: border-box;
-	width: 100%;
-	min-height: 42px;
-	border: 1px solid rgba(255, 255, 255, .2);
-	border-radius: 4px;
-	background-color: rgba(255, 255, 255, .1);
-	color: #fff;
-	padding: 10px 16px;
-	font-family: inherit;
-	font-size: 14px;
-	line-height: 20px;
-	box-shadow: none;
+	@apply box-border w-full min-h-[42px] [border:1px_solid_rgba(255,_255,_255,_.2)] rounded-[4px] bg-[rgba(255,_255,_255,_.1)] text-white py-[10px] px-[16px] [font-family:inherit] text-[14px] leading-[20px] shadow-none;
 }
 .balt-contact-form .gform_wrapper .gform_body :is(input, textarea)::placeholder {
-	color: rgba(255, 255, 255, .55);
-	opacity: 1;
+	@apply text-[rgba(255,_255,_255,_.55)] opacity-[1];
 }
 .balt-contact-form .gform_wrapper .gform_body select option {
-	background: #0f1a2e;
-	color: #fff;
+	@apply [background:#0f1a2e] text-white;
 }
 /* Orbital sizes textareas using logical block-size, with field-size overrides.
  * Scope these rules to the contact section; leave other forms untouched. */
@@ -94,210 +64,136 @@
 	--gf-ctrl-textarea-height: 102px;
 }
 .balt-contact-form .gform_wrapper .gform_body .gfield textarea {
-	min-block-size: 102px !important;
-	block-size: 102px;
-	min-height: 102px !important;
-	height: 102px;
-	resize: vertical;
+	@apply [min-block-size:102px]! [block-size:102px] min-h-[102px]! h-[102px] resize-y;
 }
 .balt-contact-form .gform_wrapper :is(input, select, textarea, button, a):focus-visible {
-	outline: 2px solid #c9a840;
-	outline-offset: 2px;
+	@apply [outline:2px_solid_#c9a840] outline-offset-[2px];
 }
 .balt-contact-form .gform_wrapper :is(.gform_footer, .gform_page_footer) {
-	margin: 16px 0 0;
-	padding: 0;
+	@apply [margin:16px_0_0] p-0;
 }
 .balt-contact-form .gform_wrapper :is(.gform_footer, .gform_page_footer) :is(input[type="submit"], button[type="submit"]) {
-	width: 100%;
-	min-height: 44px;
-	margin: 0;
-	padding: 12px 28px;
-	border: 1px solid transparent;
-	border-radius: 4px;
-	background: #c9a840;
-	color: #002d62;
-	font-family: inherit;
-	font-size: 14px;
-	font-weight: 700;
-	line-height: 20px;
-	letter-spacing: 1.4px;
-	text-transform: uppercase;
-	cursor: pointer;
+	@apply w-full min-h-[44px] m-0 py-[12px] px-[28px] [border:1px_solid_transparent] rounded-[4px] [background:#c9a840] text-[#002d62] [font-family:inherit] text-[14px] font-bold leading-[20px] tracking-[1.4px] uppercase cursor-pointer;
 	transition: background-color 180ms ease;
 }
 .balt-contact-form .gform_wrapper :is(.gform_footer, .gform_page_footer) :is(input[type="submit"], button[type="submit"]):hover:not(:disabled) {
-	background: #e4c76c;
+	@apply [background:#e4c76c];
 }
 .balt-contact-form .gform_wrapper :is(input[type="submit"], button[type="submit"]):disabled {
-	opacity: .65;
-	cursor: not-allowed;
+	@apply opacity-[.65] cursor-not-allowed;
 }
 .balt-contact-form .gform_wrapper :is(.gfield_description, .gform_required_legend, .gform-field-label--type-sub, .ginput_counter, .charleft) {
-	color: rgba(255, 255, 255, .75);
+	@apply text-[rgba(255,_255,_255,_.75)];
 }
 .balt-contact-form .gform_wrapper :is(.ginput_counter, .charleft) {
-	font-size: 12px;
-	line-height: 16px;
+	@apply text-[12px] leading-[16px];
 }
 .balt-contact-form .gform_wrapper .gform_heading :is(.gform_title, .gform_description) {
-	color: #fff;
+	@apply text-white;
 }
 .balt-contact-form .gform_wrapper .gform_heading:empty {
-	display: none;
+	@apply hidden;
 }
 .balt-contact-form .gform_wrapper .gfield_validation_message,
 .balt-contact-form .gform_wrapper .validation_message,
 .balt-contact-form .gform_wrapper .gform_validation_errors {
-	color: #ffe1df;
-	background: #4b2228;
-	border: 1px solid #ef9690;
-	border-radius: 4px;
+	@apply text-[#ffe1df] [background:#4b2228] [border:1px_solid_#ef9690] rounded-[4px];
 }
 .balt-contact-form .gform_wrapper .gform_validation_errors :is(h2, ol, a) {
-	color: #ffe1df;
+	@apply text-[#ffe1df];
 }
 .balt-contact-form .gform_wrapper .gfield_error :is(input, select, textarea)[aria-invalid="true"] {
-	border-color: #ef9690;
+	@apply border-[#ef9690];
 }
 .balt-contact-form .gform_confirmation_wrapper,
 .balt-contact-form .gform_confirmation_message {
-	color: #fff;
-	overflow-wrap: anywhere;
+	@apply text-white wrap-anywhere;
 }
 @media (max-width: 640px) {
 	.balt-contact-form .gform_wrapper .gform_fields > .gfield {
-		grid-column: 1 / -1;
+		@apply col-span-full;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
 	.balt-contact-form .gform_wrapper :is(input, button) {
-		transition: none;
+		@apply transition-none;
 	}
 }
 
 
 /* Native, unsynced Contact & Form pattern. Keep the left column unlocked. */
 .balt-contact-pattern {
-	box-sizing: border-box;
-	width: 100%;
-	max-width: none;
-	margin-block-start: 0;
-	padding-block: clamp(3rem, 5.62vw, 6rem);
-	background: var(--wp--preset--color--foreground, #0f1a2e);
-	color: #fff;
-	font-family: var(--wp--preset--font-family--body, Lato, sans-serif);
+	@apply box-border w-full max-w-none [margin-block-start:0] py-[clamp(3rem,_5.62vw,_6rem)] [background:var(--wp--preset--color--foreground,_#0f1a2e)] text-white font-body;
 }
 .balt-contact-pattern .balt-contact-form__columns {
-	box-sizing: border-box;
-	width: 100%;
-	max-width: var(--wp--style--global--wide-size, 1504px);
-	margin: 0 auto;
-	padding-inline: clamp(1.25rem, 3vw, 2.5rem);
-	gap: clamp(2rem, 4.68vw, 5rem);
-	align-items: flex-start !important;
+	@apply box-border w-full max-w-[var(--wp--style--global--wide-size,_1504px)] my-0 mx-auto px-[clamp(1.25rem,_3vw,_2.5rem)] gap-[clamp(2rem,_4.68vw,_5rem)] items-start!;
 }
 .balt-contact-pattern .balt-contact-form__columns > .wp-block-column {
-	min-width: 0;
+	@apply min-w-0;
 }
 .balt-contact-pattern .balt-contact-form__card {
-	box-sizing: border-box;
-	border: 1px solid rgba(255, 255, 255, .1);
-	border-radius: 16px;
-	background: rgba(255, 255, 255, .05);
-	padding: clamp(1.25rem, 3vw, 2rem);
+	@apply box-border [border:1px_solid_rgba(255,_255,_255,_.1)] rounded-[16px] [background:rgba(255,_255,_255,_.05)] p-[clamp(1.25rem,_3vw,_2rem)];
 }
 .balt-contact-pattern .balt-contact-form__intro {
-	color: rgba(255, 255, 255, .85);
-	overflow-wrap: anywhere;
+	@apply text-[rgba(255,_255,_255,_.85)] wrap-anywhere;
 }
 .balt-contact-pattern .balt-contact-form__intro > * {
-	margin-block: 0 1rem;
+	@apply [margin-block:0_1rem];
 }
 .balt-contact-pattern .balt-contact-form__intro > :last-child {
-	margin-bottom: 0;
+	@apply mb-0;
 }
 .balt-contact-pattern .balt-contact-form__intro :is(h2,h3,h4,strong) {
-	color: #fff;
+	@apply text-white;
 }
 .balt-contact-pattern .balt-contact-form__intro h2 {
-	font-family: var(--wp--preset--font-family--heading, Georgia, serif);
-	font-size: clamp(2rem, 3.6vw, 3rem);
-	font-weight: 800;
-	line-height: 1.25;
+	@apply font-heading text-[clamp(2rem,_3.6vw,_3rem)] font-extrabold leading-[1.25];
 }
 .balt-contact-pattern .balt-contact-form__intro p {
-	font-size: 16px;
-	line-height: 26px;
+	@apply text-[16px] leading-[26px];
 }
 .balt-contact-pattern .balt-contact-form__intro .is-style-balt-eyebrow {
-	color: var(--wp--preset--color--secondary, #c9a840);
-	font-size: 14px;
-	font-weight: 600;
-	line-height: 20px;
-	letter-spacing: 3px;
-	text-transform: uppercase;
+	@apply text-secondary text-[14px] font-semibold leading-[20px] tracking-[3px] uppercase;
 }
 .balt-contact-pattern .balt-contact-form__intro a:not(.wp-block-button__link) {
-	color: var(--wp--preset--color--secondary, #c9a840);
-	text-decoration: underline;
-	text-underline-offset: 3px;
+	@apply text-secondary underline underline-offset-[3px];
 }
 .balt-contact-pattern .balt-contact-form__intro a:focus-visible {
-	outline: 2px solid #c9a840;
-	outline-offset: 3px;
+	@apply [outline:2px_solid_#c9a840] outline-offset-[3px];
 }
 .balt-contact-pattern .balt-contact-form__intro ul {
-	list-style: disc;
-	padding-inline-start: 1.5rem;
+	@apply list-disc ps-[1.5rem];
 }
 .balt-contact-pattern .balt-contact-form__intro ol {
-	list-style: decimal;
-	padding-inline-start: 1.5rem;
+	@apply list-decimal ps-[1.5rem];
 }
 .balt-contact-pattern .balt-contact-form__intro .balt-contact-form__details {
-	margin-top: 32px;
+	@apply mt-[32px];
 }
 .balt-contact-pattern .balt-contact-form__details p {
-	position: relative;
-	margin: 0 0 16px;
-	padding-inline-start: 30px;
-	font-size: 14px;
-	line-height: 20px;
-	color: rgba(255, 255, 255, .75);
+	@apply relative [margin:0_0_16px] ps-[30px] text-[14px] leading-[20px] text-[rgba(255,_255,_255,_.75)];
 }
 .balt-contact-pattern .balt-contact-form__details p:last-child {
-	margin-bottom: 0;
+	@apply mb-0;
 }
 .balt-contact-pattern .balt-contact-form__details p.balt-contact-detail-hours {
-	margin-top: -14px;
-	font-size: 12px;
-	line-height: 16px;
-	color: rgba(255, 255, 255, .6);
+	@apply mt-[-14px] text-[12px] leading-[16px] text-[rgba(255,_255,_255,_.6)];
 }
 .balt-contact-pattern :is(.balt-contact-detail-phone,.balt-contact-detail-email,.balt-contact-detail-location)::before {
 	content: '';
-	position: absolute;
-	inset-inline-start: 0;
-	top: 2px;
-	width: 18px;
-	height: 18px;
-	background: var(--wp--preset--color--secondary, #c9a840);
-	mask-repeat: no-repeat;
-	mask-position: center;
-	mask-size: contain;
+	@apply absolute start-0 top-[2px] w-[18px] h-[18px] [background:var(--wp--preset--color--secondary,_#c9a840)] mask-no-repeat mask-center mask-contain;
 }
 .balt-contact-pattern .balt-contact-detail-phone::before { mask-image: url("assets/footer/phone.svg"); }
 .balt-contact-pattern .balt-contact-detail-email::before { mask-image: url("assets/footer/email.svg"); }
 .balt-contact-pattern .balt-contact-detail-location::before { mask-image: url("assets/footer/location.svg"); }
 .balt-contact-pattern .balt-contact-form__details a:not(.wp-block-button__link) {
-	color: inherit;
+	@apply text-inherit;
 }
 @media (max-width: 61.999rem) {
 	.balt-contact-pattern .balt-contact-form__columns:not(.is-not-stacked-on-mobile) {
-		flex-wrap: wrap !important;
+		@apply flex-wrap!;
 	}
 	.balt-contact-pattern .balt-contact-form__columns:not(.is-not-stacked-on-mobile) > .wp-block-column {
-		flex-basis: 100% !important;
+		@apply basis-full!;
 	}
 }

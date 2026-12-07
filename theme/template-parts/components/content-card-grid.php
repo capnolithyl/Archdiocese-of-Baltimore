@@ -15,7 +15,7 @@ $accent = ! empty( $args['accent'] );
 $preview = ! empty( $args['preview'] );
 $zoom_class = 'size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 group-focus-within:scale-105 motion-reduce:transition-none';
 ?>
-<div class="balt-content-card-grid <?php echo ! empty( $args['compact_spacing'] ) ? 'mt-10' : 'mt-14'; ?> grid grid-cols-1 gap-px overflow-hidden rounded-card border border-[#E8E3D8] bg-[#E8E3D8] sm:grid-cols-2 lg:grid-cols-3">
+<div class="balt-content-card-grid <?php echo ! empty( $args['directory'] ) ? 'mt-6' : ( ! empty( $args['compact_spacing'] ) ? 'mt-10' : 'mt-14' ); ?> grid grid-cols-1 gap-px overflow-hidden rounded-card border border-[#E8E3D8] bg-[#E8E3D8] sm:grid-cols-2 lg:grid-cols-3">
 	<?php foreach ( $cards as $card ) :
 		$url = esc_url( $card['link'] ?? '' );
 		$linked = '' !== $url && ! $preview;
@@ -29,7 +29,7 @@ $zoom_class = 'size-full object-cover transition-transform duration-300 ease-out
 		$excerpt = (string) ( $card['excerpt'] ?? '' );
 		$image = $image_id ? wp_get_attachment_image( $image_id, 'large', false, array( 'alt' => '', 'class' => $zoom_class, 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' ) ) : '';
 		?>
-		<article class="group relative flex min-w-0 flex-col bg-white transition-colors duration-300 ease-out hover:bg-surface focus-within:bg-surface before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-[3px] before:origin-center before:bg-secondary before:transition-transform before:duration-300 before:ease-out hover:before:scale-x-100 focus-within:before:scale-x-100 motion-reduce:transition-none motion-reduce:before:transition-none <?php echo $accent ? 'before:scale-x-100' : 'before:scale-x-0'; ?>">
+		<article class="<?php echo ! empty( $args['directory'] ) ? 'lg:min-h-[382px] ' : ''; ?>group relative flex min-w-0 flex-col bg-white transition-colors duration-300 ease-out hover:bg-surface focus-within:bg-surface before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-[3px] before:origin-center before:bg-secondary before:transition-transform before:duration-300 before:ease-out hover:before:scale-x-100 focus-within:before:scale-x-100 motion-reduce:transition-none motion-reduce:before:transition-none <?php echo $accent ? 'before:scale-x-100' : 'before:scale-x-0'; ?>">
 			<?php if ( $image || $image_url ) : ?>
 				<?php if ( $linked ) : ?>
 					<a href="<?php echo $url; ?>"<?php if ( $target ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> tabindex="-1" aria-hidden="true" class="block h-[200px] overflow-hidden bg-surface">
@@ -52,7 +52,7 @@ $zoom_class = 'size-full object-cover transition-transform duration-300 ease-out
 				<?php elseif ( '' !== $metadata ) : ?>
 					<p class="font-body text-xs leading-4 text-muted"><?php echo esc_html( $metadata ); ?></p>
 				<?php endif; ?>
-				<h3 class="<?php echo $date || '' !== $metadata || $external ? 'mt-2 ' : 'm-0 '; ?>font-body text-base font-bold leading-[22px] text-foreground">
+				<h3 class="<?php echo $date || '' !== $metadata || $external ? 'mt-2 ' : 'm-0 '; ?>font-body font-bold text-foreground <?php echo ! empty( $args['directory'] ) ? 'text-lg leading-[26px]' : 'text-base leading-[22px]'; ?>">
 					<?php if ( $linked ) : ?>
 						<a href="<?php echo $url; ?>"<?php if ( $target ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> class="text-inherit no-underline hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><?php echo esc_html( $title ); ?></a>
 					<?php else : ?>

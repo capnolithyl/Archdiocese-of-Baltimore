@@ -16,7 +16,7 @@ for (const field of ['balt_mobile_help_link', 'balt_mobile_donate_link']) {
 for (const item of ['<dialog', 'data-balt-mobile-back', 'data-balt-mobile-search', 'balt-mobile-primary-menu', 'balt-mobile-utility-menu']) {
 	assert.ok(template.includes(item), 'Missing mobile template element ' + item);
 }
-for (const rule of ['width: min(400px, 100%)', 'balt-mobile-drawer-enter', 'data-view="detail"', 'prefers-reduced-motion', 'transform: translateX(-100%)', 'transform: translateX(100%)', 'transform: rotate(-45deg)']) {
+for (const rule of ['balt-mobile-drawer-enter', 'data-view="detail"', 'prefers-reduced-motion', 'transform: translateX(-100%)', 'transform: translateX(100%)', 'transform: rotate(-45deg)']) {
 	assert.ok(css.includes(rule), 'Missing responsive style ' + rule);
 }
 
@@ -122,8 +122,9 @@ const childList = detailItems.children[0];
 assert.equal(childList?.className, 'balt-mobile-drawer__detail-menu');
 assert.equal(childList?.children?.[0]?.children?.[0]?.textContent, 'Archbishop Lori', 'Actual child links must appear, not just an empty panel');
 assert.match(css, /max-height: var\(--balt-utility-height, 0px\)/);
-assert.match(css, /grid-template-columns: max-content minmax\(0, 1fr\)/);
-assert.match(template, /<h2 class="balt-mobile-drawer__detail-title"/);
+assert.ok(template.includes('grid-cols-[max-content_minmax(0,1fr)]'));
+assert.ok(template.includes('w-[min(400px,100%)]'));
+assert.match(template, /<h2 class="balt-mobile-drawer__detail-title /);
 
 backButton.events.click();
 assert.equal(drawer.dataset.view, 'root');

@@ -9,8 +9,10 @@ assert.equal(JSON.parse(read('theme/acf-json/group_balt_policy_category.json')).
 assert.equal(JSON.parse(read('theme/acf-json/group_balt_policy_details.json')).fields[0].max,0);
 for(const p of ['theme/style.css','theme/style-editor.css']){
  const css=read(p);
- for(const token of ['balt-policy-groups','balt-policy-detail','balt-policy-resources','balt-policy-sidebar','300px','48px'])assert.ok(css.includes(token),p+' missing '+token);
+ for(const token of ['balt-policy-page','balt-policy-group','balt-policy-document__body','300px','280px'])assert.ok(css.includes(token),p+' missing '+token);
 }
+for (const token of ['grid-cols-1','sm:grid-cols-2','desktop:grid-cols-3','gap-x-12']) assert.ok(category.includes(token), token);
+for (const token of ['300px_minmax(0,1fr)','minmax(0,1fr)_300px','policy-resources:border-s']) assert.ok(single.includes(token), token);
 console.log('Policy category and single layout schema and compiled CSS passed');
 
 const {runInNewContext}=await import('node:vm');

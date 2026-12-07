@@ -13,22 +13,22 @@ $description = isset( $args['description'] ) ? trim( (string) $args['description
 $count       = isset( $args['count'] ) ? absint( $args['count'] ) : null;
 ?>
 
-<header class="template-hero">
-	<div class="template-hero__inner">
+<header class="template-hero border-secondary bg-primary border-t-4 text-white">
+	<div class="template-hero__inner max-w-wide mx-auto px-6 py-16 lg:px-10 lg:py-24">
 		<?php if ( $eyebrow ) : ?>
-			<p class="template-hero__eyebrow eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
+			<p class="template-hero__eyebrow text-secondary mb-4 eyebrow"><?php echo esc_html( $eyebrow ); ?></p>
 		<?php endif; ?>
 
 		<?php if ( $title ) : ?>
-			<h1 class="template-hero__title"><?php echo wp_kses_post( $title ); ?></h1>
+			<h1 class="template-hero__title max-w-content m-0 text-white"><?php echo wp_kses_post( $title ); ?></h1>
 		<?php endif; ?>
 
 		<?php if ( $description ) : ?>
-			<div class="template-hero__description"><?php echo wp_kses_post( $description ); ?></div>
+			<div class="template-hero__description max-w-editorial mt-6 text-lg leading-relaxed text-white/80"><?php echo wp_kses_post( $description ); ?></div>
 		<?php endif; ?>
 
 		<?php if ( null !== $count ) : ?>
-			<p class="template-hero__count">
+			<p class="template-hero__count mt-5 text-sm font-bold tracking-[0.12em] text-white/70 uppercase">
 				<?php
 				printf(
 					/* translators: %s: number of results. */

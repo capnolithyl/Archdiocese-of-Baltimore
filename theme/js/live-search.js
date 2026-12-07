@@ -68,7 +68,7 @@
 			if (!['http:', 'https:'].includes(url.protocol) || url.origin !== window.location.origin) return;
 
 			const link = document.createElement('a');
-			link.className = 'balt-search-result';
+			link.className = 'balt-search-result box-border m-0 block w-full cursor-pointer rounded-[10px] bg-transparent p-2.5 text-[#123c72] no-underline';
 			link.id = 'balt-search-result-' + options.length;
 			link.href = url.href;
 			link.tabIndex = -1;
@@ -76,12 +76,12 @@
 			link.setAttribute('aria-selected', 'false');
 
 			const title = document.createElement('span');
-			title.className = 'balt-search-result-title';
+			title.className = 'balt-search-result-title block text-xs font-bold leading-[1.5]';
 			title.textContent = item.title;
 			link.appendChild(title);
 			if (typeof item.context === 'string' && item.context) {
 				const context = document.createElement('span');
-				context.className = 'balt-search-result-context';
+				context.className = 'balt-search-result-context mt-0.5 block text-[10px] leading-[1.5] text-[#9aaabd]';
 				context.textContent = item.context;
 				link.appendChild(context);
 			}

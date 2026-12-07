@@ -10,7 +10,7 @@
 get_header();
 ?>
 
-<section id="primary" class="template-page template-single-page">
+<section id="primary" class="template-page bg-background template-single-page">
 	<main id="main">
 		<?php
 		while ( have_posts() ) :
@@ -20,8 +20,8 @@ get_header();
 			if ( is_singular( 'post' ) ) {
 				the_post_navigation(
 					array(
-						'next_text' => '<span class="post-navigation__label">' . esc_html__( 'Next Story', 'baltimore' ) . '</span><span class="post-navigation__title">%title</span>',
-						'prev_text' => '<span class="post-navigation__label">' . esc_html__( 'Previous Story', 'baltimore' ) . '</span><span class="post-navigation__title">%title</span>',
+						'next_text' => '<span class="post-navigation__label text-tertiary text-xs font-bold tracking-[0.12em] uppercase">' . esc_html__( 'Next Story', 'baltimore' ) . '</span><span class="post-navigation__title font-heading text-foreground text-xl font-semibold leading-snug">%title</span>',
+						'prev_text' => '<span class="post-navigation__label text-tertiary text-xs font-bold tracking-[0.12em] uppercase">' . esc_html__( 'Previous Story', 'baltimore' ) . '</span><span class="post-navigation__title font-heading text-foreground text-xl font-semibold leading-snug">%title</span>',
 					)
 				);
 			}

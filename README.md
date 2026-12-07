@@ -136,3 +136,8 @@ npm run ship       # build, commit on main, push and deploy
 Never commit SFTP credentials; the deploy script reads local ignored settings. GitHub Actions validates production bundles but does not deploy.
 
 See [docs/architecture.md](docs/architecture.md) for code ownership, plugin boundaries, deployment conventions and architectural decisions.
+
+
+### Tailwind CSS conventions
+
+Use utility classes directly in PHP templates, first-party HTML and JavaScript-rendered markup. Keep existing semantic, JavaScript and WordPress hooks when moving styling. Use `@apply` for scoped styling of native Gutenberg markup, plugin output, or shared interaction states that cannot reasonably be expressed on the element. Define design tokens in `@theme` and genuinely reusable primitives with `@utility`. Keep raw CSS limited to necessary custom properties, keyframes, complex runtime transitions, asset masks and browser integration. Use rem-based named breakpoints (`desktop` at 62rem and `policy-resources` at 75rem) to keep responsive variants ordered. Build both frontend and editor CSS and run the smoke checks before merging.

@@ -14,7 +14,7 @@ $description   = $posts_page_id ? get_post_field( 'post_excerpt', $posts_page_id
 get_header();
 ?>
 
-<section id="primary" class="template-page template-archive template-home">
+<section id="primary" class="template-page bg-background template-archive template-home">
 	<main id="main">
 		<?php
 		get_template_part(
@@ -28,9 +28,9 @@ get_header();
 		);
 		?>
 
-		<div class="template-listing">
+		<div class="template-listing max-w-wide mx-auto px-6 py-12 lg:px-10 lg:py-20">
 			<?php if ( have_posts() ) : ?>
-				<div class="template-card-grid">
+				<div class="template-card-grid grid gap-6 md:grid-cols-2 xl:grid-cols-3">
 					<?php
 					while ( have_posts() ) :
 						the_post();
