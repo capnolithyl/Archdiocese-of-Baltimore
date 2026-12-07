@@ -68,16 +68,16 @@ h2 {
 }
 
 h1 {
-	@apply text-[length:var(--font-size-h1)];
+	font-size: var(--font-size-h1);
 }
 
 h2 {
-	@apply text-[length:var(--font-size-h2)];
+	font-size: var(--font-size-h2);
 }
 
 h3 {
 	@apply font-body text-foreground text-base leading-snug font-bold text-balance;
-	@apply text-[length:var(--font-size-h3)];
+	font-size: var(--font-size-h3);
 }
 
 /**
@@ -116,7 +116,7 @@ small {
  */
 blockquote {
 	@apply font-heading leading-tight font-semibold text-balance;
-	@apply text-[clamp(2rem,_4vw,_3.5rem)];
+	font-size: clamp(2rem, 4vw, 3.5rem);
 }
 
 blockquote p {
