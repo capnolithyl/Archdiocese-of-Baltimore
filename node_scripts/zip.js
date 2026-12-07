@@ -22,12 +22,12 @@ if (slug) {
 	if (entry) {
 		const originalContent = zip.readAsText(entry);
 
-		const updatedContent = originalContent.replace(
-			/(define\( '[A-Z0-9_]*_VERSION', ')(.*)(' \);)/g,
-			'$1' +
-				parseInt(Math.floor(Date.now() / 1000), 10).toString(36) +
-				'$3'
-		);
+		const versionPattern = /(define\s*\(\s*'BALT_VERSION'\s*,\s*')[^']*('\s*\)\s*;)/;
+		if (!versionPattern.test(originalContent)) {
+			throw new Error('Could not find BALT_VERSION in packaged functions.php');
+		}
+		const version = Math.floor(Date.now() / 1000).toString(36);
+		const updatedContent = originalContent.replace(versionPattern, (_, prefix, suffix) => prefix + version + suffix);
 
 		zip.updateFile(entry, Buffer.from(updatedContent));
 

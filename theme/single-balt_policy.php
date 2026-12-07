@@ -11,7 +11,7 @@ while ( have_posts() ) :
 	if ( is_wp_error( $term_url ) ) { $term_url = balt_policy_directory_url( $term ); }
 	$entries = $term ? balt_policy_navigation( $term, balt_policy_category_posts( $term->term_id ) ) : array();
 	$resources = post_password_required() ? array() : balt_policy_resources( $id );
-	wp_enqueue_script( 'balt-policy-filter', get_template_directory_uri() . '/assets/js/policy-filter.js', array(), BALT_VERSION, true );
+	wp_enqueue_script( 'balt-policy-filter', get_template_directory_uri() . '/assets/js/policy-filter.js', array(), md5_file( get_template_directory() . '/assets/js/policy-filter.js' ) ?: BALT_VERSION, true );
 	?>
 	<main id="main" class="balt-policy-page bg-white font-body text-foreground">
 		<?php get_template_part( 'template-parts/layout/interior-hero', null, array( 'hero_title' => $name, 'eyebrow' => $term ? __( 'Archdiocese Policies', 'baltimore' ) . ' · ' . $name : __( 'Archdiocese Policies', 'baltimore' ), 'image_id' => balt_policy_term_image( $term ), 'heading_tag' => 'p' ) ); ?>
