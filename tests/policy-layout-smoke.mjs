@@ -37,3 +37,46 @@ assert.ok(category.includes('if ( $directory_url )') && sidebar.includes('if ( $
 
 for(const token of ['data-policy-open','data-policy-nav-panel','data-policy-back','data-policy-active','aria-controls','aria-current="page"']) assert.ok(sidebar.includes(token),token);
 assert.ok(single.includes('balt_policy_root_term')&&single.includes('balt_policy_navigation'));
+
+const element=(textContent='')=>({textContent,hidden:false,dataset:{},attrs:{},events:{},addEventListener(type,fn){this.events[type]=fn;},setAttribute(k,v){this.attrs[k]=v;},focus(){this.focused=true;}});
+const search=element();search.value='';
+const searchControl={hidden:true,querySelector:()=>search},navEmpty=element(),navStatus=element();navStatus.dataset.countTemplate='%1$s of %2$s policies shown.';
+const list=element();
+const standalone=element('700 Deferred Maintenance');
+standalone.closest=s=>s==='[data-policy-nav-root]'?list:null;
+list.querySelectorAll=()=>[standalone];
+function folder(id,label,labels){
+ const panel=element(),trigger=element(),button=element(),back=element(),heading=element(label);
+ panel.dataset.policyNavPanel=id;button.dataset.policyOpen=id;
+ button.closest=()=>trigger;
+ const children=labels.map(label=>{const item=element(label);item.closest=s=>s==='[data-policy-nav-panel]'?panel:null;return item;});
+ panel.querySelector=s=>s==='[data-policy-back]'?back:heading;
+ panel.querySelectorAll=()=>children;
+ return {panel,trigger,button,back,children};
+}
+const first=folder('11','Construction & Capital Projects',['100 Construction','101 Capital Project Categories']);
+const second=folder('12','Property Transactions',['200 Alienation','201 Sale of Property']);
+const nav={dataset:{policyActive:'11'},hasAttribute:()=>true,querySelector:s=>({'[data-policy-search]':searchControl,'[data-policy-empty]':navEmpty,'[data-policy-status]':navStatus,'[data-policy-nav-root]':list})[s],querySelectorAll:s=>({'[data-policy-nav-panel]':[first.panel,second.panel],'[data-policy-open]':[first.button,second.button],'[data-policy-item]':[standalone,...first.children,...second.children]})[s]};
+runInNewContext(read('theme/assets/js/policy-filter.js'),{document:{readyState:'complete',querySelectorAll:()=>[nav]}});
+assert.equal(list.hidden,true,'Deep link opens active folder');
+assert.equal(first.panel.hidden,false);
+assert.equal(second.panel.hidden,true);
+assert.equal(first.button.attrs['aria-expanded'],'true');
+first.back.events.click();
+assert.equal(list.hidden,false);assert.equal(first.panel.hidden,true);assert.equal(first.button.focused,true);
+second.button.events.click();
+assert.equal(second.panel.hidden,false);assert.equal(second.back.focused,true);
+search.value='101';search.events.input();
+assert.equal(first.panel.hidden,false,'Search finds documents outside active folder');
+assert.equal(second.panel.hidden,true);assert.equal(first.children[0].hidden,true);
+assert.equal(first.children[1].hidden,false);assert.equal(first.trigger.hidden,true);
+assert.equal(navStatus.textContent,'1 of 5 policies shown.');
+search.value='capital projects';search.events.input();
+assert.ok(first.children.every(item=>!item.hidden),'Folder label search shows all its policies');
+search.value='700';search.events.input();
+assert.equal(standalone.hidden,false);assert.equal(first.panel.hidden,true);assert.equal(second.panel.hidden,true);
+search.value='no match';search.events.input();assert.equal(navEmpty.hidden,false);
+search.value='';search.events.input();
+assert.equal(list.hidden,true);assert.equal(second.panel.hidden,false,'Clearing search restores previous group');
+assert.equal(navEmpty.hidden,true);assert.equal(first.trigger.hidden,false);
+console.log('Policy drill-down, focus, cross-folder search and active state passed');
