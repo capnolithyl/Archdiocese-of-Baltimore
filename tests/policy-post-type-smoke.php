@@ -35,7 +35,9 @@ check(array_map(fn($p)=>$p->ID,$groups[0]['children'])===[2,3],'Nested children 
 check($groups[2]['parent']->ID===5,'Orphan should remain visible');
 echo "Policy CPT, taxonomy, grouped index and scoped public search passed\n";
 
-class WP_Term {}
+class WP_Term { public int $term_id; public int $parent; public string $name; }
+class WP_Error {}
+function is_wp_error($value):bool{return $value instanceof WP_Error;}
 function absint($v):int{return abs((int)$v);}
 function get_field($key,$term){return $GLOBALS['selected_page']??0;}
 function get_post($id){return $GLOBALS['landing_posts'][$id]??null;}
