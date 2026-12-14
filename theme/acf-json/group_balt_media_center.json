@@ -69,7 +69,7 @@
       "label": "Tabs",
       "name": "tabs",
       "type": "repeater",
-      "instructions": "Choose 1–7 tabs. Each can show all posts of a content type or posts in one of its categories. Drag rows to reorder tabs. When not configured, the block displays the original seven Media Center types.",
+      "instructions": "Choose 1–7 tabs. Each can show all posts of a content type or posts in one of its categories. Drag rows to reorder tabs. When not configured, the block displays the six Media Center types (excluding events).",
       "required": 0,
       "conditional_logic": 0,
       "wrapper": {
@@ -147,5 +147,5 @@
   "active": true,
   "description": "A configurable tabbed grid of the latest three published posts per selected content source.",
   "show_in_rest": 0,
-  "modified": 1795643000
+  "modified": 1797246000
 }

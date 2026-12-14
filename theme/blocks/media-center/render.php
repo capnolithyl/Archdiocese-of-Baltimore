@@ -8,10 +8,10 @@ $eyebrow    = trim( (string) get_field( 'eyebrow' ) );
 $heading    = trim( (string) get_field( 'heading' ) );
 $configured_tabs = get_field( 'tabs' );
 
-/* Existing Media Center blocks retain their seven default tabs until configured. */
+/* Default to the six media types; saved event sources are ignored. */
 if ( ! is_array( $configured_tabs ) || ! $configured_tabs ) {
 	$configured_tabs = array();
-	foreach ( array_keys( balt_media_types() ) as $type ) {
+	foreach ( array_keys( balt_media_center_types() ) as $type ) {
 		$configured_tabs[] = array( 'source' => 'type:' . $type );
 	}
 }
@@ -76,6 +76,7 @@ $heading_id = $instance . '-heading';
 			$query     = array(
 				'post_type'        => $tab['post_type'],
 				'post_status'      => 'publish',
+				'has_password'     => false,
 				'numberposts'     => 3,
 				'orderby'         => 'date',
 				'order'           => 'DESC',
@@ -92,7 +93,7 @@ $heading_id = $instance . '-heading';
 				);
 			}
 			$posts       = get_posts( $query );
-			$archive_url = $tab['archive_url'];
+			$archive_url = ( ! $tab['taxonomy'] ? balt_media_center_filtered_url( $tab['post_type'] ) : '' ) ?: $tab['archive_url'];
 			?>
 			<div
 				id="<?php echo esc_attr( $instance . '-panel-' . $index ); ?>"
@@ -142,5 +143,10 @@ $heading_id = $instance . '-heading';
 				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
+		<?php if ( $hub_url = balt_media_center_page_url() ) : ?>
+			<div class="mt-6">
+				<a class="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-primary uppercase no-underline hover:underline" href="<?php echo esc_url( $hub_url ); ?>"><?php esc_html_e( 'View Media Center', 'baltimore' ); ?> <span aria-hidden="true">→</span></a>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>

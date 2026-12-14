@@ -1,0 +1,5 @@
+/* Media hub: native scroll-snap sliders keep the next card visibly peeking. */
+[data-media-hub] [hidden] { @apply hidden!; }
+.balt-media-slide { @apply basis-[86%] sm:basis-[calc((100%-36px)/2.25)] desktop:basis-[calc((100%-72px)/3.3)]; }
+.balt-media-track { scrollbar-width: thin; }
+.balt-media-slider:has([data-media-step]:not([hidden])) .balt-media-track { scrollbar-width: none; }

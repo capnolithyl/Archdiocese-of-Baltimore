@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+const read=p=>readFileSync(p,'utf8');
+const page=read('theme/page-templates/media-center.php');
+const sidebar=read('theme/template-parts/components/media-filter-sidebar.php');
+const section=read('theme/template-parts/components/media-category-section.php');
+const card=read('theme/template-parts/components/media-hub-card.php');
+const js=read('theme/assets/js/media-center-page.js');
+new Script(js);
+for(const token of ['Template Name: Media Center','data-media-hub','rest_url(','balt_media_center_sections','balt_content_class'])assert.ok(page.includes(token),token);
+for(const token of ['name="media[]"','data-media-clear','data-media-apply','balt_media_center_types()'])assert.ok(sidebar.includes(token),token);
+for(const token of ['get_post_type_archive_link','data-media-track','data-media-step','aria-controls'])assert.ok(section.includes(token),token);
+for(const token of ['aspect-square','aspect-[4/3]','get_the_post_thumbnail','get_the_date'])assert.ok(card.includes(token),token);
+for(const token of ['AbortController','fetch(','history.pushState','popstate','ResizeObserver','scrollBy','prefers-reduced-motion','aria-busy'])assert.ok(js.includes(token),token);
+assert.ok(read('tailwind.css').includes('@source "./theme/page-templates";'));
+for(const p of ['theme/style.css','theme/style-editor.css'])assert.ok(read(p).includes('balt-media-slide'));
+console.log('Media Center page, AJAX and slider contracts passed');
