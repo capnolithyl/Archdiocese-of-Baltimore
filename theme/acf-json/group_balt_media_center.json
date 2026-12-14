@@ -65,6 +65,21 @@
       }
     },
     {
+      "key": "field_balt_media_center_view_all_link",
+      "label": "View All Media Link",
+      "name": "view_all_link",
+      "type": "link",
+      "instructions": "Optional override for the outlined button beside the heading. Leave blank to link to the published Media Center page automatically. Edit the link text, destination or target here.",
+      "required": 0,
+      "conditional_logic": 0,
+      "wrapper": {
+        "width": "",
+        "class": "",
+        "id": ""
+      },
+      "return_format": "array"
+    },
+    {
       "key": "field_balt_media_center_tabs",
       "label": "Tabs",
       "name": "tabs",
@@ -147,5 +162,5 @@
   "active": true,
   "description": "A configurable tabbed grid of the latest three published posts per selected content source.",
   "show_in_rest": 0,
-  "modified": 1797246000
+  "modified": 1797251400
 }

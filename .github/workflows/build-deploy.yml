@@ -226,6 +226,7 @@ jobs:
         run: |
           node --check theme/blocks/media-center/view.js
           node tests/media-center-preview.mjs
+          php tests/media-center-header-link-smoke.php
           php tests/media-center-page-smoke.php
           node tests/media-center-page-smoke.mjs
           node --input-type=module <<'NODE'
@@ -257,9 +258,11 @@ jobs:
           if (block.name !== 'balt/media-center' || block.viewScript !== 'file:./view.js' || block.editorScript !== 'file:./view.js') {
             throw new Error('Media Center block registration is incorrect');
           }
-          if (group.fields.map(f => f.name).join(',') !== 'eyebrow,heading,heading_alignment,tabs') {
+          if (group.fields.map(f => f.name).join(',') !== 'eyebrow,heading,heading_alignment,view_all_link,tabs') {
             throw new Error('Media Center block field schema is incorrect');
           }
+          const link = group.fields.find(f => f.name === 'view_all_link');
+          if (link?.type !== 'link' || link.return_format !== 'array' || link.required !== 0) throw new Error('Media Center header link must be an optional ACF link');
           const tabs = group.fields.find(f => f.name === 'tabs');
           if (tabs.type !== 'repeater' || tabs.min !== 1 || tabs.max !== 7) {
             throw new Error('Media Center must allow 1–7 tabs');

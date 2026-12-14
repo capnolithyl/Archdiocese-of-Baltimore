@@ -40,15 +40,31 @@ if ( ! $tabs ) {
 }
 $instance   = wp_unique_id( 'balt-media-center-' );
 $heading_id = $instance . '-heading';
+$view_all   = get_field( 'view_all_link' );
+$alignment  = get_field( 'heading_alignment' );
+
+// Existing blocks default to the published Media Center page, independent of its slug.
+$view_url = is_array( $view_all ) ? esc_url( (string) ( $view_all['url'] ?? '' ) ) : '';
+if ( '' === $view_url ) {
+	$view_all = array( 'url' => balt_media_center_page_url(), 'title' => __( 'View All Media', 'baltimore' ), 'target' => '' );
+	$view_url = esc_url( $view_all['url'] );
+}
+$view_label = trim( (string) ( $view_all['title'] ?? '' ) ) ?: __( 'View All Media', 'baltimore' );
+$view_tag   = empty( $is_preview ) ? 'a' : 'span';
 ?>
 <section data-balt-media-center <?php echo get_block_wrapper_attributes( array( 'class' => 'not-prose balt-full-bleed relative mt-0! w-full max-w-none bg-white py-section' ) ); ?><?php if ( $heading ) : ?> aria-labelledby="<?php echo esc_attr( $heading_id ); ?>"<?php endif; ?>>
 	<div class="mx-auto w-full max-w-wide px-gutter">
-		<header class="<?php echo 'center' === get_field( 'heading_alignment' ) ? 'text-center' : 'text-left'; ?>">
-			<?php if ( $eyebrow ) : ?>
-				<p class="font-body text-lg font-semibold leading-[27px] tracking-[0.16em] text-tertiary uppercase"><?php echo esc_html( $eyebrow ); ?></p>
-			<?php endif; ?>
-			<?php if ( $heading ) : ?>
-				<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="mt-3 font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-black leading-tight text-foreground"><?php echo esc_html( $heading ); ?></h2>
+		<header class="<?php echo 'center' === $alignment ? 'flex flex-col items-center gap-4 text-center' : 'flex flex-wrap items-center justify-between gap-4 text-left'; ?>">
+			<div class="min-w-0">
+				<?php if ( $eyebrow ) : ?>
+					<p class="font-body text-lg font-semibold leading-[27px] tracking-[0.16em] text-tertiary uppercase"><?php echo esc_html( $eyebrow ); ?></p>
+				<?php endif; ?>
+				<?php if ( $heading ) : ?>
+					<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="mt-3 font-heading text-[clamp(2.5rem,5vw,4.8rem)] font-black leading-tight text-foreground"><?php echo esc_html( $heading ); ?></h2>
+				<?php endif; ?>
+			</div>
+			<?php if ( $view_url ) : ?>
+				<<?php echo $view_tag; ?> class="btn max-w-full border-2 border-primary bg-transparent px-7! py-3! text-center text-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transition-none"<?php if ( 'a' === $view_tag ) : ?> href="<?php echo $view_url; ?>"<?php if ( '_blank' === ( $view_all['target'] ?? '' ) ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?><?php endif; ?>><?php echo esc_html( $view_label ); ?></<?php echo $view_tag; ?>>
 			<?php endif; ?>
 		</header>
 
@@ -143,10 +159,5 @@ $heading_id = $instance . '-heading';
 				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
-		<?php if ( $hub_url = balt_media_center_page_url() ) : ?>
-			<div class="mt-6">
-				<a class="inline-flex items-center gap-2 text-sm font-bold tracking-wide text-primary uppercase no-underline hover:underline" href="<?php echo esc_url( $hub_url ); ?>"><?php esc_html_e( 'View Media Center', 'baltimore' ); ?> <span aria-hidden="true">→</span></a>
-			</div>
-		<?php endif; ?>
 	</div>
 </section>
