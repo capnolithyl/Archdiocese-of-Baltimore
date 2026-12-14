@@ -23,6 +23,7 @@
 @source "./theme/js/live-search.js";
 @source "./theme/template-parts/content";
 @source "./theme/*.php";
+@source "./theme/page-templates";
 @source "./theme/inc/accordion.php";
 @source "./javascript/accordion-editor.js";
 

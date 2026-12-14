@@ -24,7 +24,7 @@ function balt_media_center_source_choices(): array {
 
 	$choices = array();
 	foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type => $object ) {
-		if ( in_array( $type, array( 'attachment', 'page' ), true ) ) {
+		if ( in_array( $type, array( 'attachment', 'page', 'balt_event', 'tribe_events' ), true ) ) {
 			continue;
 		}
 
@@ -70,7 +70,7 @@ function balt_media_center_resolve_source( string $source ): ?array {
 
 	$type = $parts[1];
 	$object = get_post_type_object( $type );
-	if ( ! $object || ! $object->public || in_array( $type, array( 'attachment', 'page' ), true ) ) {
+	if ( ! $object || ! $object->public || in_array( $type, array( 'attachment', 'page', 'balt_event', 'tribe_events' ), true ) ) {
 		return null;
 	}
 
@@ -110,3 +110,68 @@ function balt_media_center_resolve_source( string $source ): ?array {
 	return $details;
 }
 
+
+/** Media hub excludes events without deleting any previously created records. */
+function balt_media_center_types(): array {
+	return array_diff_key( balt_media_types(), array( 'balt_event' => true ) );
+}
+
+/** Accept only the six public media slugs, in design order. Empty means all. */
+function balt_media_center_selection( $value ): array {
+	$values = is_string( $value ) ? explode( ',', $value ) : ( is_array( $value ) ? $value : array() );
+	$values = array_filter( $values, 'is_string' );
+	return array_values( array_filter( array_column( balt_media_center_types(), 'slug' ), static function ( $slug ) use ( $values ) {
+		return in_array( $slug, $values, true );
+	} ) );
+}
+
+/** Find the published page assigned to the template, independent of its slug. */
+function balt_media_center_page_url(): string {
+	static $url = null;
+	if ( null !== $url ) { return $url; }
+	$pages = get_posts( array(
+		'post_type' => 'page', 'post_status' => 'publish', 'has_password' => false,
+		'numberposts' => 1, 'orderby' => 'ID', 'order' => 'ASC',
+		'meta_key' => '_wp_page_template', 'meta_value' => 'page-templates/media-center.php',
+	) );
+	$url = $pages ? (string) get_permalink( $pages[0]->ID ) : '';
+	return $url;
+}
+
+function balt_media_center_filtered_url( string $post_type ): string {
+	$type = balt_media_center_types()[ $post_type ] ?? null;
+	$url = balt_media_center_page_url();
+	return $type && $url ? add_query_arg( 'media', $type['slug'], $url ) : '';
+}
+
+/** Latest seven cards per selected type, queried only from public records. */
+function balt_media_center_sections( array $selected ): void {
+	foreach ( balt_media_center_types() as $type => $data ) {
+		if ( $selected && ! in_array( $data['slug'], $selected, true ) ) { continue; }
+		$posts = get_posts( array(
+			'post_type' => $type, 'post_status' => 'publish', 'has_password' => false,
+			'numberposts' => 7, 'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ),
+			'suppress_filters' => false,
+		) );
+		get_template_part( 'template-parts/components/media-category-section', null, array(
+			'type' => $type, 'data' => $data, 'posts' => $posts,
+		) );
+	}
+}
+
+/** Read-only REST endpoint uses the same server-rendered sections as the page. */
+function balt_media_center_rest( WP_REST_Request $request ): WP_REST_Response {
+	$selected = balt_media_center_selection( $request->get_param( 'media' ) );
+	ob_start();
+	balt_media_center_sections( $selected );
+	$html = (string) ob_get_clean();
+	return new WP_REST_Response( array( 'html' => $html, 'selected' => $selected ) );
+}
+function balt_media_center_register_rest(): void {
+	register_rest_route( 'balt/v1', '/media-center', array(
+		'methods' => WP_REST_Server::READABLE,
+		'callback' => 'balt_media_center_rest',
+		'permission_callback' => '__return_true',
+	) );
+}
+add_action( 'rest_api_init', 'balt_media_center_register_rest' );
