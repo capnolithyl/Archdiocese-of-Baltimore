@@ -174,78 +174,6 @@
 		});
 	};
 
-	/** Connect one category tablist with its panels and deferred carousels. */
-	const initializeTabs = (tablist) => {
-		if (tablist.dataset.dpiTabsInitialized === 'true') {
-			return;
-		}
-
-		const block = tablist.closest('[data-dpi-community-slider]');
-		const tabs = Array.from(tablist.querySelectorAll('[data-dpi-tab]'));
-		const panels = block
-			? Array.from(block.querySelectorAll('[data-dpi-tab-panel]'))
-			: [];
-
-		if (!tabs.length || !panels.length) {
-			return;
-		}
-
-		tablist.dataset.dpiTabsInitialized = 'true';
-
-		const activate = (activeIndex, moveFocus) => {
-			tabs.forEach((tab, index) => {
-				const active = index === activeIndex;
-				tab.setAttribute('aria-selected', active ? 'true' : 'false');
-				tab.tabIndex = active ? 0 : -1;
-
-				if (active && moveFocus) {
-					tab.focus();
-				}
-			});
-
-			panels.forEach((panel) => {
-				const active =
-					panel.id ===
-					tabs[activeIndex].getAttribute('aria-controls');
-				panel.hidden = !active;
-
-				if (active) {
-					initializeSliders(panel);
-				}
-			});
-		};
-
-		tabs.forEach((tab, index) => {
-			tab.addEventListener('click', () => activate(index, false));
-			tab.addEventListener('keydown', (event) => {
-				const destinations = {
-					ArrowRight: (index + 1) % tabs.length,
-					ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-					Home: 0,
-					End: tabs.length - 1,
-				};
-
-				if (
-					Object.prototype.hasOwnProperty.call(
-						destinations,
-						event.key
-					)
-				) {
-					event.preventDefault();
-					activate(destinations[event.key], true);
-				}
-			});
-		});
-
-		const selected = Math.max(
-			0,
-			tabs.findIndex(
-				(tab) => tab.getAttribute('aria-selected') === 'true'
-			)
-		);
-		activate(selected, false);
-	};
-
 	/** Apply the visitor's reduced-motion preference to autoplaying media. */
 	const updateMotion = (scope) => {
 		findAll(scope || document, '[data-dpi-hero] video[autoplay]').forEach(
@@ -314,7 +242,6 @@
 
 	/** Initialize block interactions in a document or new editor preview. */
 	const initialize = (scope) => {
-		findAll(scope || document, '[data-dpi-tabs]').forEach(initializeTabs);
 		initializeSliders(scope || document);
 		updateMotion(scope || document);
 	};
@@ -436,7 +363,6 @@
 		window.acf.addAction('ready', initialize);
 		window.acf.addAction('append', initialize);
 		[
-			'dpi/community-slider',
 			'dpi/feature-banner',
 			'dpi/hero',
 			'dpi/social-media',
