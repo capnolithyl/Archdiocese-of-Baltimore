@@ -1,10 +1,11 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $selected = $args['selected'] ?? array();
+$page_id = (int) ( $args['page_id'] ?? get_the_ID() );
 ?>
 <aside class="min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-r desktop:border-b-0">
-	<form method="get" action="<?php echo esc_url( get_permalink() ); ?>" data-media-form class="py-6">
-		<?php if ( ! get_option( 'permalink_structure' ) ) : ?><input type="hidden" name="page_id" value="<?php echo esc_attr( get_the_ID() ); ?>"><?php endif; ?>
+	<form method="get" action="<?php echo esc_url( get_permalink( $page_id ) ); ?>" data-media-form class="py-6">
+		<?php if ( ! get_option( 'permalink_structure' ) ) : ?><input type="hidden" name="page_id" value="<?php echo esc_attr( $page_id ); ?>"><?php endif; ?>
 		<fieldset class="m-0 min-w-0 border-0 p-0">
 			<legend class="px-5 pb-4 text-xs font-semibold leading-[18px] tracking-[1.5px] text-tertiary uppercase"><?php esc_html_e( 'Filter by category', 'baltimore' ); ?></legend>
 			<div class="grid grid-cols-2 pb-3 sm:grid-cols-3 desktop:grid-cols-1">
@@ -16,7 +17,7 @@ $selected = $args['selected'] ?? array();
 				<?php endforeach; ?>
 			</div>
 		</fieldset>
-		<a data-media-clear class="ms-6 inline-flex min-h-11 items-center text-xs font-semibold tracking-[1.5px] text-tertiary uppercase no-underline hover:underline aria-disabled:opacity-40" href="<?php echo esc_url( get_permalink() ); ?>" aria-disabled="<?php echo $selected ? 'false' : 'true'; ?>"><?php esc_html_e( 'Clear all', 'baltimore' ); ?></a>
+		<a data-media-clear class="ms-6 inline-flex min-h-11 items-center text-xs font-semibold tracking-[1.5px] text-tertiary uppercase no-underline hover:underline aria-disabled:opacity-40" href="<?php echo esc_url( get_permalink( $page_id ) ); ?>" aria-disabled="<?php echo $selected ? 'false' : 'true'; ?>"><?php esc_html_e( 'Clear all', 'baltimore' ); ?></a>
 		<button data-media-apply type="submit" class="btn btn-primary ms-6 my-2"><?php esc_html_e( 'Apply filters', 'baltimore' ); ?></button>
 	</form>
 </aside>
