@@ -230,6 +230,7 @@ jobs:
           php tests/media-center-page-smoke.php
           node tests/media-center-page-smoke.mjs
           node tests/media-center-editor-smoke.mjs
+          php tests/media-center-admin-smoke.php
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
 
