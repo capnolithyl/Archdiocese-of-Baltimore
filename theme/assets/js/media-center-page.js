@@ -31,10 +31,10 @@
 				const move = direction => {
 					const card = track.firstElementChild;
 					if (!card) return;
-					const gap = parseFloat((view.getComputedStyle || getComputedStyle)(track).columnGap) || 0;
+					const gap = parseFloat((view.getComputedStyle ? view.getComputedStyle(track) : getComputedStyle(track)).columnGap) || 0;
 					const step = card.getBoundingClientRect().width + gap;
-					const rtl = (view.getComputedStyle || getComputedStyle)(track).direction === 'rtl' ? -1 : 1;
-					track.scrollBy({left: direction * rtl * step, behavior: (view.matchMedia || matchMedia)('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+					const rtl = (view.getComputedStyle ? view.getComputedStyle(track) : getComputedStyle(track)).direction === 'rtl' ? -1 : 1;
+					track.scrollBy({left: direction * rtl * step, behavior: (view.matchMedia ? view.matchMedia('(prefers-reduced-motion: reduce)') : matchMedia('(prefers-reduced-motion: reduce)')).matches ? 'instant' : 'smooth'});
 				};
 				prev.addEventListener('click', () => move(-1));
 				next.addEventListener('click', () => move(1));
