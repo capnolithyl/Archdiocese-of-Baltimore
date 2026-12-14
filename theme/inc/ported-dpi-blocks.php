@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function balt_ported_dpi_block_slugs(): array {
-	return array( 'hero', 'five-pillars', 'feature-banner', 'community-slider', 'stats' );
+	return array( 'hero', 'feature-banner', 'community-slider', 'stats' );
 }
 
 function balt_register_ported_dpi_assets(): void {
@@ -235,7 +235,7 @@ function balt_hero_block_metadata( array $metadata ): array {
 add_filter( 'dpi_blocks/block_metadata/hero', 'balt_hero_block_metadata' );
 
 /**
- * These five blocks use Tailwind from the Baltimore theme. Other DPI plugin
+ * These four blocks use Tailwind from the Baltimore theme. Other DPI plugin
  * blocks continue to load their own styles, scripts and dependencies.
  */
 function balt_ported_dpi_style_handles( array $args, string $block_name ): array {
@@ -256,7 +256,7 @@ add_filter( 'register_block_type_args', 'balt_ported_dpi_style_handles', 100, 2 
 /** Theme-owned blocks do not need the old plugin CSS or its initializer. */
 function balt_ported_dpi_asset_requirements( array $requirements, array $context ): array {
 	$name = $context['block_name'] ?? '';
-	if ( in_array( $name, array( 'dpi/hero', 'dpi/five-pillars', 'dpi/feature-banner', 'dpi/community-slider', 'dpi/stats' ), true ) ) {
+	if ( in_array( $name, array( 'dpi/hero', 'dpi/feature-banner', 'dpi/community-slider', 'dpi/stats' ), true ) ) {
 		$requirements['styles'] = false;
 		if ( in_array( $name, array( 'dpi/hero', 'dpi/feature-banner', 'dpi/community-slider' ), true ) ) {
 			$requirements['script'] = false;
