@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+const read=p=>readFileSync(p,'utf8');
+const js=read('theme/assets/js/media-center-editor.js');
+const php=read('theme/inc/media-center-editor.php');
+const shared=read('theme/assets/js/media-center-page.js');
+new Script(js);
+for(const token of ['getEditedPostAttribute(\'template\')','getEditedPostAttribute(\'featured_media\')','getMedia(id)','list.before(hero)','list.after(hub)','frame.contentDocument','baltMediaCenterInit(hub)','mounted.cleanup?.()'])assert.ok(js.includes(token),token);
+for(const token of ['enqueue_block_editor_assets','current_user_can( \'edit_post\'','template-parts/layout/interior-hero','template-parts/components/media-filter-sidebar','rest_url( \'balt/v1/media-center\' )'])assert.ok(php.includes(token),token);
+for(const token of ['window.baltMediaCenterInit = init','data-media-preview','if (push && !preview)','if (!preview) window.addEventListener','if (preview) refresh(false)'])assert.ok(shared.includes(token),token);
+assert.ok(!js.includes('insertBlocks(')&&!js.includes('editPost('),'Preview cannot change saved content');
+assert.ok(read('theme/style-editor.css').includes('balt-media-editor-preview'));
+console.log('Media Center editor preview and shared renderer contracts passed');

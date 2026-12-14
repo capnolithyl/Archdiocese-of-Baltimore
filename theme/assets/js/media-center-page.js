@@ -1,5 +1,10 @@
 (() => {
 	const init = root => {
+		if (root.dataset.mediaInitialized) return;
+		root.dataset.mediaInitialized = 'true';
+		const preview = root.hasAttribute?.('data-media-preview') || false;
+		const doc = root.ownerDocument || document;
+		const view = doc.defaultView || window;
 		const form = root.querySelector('[data-media-form]');
 		const results = root.querySelector('[data-media-results]');
 		const status = root.querySelector('[data-media-status]');
@@ -26,16 +31,17 @@
 				const move = direction => {
 					const card = track.firstElementChild;
 					if (!card) return;
-					const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+					const gap = parseFloat((view.getComputedStyle || getComputedStyle)(track).columnGap) || 0;
 					const step = card.getBoundingClientRect().width + gap;
-					const rtl = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
-					track.scrollBy({left: direction * rtl * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+					const rtl = (view.getComputedStyle || getComputedStyle)(track).direction === 'rtl' ? -1 : 1;
+					track.scrollBy({left: direction * rtl * step, behavior: (view.matchMedia || matchMedia)('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 				};
 				prev.addEventListener('click', () => move(-1));
 				next.addEventListener('click', () => move(1));
 				track.addEventListener('scroll', update, {passive:true});
-				if (typeof ResizeObserver !== 'undefined') {
-					const observer = new ResizeObserver(update);
+				const Observer = view.ResizeObserver || (typeof ResizeObserver !== 'undefined' ? ResizeObserver : null);
+				if (Observer) {
+					const observer = new Observer(update);
 					observer.observe(track);
 					observers.push(observer);
 				}
@@ -71,11 +77,11 @@
 				const data = await response.json();
 				if (controller.signal.aborted || request !== controller) return;
 				if (typeof data.html !== 'string') throw new Error('Invalid response');
-				const focused = results.contains(document.activeElement);
+				const focused = results.contains(doc.activeElement);
 				results.innerHTML = data.html;
 				initSliders();
 				if (focused) { results.tabIndex = -1; results.focus(); }
-				if (push) updateURL(values);
+				if (push && !preview) updateURL(values);
 				status.textContent = root.dataset.mediaUpdated || 'Media results updated.';
 			} catch (failure) {
 				if (controller.signal.aborted || request !== controller) return;
@@ -88,7 +94,7 @@
 		}
 		for (const box of boxes) box.addEventListener('change', () => refresh());
 		form.addEventListener('submit', event => {
-			if (!apply.hidden) return; // standard GET fallback after an error
+			if (!preview && !apply.hidden) return; // standard GET fallback after an error
 			event.preventDefault();
 			refresh();
 		});
@@ -98,11 +104,19 @@
 			for (const box of boxes) box.checked = false;
 			refresh();
 		});
-		window.addEventListener('popstate', () => { readURL(); refresh(false); });
+		const onPop = () => { readURL(); refresh(false); };
+		if (!preview) window.addEventListener('popstate', onPop);
 		apply.hidden = true;
 		syncClear();
 		initSliders();
+		if (preview) refresh(false);
+		return () => {
+			request?.abort();
+			observers.forEach(observer => observer.disconnect());
+			if (!preview) window.removeEventListener('popstate', onPop);
+		};
 	};
+	window.baltMediaCenterInit = init;
 	const start = () => document.querySelectorAll('[data-media-hub]').forEach(init);
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
 	else start();

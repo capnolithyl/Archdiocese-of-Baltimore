@@ -27,3 +27,27 @@
 /**
  * Add your editor styles below:
  */
+
+/* Page-template previews live beside, never inside, the editable block list. */
+.balt-media-editor-hero,
+.balt-media-editor-preview {
+	@apply box-border mx-auto w-full max-w-none text-start;
+}
+.balt-media-editor-hero { @apply mt-6 mb-6; }
+.balt-media-editor-preview {
+	@apply mt-8 mb-8;
+	container-type: inline-size;
+}
+.balt-media-editor-preview .balt-media-editor-grid {
+	@apply grid grid-cols-1;
+}
+@container (min-width: 760px) {
+	.balt-media-editor-preview .balt-media-editor-grid { @apply grid-cols-[220px_minmax(0,1fr)]; }
+	.balt-media-editor-preview .balt-media-editor-grid aside { @apply border-r border-b-0; }
+	.balt-media-editor-preview .balt-media-editor-grid fieldset > div { @apply grid-cols-1; }
+	.balt-media-editor-preview .balt-media-slide { @apply basis-[calc((100%-36px)/2.25)]; }
+}
+@container (min-width: 1150px) {
+	.balt-media-editor-preview .balt-media-editor-grid { @apply grid-cols-[300px_minmax(0,1fr)]; }
+	.balt-media-editor-preview .balt-media-slide { @apply basis-[calc((100%-72px)/3.3)]; }
+}

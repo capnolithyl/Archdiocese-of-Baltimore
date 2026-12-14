@@ -229,6 +229,7 @@ jobs:
           php tests/media-center-header-link-smoke.php
           php tests/media-center-page-smoke.php
           node tests/media-center-page-smoke.mjs
+          node tests/media-center-editor-smoke.mjs
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
 
