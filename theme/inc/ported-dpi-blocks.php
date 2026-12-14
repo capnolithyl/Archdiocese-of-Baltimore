@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function balt_ported_dpi_block_slugs(): array {
-	return array( 'hero', 'feature-banner', 'community-slider', 'stats' );
+	return array( 'hero', 'feature-banner', 'stats' );
 }
 
 function balt_register_ported_dpi_assets(): void {
@@ -235,7 +235,7 @@ function balt_hero_block_metadata( array $metadata ): array {
 add_filter( 'dpi_blocks/block_metadata/hero', 'balt_hero_block_metadata' );
 
 /**
- * These four blocks use Tailwind from the Baltimore theme. Other DPI plugin
+ * These three blocks use Tailwind from the Baltimore theme. Other DPI plugin
  * blocks continue to load their own styles, scripts and dependencies.
  */
 function balt_ported_dpi_style_handles( array $args, string $block_name ): array {
@@ -243,7 +243,7 @@ function balt_ported_dpi_style_handles( array $args, string $block_name ): array
 		return $args;
 	}
 
-	$needs_slick = in_array( $block_name, array( 'dpi/hero', 'dpi/feature-banner', 'dpi/community-slider' ), true );
+	$needs_slick = in_array( $block_name, array( 'dpi/hero', 'dpi/feature-banner' ), true );
 	$args['style_handles'] = $needs_slick
 		? array( defined( 'DPI_BLOCKS_VERSION' ) ? 'dpi-blocks-slick' : 'balt-ported-dpi-slick' )
 		: array();
@@ -256,9 +256,9 @@ add_filter( 'register_block_type_args', 'balt_ported_dpi_style_handles', 100, 2 
 /** Theme-owned blocks do not need the old plugin CSS or its initializer. */
 function balt_ported_dpi_asset_requirements( array $requirements, array $context ): array {
 	$name = $context['block_name'] ?? '';
-	if ( in_array( $name, array( 'dpi/hero', 'dpi/feature-banner', 'dpi/community-slider', 'dpi/stats' ), true ) ) {
+	if ( in_array( $name, array( 'dpi/hero', 'dpi/feature-banner', 'dpi/stats' ), true ) ) {
 		$requirements['styles'] = false;
-		if ( in_array( $name, array( 'dpi/hero', 'dpi/feature-banner', 'dpi/community-slider' ), true ) ) {
+		if ( in_array( $name, array( 'dpi/hero', 'dpi/feature-banner' ), true ) ) {
 			$requirements['script'] = false;
 			$requirements['slick']  = false;
 		}
@@ -269,12 +269,12 @@ add_filter( 'dpi_blocks/block_asset_requirements', 'balt_ported_dpi_asset_requir
 
 /**
  * The plugin can still own block registration while this theme owns the
- * class-free markup and JavaScript selectors for these three carousels.
+ * class-free markup and JavaScript selectors for these two carousels.
  */
 function balt_enqueue_ported_dpi_interactions( string $html, array $block ): string {
 	if (
 		defined( 'DPI_BLOCKS_VERSION' )
-		&& in_array( $block['blockName'] ?? '', array( 'dpi/hero', 'dpi/feature-banner', 'dpi/community-slider' ), true )
+		&& in_array( $block['blockName'] ?? '', array( 'dpi/hero', 'dpi/feature-banner' ), true )
 	) {
 		wp_enqueue_script( 'balt-ported-dpi-interactions' );
 	}
