@@ -42,7 +42,7 @@ function absint($v):int{return abs((int)$v);}
 function get_field($key,$term){return $GLOBALS['selected_page']??0;}
 function get_post($id){return $GLOBALS['landing_posts'][$id]??null;}
 function get_page_by_path($slug){return $GLOBALS['landing_slugs'][$slug]??null;}
-function get_permalink($p){return '/'.$p->slug.'/';}
+function get_permalink($p){return '/'.(is_int($p)?$p:$p->slug).'/';}
 function landing_page($slug,$status='publish',$password=''){return (object)['post_type'=>'page','post_status'=>$status,'post_password'=>$password,'slug'=>$slug];}
 check(balt_policy_directory_url()==='','No broken archive fallback');
 $GLOBALS['landing_slugs']=['policies'=>landing_page('policies','draft'),'archdiocese-policies'=>landing_page('archdiocese-policies','publish','secret'),'policy-library'=>landing_page('policy-library')];
@@ -71,3 +71,31 @@ check(array_map(fn($p)=>$p->ID,$rows[0]['posts'])===[100,101],'All numbered docu
 check($rows[1]['posts'][0]->ID===700,'Direct assignment stays standalone');
 check(balt_policy_root_term($deep)===$root&&balt_policy_term(100)===$folder,'Root and most specific assigned term resolve');
 echo "Taxonomy folders and standalone policy navigation passed\n";
+
+/** WordPress load_template() imports global $post into the template scope. */
+function wp_unique_id($prefix){return $prefix.'1';}
+function esc_attr($value){return htmlspecialchars((string)$value,ENT_QUOTES);}
+function esc_html($value){return esc_attr($value);}
+function esc_url($value){return esc_attr($value);}
+function esc_attr_e($value,$domain){echo esc_attr($value);}
+function esc_html_e($value,$domain){echo esc_html($value);}
+function get_the_title($id){return $GLOBALS['sidebar_titles'][$id]??'';}
+function get_template_part(...$args):void{}
+function render_policy_sidebar(array $args):string{
+ global $post;
+ ob_start();
+ require dirname(__DIR__).'/theme/template-parts/components/policy-sidebar.php';
+ return ob_get_clean();
+}
+$selected=nav_fixture(100,'100 Construction');
+$last=nav_fixture(602,'602 Questions and Answers');
+$GLOBALS['post']=$selected;
+$GLOBALS['sidebar_titles']=[100=>$selected->post_title,602=>$last->post_title];
+$sidebar=render_policy_sidebar(['entries'=>[
+ ['term'=>$folder,'posts'=>[$selected]],
+ ['term'=>term_fixture(13,10,'Facility Rental'),'posts'=>[$last]],
+],'current_id'=>100,'term_url'=>'/facilities/','name'=>'Facilities']);
+check($GLOBALS['post']===$selected,'Sidebar must preserve the global current post after rendering all folders');
+check(str_contains($sidebar,'href="/100/" aria-current="page"'),'Selected policy remains active');
+check(str_contains($sidebar,'602 Questions and Answers'),'Later policy remains visible in sidebar');
+echo "Policy sidebar preserves the current post context\n";
