@@ -37,7 +37,7 @@ $link = static function ( $post ) use ( $current ) {
 			<section id="<?php echo esc_attr( $instance . '-' . $key ); ?>" data-policy-nav-panel="<?php echo esc_attr( $key ); ?>" aria-labelledby="<?php echo esc_attr( $instance . '-heading-' . $key ); ?>">
 				<button type="button" data-policy-back hidden class="flex w-full cursor-pointer items-center gap-2 border-0 bg-transparent px-5 py-2.5 text-start text-xs font-bold text-primary hover:bg-[#e5e7eb]"><svg aria-hidden="true" viewBox="0 0 16 16" class="size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m10 3-5 5 5 5"/></svg><?php esc_html_e( 'All policy groups', 'baltimore' ); ?></button>
 				<h2 id="<?php echo esc_attr( $instance . '-heading-' . $key ); ?>" data-policy-folder-label class="m-0 border-y border-[#e5e7eb] px-5 py-2.5 font-body text-sm font-bold leading-snug text-primary"><?php echo esc_html( $entry['term']->name ); ?></h2>
-				<ul class="m-0 list-none p-0"><?php foreach ( $entry['posts'] as $post ) { $link( $post ); } ?></ul>
+				<ul class="m-0 list-none p-0"><?php foreach ( $entry['posts'] as $policy_post ) { $link( $policy_post ); } ?></ul>
 			</section>
 		<?php endforeach; ?>
 	</div>
