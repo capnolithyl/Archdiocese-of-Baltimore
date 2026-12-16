@@ -29,3 +29,6 @@ baltimore.zip
 
 # Other editor/project settings:
 .idea/
+
+# Standalone migration plugin package
+/baltimore-content-migration.zip

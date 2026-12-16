@@ -1,0 +1,32 @@
+name: Build migration plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/baltimore-content-migration/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate plugin
+        working-directory: plugins/baltimore-content-migration
+        run: |
+          find . -type f -name '*.php' -print0 | xargs -0 -n 1 php -l
+          php tests/catalog-contract.php.txt
+          php tests/live-contract.php.txt
+          php tests/ministry-contract.php.txt
+      - name: Package plugin separately from theme
+        working-directory: plugins
+        run: zip -r ../baltimore-content-migration.zip baltimore-content-migration
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baltimore-content-migration
+          path: baltimore-content-migration.zip
+          if-no-files-found: error
