@@ -99,3 +99,12 @@ assert.equal(first.panel.hidden,false);
 first.back.events.click();assert.equal(list.hidden,false);
 second.button.events.click();assert.equal(second.panel.hidden,false);assert.equal(first.panel.hidden,true);
 console.log('Ministry drill-down without search and reduced motion passed');
+
+assert.equal(ministryNav.dataset.policyNavReady,'true','Stable-height styling activates only after navigation initialization');
+const ministryCSS=read('tailwind/custom/components/ministries.css');
+for(const token of ['[data-policy-nav-ready]','grid-area: 1 / 1','display: block !important','visibility: hidden','pointer-events: none','max-height: calc(280px - 1rem)']) assert.ok(ministryCSS.includes(token),token);
+for(const p of ['theme/style.css','theme/style-editor.css']) {
+ const compiled=read(p);
+ assert.ok(compiled.includes('data-policy-nav-ready'),p+' missing stable ministry panel layout');
+}
+console.log('Ministry stable-height panel layout contracts passed');

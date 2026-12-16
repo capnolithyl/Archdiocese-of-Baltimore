@@ -56,6 +56,7 @@
 		input?.addEventListener('input', () => render());
 		if (control) control.hidden = false;
 		render();
+		root.dataset.policyNavReady = 'true';
 	}
 	function init(root) {
 		const control = root.querySelector('[data-policy-search]');

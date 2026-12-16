@@ -36,3 +36,33 @@
 	left: auto;
 	right: auto;
 }
+
+/* Stack the enhanced drill-down panels in one grid cell. Hidden panels
+ * contribute their natural height without being visible or interactive.
+ * This reserves the tallest panel from the first render, without JS
+ * measurements or assumptions about row counts, font loading or wrapping. */
+.balt-ministry-page [data-policy-nav-ready] .balt-policy-sidebar__list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+}
+.balt-ministry-page [data-policy-nav-ready] .balt-policy-sidebar__list > :is([data-policy-nav-root], [data-policy-nav-panel]) {
+	grid-area: 1 / 1;
+	min-width: 0;
+}
+.balt-ministry-page [data-policy-nav-ready] .balt-policy-sidebar__list > :is([data-policy-nav-root], [data-policy-nav-panel])[hidden] {
+	display: block !important;
+	visibility: hidden;
+	pointer-events: none;
+}
+/* Keep the existing compact mobile sidebar limit. Each visible panel
+ * scrolls independently, rather than scrolling into invisible panels. */
+@media (max-width: 991px) {
+	.balt-ministry-page [data-policy-nav-ready] .balt-policy-sidebar__list {
+		overflow: hidden;
+	}
+	.balt-ministry-page [data-policy-nav-ready] .balt-policy-sidebar__list > :is([data-policy-nav-root], [data-policy-nav-panel]) {
+		max-height: calc(280px - 1rem);
+		overflow-y: auto;
+	}
+}
