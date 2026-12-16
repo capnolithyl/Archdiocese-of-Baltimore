@@ -24,8 +24,8 @@ function wp_strip_all_tags( $s ) { return strip_tags( $s ); }
 function register_post_type( $name, $args ) { $GLOBALS['registered'][$name] = $args; }
 function register_taxonomy( $name, $type, $args ) { $GLOBALS['registered'][$name] = $args; }
 function is_admin() { return false; }
-function get_the_title( $p ) { return $p->post_title; }
-function get_permalink( $p ) { return '/ministry/' . $p->ID . '/'; }
+function get_the_title( $p ) { if ( is_int( $p ) ) { foreach ( $GLOBALS['posts'] ?? array() as $post ) { if ( $post->ID === $p ) { return $post->post_title; } } return ''; } return $p->post_title; }
+function get_permalink( $p ) { return '/ministry/' . ( is_int( $p ) ? $p : $p->ID ) . '/'; }
 function get_the_terms( $id, $tax ) { return $GLOBALS['membership'][$id] ?? false; }
 function get_term( $id, $tax ) { return $GLOBALS['terms'][$id] ?? null; }
 function balt_get_default_featured_image_id() { return 8; }
@@ -55,3 +55,20 @@ check( substr_count( $html, '<details' ) === 2 && substr_count( $html, '<summary
 check( strpos( $html, 'href="/ministry/2/"' ) !== false && strpos( $html, 'href="/ministry/3/"' ) !== false, 'Direct and nested ministry links' );
 check( strpos( $html, 'group-1' ) === false, 'No group destination' );
 echo "Ministries registration, public query, alphabetical groups, columns and accessible renderer passed\n";
+
+function wp_unique_id( $prefix ) { return $prefix . '1'; }
+function esc_attr( $s ) { return esc_html( (string) $s ); }
+function get_posts( $args ) { $GLOBALS['sidebar_query'] = $args; return $GLOBALS['posts']; }
+function get_post_thumbnail_id( $id ) { return 0; }
+$nav = balt_ministry_navigation();
+check( $sidebar_query['has_password'] === false && $sidebar_query['post_status'] === 'publish', 'Sidebar only queries public records' );
+check( count( $nav ) === 4 && $nav[1]['term']->name === 'Divine Worship' && $nav[1]['posts'][0]->ID === 4, 'Shared sidebar data preserves sorted groups and links' );
+check( balt_ministry_single_hero( 3 )['image_id'] === 8 && balt_ministry_single_hero( 3 )['hero_title'] === 'Worship Resources', 'Single hero inherits archive image and post title' );
+$posts[] = new WP_Post( 9, 'Divine Worship: About' );
+check( balt_ministry_sidebar_label( $posts[count($posts)-1], $terms[1] ) === 'About', 'Grouped sidebar removes duplicate group prefix' );
+$args = array( 'variant' => 'ministries', 'entries' => $nav, 'current_id' => 3, 'archive_url' => '/ministries/', 'link_label' => 'balt_ministry_sidebar_label' );
+ob_start(); require dirname( __DIR__ ) . '/theme/template-parts/components/policy-sidebar.php'; $markup = ob_get_clean();
+check( str_contains( $markup, 'data-policy-active="1"' ) && str_contains( $markup, 'data-current-group' ), 'Current group opens automatically' );
+check( str_contains( $markup, 'href="/ministries/"' ) && str_contains( $markup, 'aria-current="page"' ), 'Archive link and current ministry' );
+check( ! str_contains( $markup, 'data-policy-search' ) && str_contains( $markup, 'All Ministries' ), 'Ministries have no search and use correct back label' );
+echo "Ministry single hero and shared sidebar rendering passed\n";

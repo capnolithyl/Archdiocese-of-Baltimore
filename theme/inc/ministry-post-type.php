@@ -153,3 +153,61 @@ function balt_ministry_archive_hero(): array {
 		'image_id'   => $image ?: (int) balt_get_default_featured_image_id(),
 	);
 }
+
+/** Adapt the existing alphabetical ministry catalog to the shared policy navigation. */
+function balt_ministry_sidebar_entries( array $posts ): array {
+	$by_key = array();
+	foreach ( $posts as $post ) {
+		if ( $post instanceof WP_Post ) { $by_key[ 'post-' . $post->ID ] = $post; }
+	}
+	$entries = array();
+	foreach ( balt_ministry_directory_entries( $posts ) as $entry ) {
+		if ( $entry['children'] ) {
+			$term = get_term( (int) substr( $entry['key'], 6 ), 'balt_ministry_group' );
+			if ( ! $term instanceof WP_Term ) { continue; }
+			$entries[] = array( 'term' => $term, 'posts' => array_map( static fn( $child ) => $by_key[ $child['key'] ], $entry['children'] ) );
+		} else {
+			$entries[] = array( 'term' => null, 'posts' => array( $by_key[ $entry['key'] ] ) );
+		}
+	}
+	return $entries;
+}
+
+function balt_ministry_navigation(): array {
+	return balt_ministry_sidebar_entries( get_posts( array(
+		'post_type' => 'balt_ministry',
+		'post_status' => 'publish',
+		'has_password' => false,
+		'posts_per_page' => -1,
+		'orderby' => array( 'title' => 'ASC', 'ID' => 'ASC' ),
+		'suppress_filters' => false,
+	) ) );
+}
+
+/** The group already supplies context: shorten explicit group-prefixed titles. */
+function balt_ministry_sidebar_label( WP_Post $post, ?WP_Term $term = null ): string {
+	$title = (string) get_the_title( $post->ID );
+	if ( $term ) {
+		if ( 0 === strcasecmp( trim( $title ), trim( $term->name ) ) ) {
+			return __( 'About', 'baltimore' );
+		}
+		$prefix = $term->name . ':';
+		if ( 0 === strncasecmp( $title, $prefix, strlen( $prefix ) ) ) {
+			return trim( substr( $title, strlen( $prefix ) ) ) ?: $title;
+		}
+	}
+	return $title;
+}
+
+/** Respect the existing editor-managed hero, then inherit the archive image. */
+function balt_ministry_single_hero( int $id ): array {
+	$archive = balt_ministry_archive_hero();
+	$title = function_exists( 'get_field' ) ? trim( (string) get_field( 'balt_interior_title', $id ) ) : '';
+	$eyebrow = function_exists( 'get_field' ) ? trim( (string) get_field( 'balt_interior_eyebrow', $id ) ) : '';
+	return array(
+		'hero_title' => $title ?: get_the_title( $id ),
+		'eyebrow'    => $eyebrow ?: __( 'Ministries & Offices', 'baltimore' ),
+		'image_id'   => (int) get_post_thumbnail_id( $id ) ?: $archive['image_id'],
+		'heading_tag' => 'p',
+	);
+}

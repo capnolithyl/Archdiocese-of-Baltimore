@@ -21,3 +21,18 @@
 @media (prefers-reduced-motion: reduce) {
 	.balt-ministry-toggle::after { transition: none; }
 }
+
+/* The single-ministry navigation shares the policy layout and controller.
+ * Figma uses a flat navy highlight rather than the policy pointer. */
+.balt-ministry-page .balt-policy-sidebar__list a[aria-current="page"]::after { @apply hidden; }
+.balt-ministry-page [data-current-group] { @apply bg-primary text-white hover:bg-primary; }
+.balt-ministry-page .balt-policy-sidebar__list > ul > li:first-child a:hover { @apply bg-transparent; }
+.balt-ministry-page .balt-ministry-document__body { @apply mx-0; }
+/* Keep full-width editorial blocks inside the content column, not across the sidebar. */
+.balt-ministry-document__body :is(.alignfull,.balt-full-bleed) {
+	width: 100%;
+	max-width: 100%;
+	margin-inline: 0;
+	left: auto;
+	right: auto;
+}

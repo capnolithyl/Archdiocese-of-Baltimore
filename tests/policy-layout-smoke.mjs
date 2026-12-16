@@ -90,3 +90,12 @@ for(const markup of [single,category])assert.ok(markup.includes("md5_file( get_t
 const versionPattern=/(define\s*\(\s*'BALT_VERSION'\s*,\s*')[^']*('\s*\)\s*;)/;
 assert.match(read('theme/functions.php'),versionPattern);
 assert.ok(read('node_scripts/zip.js').includes(versionPattern.source),'Bundle must recognize actual theme version declaration');
+
+// The same navigation controller must also work without search fields (ministries).
+const ministryNav={...nav,dataset:{policyActive:'11'},querySelector:s=>({'[data-policy-empty]':navEmpty,'[data-policy-nav-root]':list})[s]};
+runInNewContext(read('theme/assets/js/policy-filter.js'),{document:{readyState:'complete',querySelectorAll:()=>[ministryNav]},window:{matchMedia:()=>({matches:true})}});
+assert.equal(list.hidden,true);
+assert.equal(first.panel.hidden,false);
+first.back.events.click();assert.equal(list.hidden,false);
+second.button.events.click();assert.equal(second.panel.hidden,false);assert.equal(first.panel.hidden,true);
+console.log('Ministry drill-down without search and reduced motion passed');

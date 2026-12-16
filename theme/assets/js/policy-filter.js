@@ -1,4 +1,4 @@
-// Search the complete visible category index or sidebar, without changing URLs.
+// Shared directory drill-down and optional policy search, without changing URLs.
 (() => {
 	const normalize = (s) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
 	function initNav(root, control, input, empty, status) {
@@ -9,7 +9,7 @@
 		const matches = (text, terms) => terms.every(term => normalize(text).includes(term));
 		let active = panels.some(panel => panel.dataset.policyNavPanel === root.dataset.policyActive) ? root.dataset.policyActive : '';
 		function render(animate = false, backwards = false) {
-			const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+			const terms = normalize(input?.value ?? '').split(/\s+/).filter(Boolean);
 			const searching = terms.length > 0;
 			list.hidden = !searching && !!active;
 			for (const button of buttons) {
@@ -27,7 +27,7 @@
 			}
 			const count = items.filter(item => !item.hidden && !item.closest('[data-policy-nav-panel]')?.hidden && !item.closest('[data-policy-nav-root]')?.hidden).length;
 			empty.hidden = searching ? count > 0 : items.length > 0;
-			status.textContent = searching ? status.dataset.countTemplate.replace('%1$s', String(count)).replace('%2$s', String(items.length)) : '';
+			if (status) status.textContent = searching ? status.dataset.countTemplate.replace('%1$s', String(count)).replace('%2$s', String(items.length)) : '';
 			if (animate && !searching) {
 				const target = active ? panels.find(panel => panel.dataset.policyNavPanel === active) : list;
 				if (target?.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -53,8 +53,8 @@
 			render(true, true);
 			buttons.find(button => button.dataset.policyOpen === previous)?.focus();
 		});
-		input.addEventListener('input', () => render());
-		control.hidden = false;
+		input?.addEventListener('input', () => render());
+		if (control) control.hidden = false;
 		render();
 	}
 	function init(root) {
@@ -62,8 +62,9 @@
 		const input = control?.querySelector('input');
 		const empty = root.querySelector('[data-policy-empty]');
 		const status = root.querySelector('[data-policy-status]');
-		if (!input || !empty || !status) return;
+		if (!empty) return;
 		if (root.hasAttribute('data-policy-nav')) { initNav(root, control, input, empty, status); return; }
+		if (!input || !status) return;
 		const items = Array.from(root.querySelectorAll('[data-policy-item]'), item => ({ item, text: normalize(item.textContent) }));
 		const groups = Array.from(root.querySelectorAll('[data-policy-group]'));
 		function update() {
