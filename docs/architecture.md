@@ -1,6 +1,8 @@
 # Archdiocese of Baltimore Project Architecture
 
-Last updated: 2026-08-25
+Last updated: 2026-12-16
+
+For editor-facing instructions, see [Website blocks: content and support guide](blocks.md). This document is for technical maintenance.
 
 This document is the living technical reference for the Archdiocese of Baltimore WordPress rebuild. It records current ownership boundaries, content models, development/deployment conventions, and major architectural decisions so they do not have to be reconstructed later from code or conversation history.
 
@@ -27,14 +29,14 @@ The production implementation is WordPress/PHP with Tailwind/PostCSS and small, 
 - Tailwind CSS 4/PostCSS for the theme styling/build layer.
 - esbuild for the small JavaScript build used by the theme.
 - Normal WordPress Media Library for uploads.
-- Native WordPress search unless requirements materially change.
+- WordPress search with theme-provided predictive suggestions and configurable quicklinks.
 - NGINX/AccelerateWP handle server-level caching; the theme must remain cache-safe but does not own that stack.
 - No dedicated SEO plugin is assumed at this stage.
 - Google Fonts are used for production typography where required by the approved design.
 
 ## 3. Repository and Ownership Boundary
 
-The theme and `dpi-blocks` intentionally have different responsibilities.
+The theme and `dpi-blocks` intentionally have different responsibilities. The migration plugin is a separate project tool intended to live under `plugins/baltimore-content-migration/`; the repository has its independent packaging workflow and setup instructions in [plugins/README.md](../plugins/README.md). Its files are never part of the theme bundle.
 
 ### Baltimore theme owns
 
@@ -43,7 +45,7 @@ The theme and `dpi-blocks` intentionally have different responsibilities.
 - Baltimore-specific presentation and styling.
 - `theme.json` design-system settings.
 - Baltimore-specific ACF field groups and Options Pages.
-- Theme-owned copies of `dpi/hero`, `dpi/five-pillars`, `dpi/feature-banner`, `dpi/community-slider`, and `dpi/stats` including their ACF fields and runtime assets. When DPI Blocks is active, its template override resolver uses the copies under `dpi-blocks/blocks/`; when inactive, the theme registers the same block names independently.
+- Theme-owned copies of `dpi/hero`, `dpi/feature-banner`, and `dpi/stats` including their ACF fields and runtime assets. When DPI Blocks is active, its template override resolver uses the copies under `dpi-blocks/blocks/`; when inactive, the theme registers the same block names independently.
 - Site-specific Gutenberg patterns/compositions.
 - Site-specific relationships and integration code where those relationships are not reusable enough to belong in the plugin.
 - Presentation/integration of the GIS plugin.
@@ -51,7 +53,7 @@ The theme and `dpi-blocks` intentionally have different responsibilities.
 
 ### DPI Blocks owns
 
-- Reusable custom Gutenberg/ACF blocks **excluding the five theme-owned copies listed above**.
+- Reusable custom Gutenberg/ACF blocks **excluding the three theme-owned copies listed above**. Pillars and Community Slider are retired from Baltimore and excluded from the inserter.
 - Each reusable block's `block.json` registration.
 - Reusable block render templates/rendering helpers.
 - Reusable block JavaScript/behavior.
@@ -68,7 +70,7 @@ A reusable component should not contain Baltimore-specific colors, copy, URLs, o
 
 ACF Local JSON is split by owner:
 
-- Baltimore-specific field groups and the five copied block field groups: `theme/acf-json/` in the Baltimore theme repository.
+- Baltimore-specific field groups and the three copied block field groups: `theme/acf-json/` in the Baltimore theme repository.
 - Remaining reusable block/content-module field groups: the `acf-json/` owned by `dpi-blocks`.
 
 Do not keep the same field group in both repositories.
@@ -121,20 +123,21 @@ Create a Custom Post Type when an object has its own identity, URL, metadata, ar
 | Content | Canonical model | Owner | Notes |
 | --- | --- | --- | --- |
 | News/articles | WordPress Posts | WordPress/theme | Use normal posts unless a later editorial requirement justifies a separate model. |
-| Ministries | Ministry CPT | DPI Blocks opt-in module | Public canonical ministry records; Baltimore may extend with site-specific fields/relationships. |
-| Offices | Office CPT | DPI Blocks opt-in module | Reusable public office records. The Office module is intentionally reusable for diocesan/institutional projects. |
-| Staff | Staff CPT | DPI Blocks opt-in module | Public canonical staff records; query these rather than duplicating staff data in pages. |
-| Campaigns | WordPress Pages | WordPress/theme | Use Pages/patterns by default. Create a Campaign CPT only if a real independent lifecycle/archive emerges. |
+| Ministries | `balt_ministry` | Baltimore theme | Public records, `/ministries/` archive and grouped sidebar; `balt_ministry_group` is non-public organizational taxonomy. |
+| Offices | Potential reusable Office CPT | DPI Blocks opt-in module | Separate Office module is not established by the current Baltimore theme. |
+| Staff | `balt_staff` | Baltimore theme | Public canonical staff records and departments taxonomy; Staff Grid can select these records. |
+| Campaigns | `balt_campaign` | Baltimore theme | One of six Media Center types, with its own categories and archive. |
 | Resources | No CPT by default | Page/block context | Store as editable links/files in the relevant page, Office, member-resource area, or reusable block. |
 | Parishes | GIS plugin custom data | GIS plugin | Not a theme CPT. |
 | Schools | GIS plugin custom data | GIS plugin | Not a theme CPT. |
 | Jobs | GIS plugin custom data | GIS plugin | Not a theme CPT. |
-| Events | Conditional | Event plugin/custom model if required | Only create a custom Event CPT if this project owns event management. |
-| Podcasts/Videos/Press/Letters/Homilies | Conditional shared Media model | TBD | Consider one Media CPT + type taxonomy only if the items genuinely share fields, lifecycle, archive, and editorial behavior. Do not create a CPT for every homepage tab. |
+| Events | Separate event content | Event plugin / legacy `balt_event` | Legacy CPT remains registered; Events are excluded from Media Center. |
+| Podcasts/Videos/Press/Letters/Homilies | Separate `balt_*` CPTs | Baltimore theme | Each has its own hierarchical categories and archive. Dedicated Media Center page aggregates six media types; specialized player integrations remain separate. |
+| Policies | `balt_policy` | Baltimore theme | Hierarchical records and `balt_policy_category` with nested groups; regular page hosts the directory. |
 
 ### Relationships
 
-Plan the core institutional relationships around:
+The following is a prospective relationship model, not a claim that the current theme implements all of these associations:
 
 ```text
 Ministry
@@ -331,8 +334,8 @@ VS Code SFTP `uploadOnSave` may be used as a fast local development convenience,
 ## 11. Git and CI Workflow
 
 - GitHub is canonical for both repositories.
-- Use `main` plus focused feature branches; no separate `develop` branch is required.
-- Significant work should use a focused feature branch and pull request.
+- Commit routine work directly to `main`; no PR required for this single-developer project.
+- Use focused branches for major experiments when isolation is useful.
 - Use clear commit messages such as `feat:`, `fix:`, `perf:`, `docs:`, and similar intent-oriented prefixes.
 - Never commit passwords, API keys, SFTP credentials, production-only paths, or other secrets.
 
@@ -358,19 +361,23 @@ This section records decisions that materially affect implementation. Add or sup
 | 2026-08 | Accepted | The production site uses a classic PHP WordPress theme, not Full Site Editing/block templates. |
 | 2026-08 | Accepted | Tailwind/PostCSS is the theme styling/build layer; do not introduce a competing frontend framework without a concrete requirement. |
 | 2026-08 | Superseded | Reusable Gutenberg/ACF blocks live in the separate `dpi-blocks` plugin rather than the Baltimore theme. |
-| 2026-11-18 | Accepted | Five blocks (`dpi/hero`, `dpi/five-pillars`, `dpi/feature-banner`, `dpi/community-slider`, `dpi/stats`) now live in the Baltimore theme, retaining their identifiers and ACF field keys. Other plugin modules remain separate. |
+| 2026-11-18 | Superseded | Five blocks (`dpi/hero`, `dpi/five-pillars`, `dpi/feature-banner`, `dpi/community-slider`, `dpi/stats`) now live in the Baltimore theme, retaining their identifiers and ACF field keys. Other plugin modules remain separate. |
 | 2026-08 | Accepted | Baltimore-specific ACF Local JSON belongs in the theme; reusable plugin fields belong in `dpi-blocks`. |
-| 2026-08 | Accepted | Ministry, Staff, and Office are canonical CPTs supplied through opt-in reusable DPI Blocks content modules, with Baltimore-specific extensions where necessary. |
-| 2026-08 | Accepted | News remains WordPress Posts; Campaigns remain Pages by default; Resources are not a CPT by default. |
+| 2026-08 | Superseded | Ministry, Staff, and Office are canonical CPTs supplied through opt-in reusable DPI Blocks content modules, with Baltimore-specific extensions where necessary. |
+| 2026-08 | Superseded | News remains WordPress Posts; Campaigns remain Pages by default; Resources are not a CPT by default. |
 | 2026-08 | Conditional | Event gets a custom CPT only if this project owns event management. |
-| 2026-08 | Conditional | A shared Media CPT is created only if Podcasts/Videos/Press/Letters/Homilies genuinely share a data model and lifecycle. |
+| 2026-08 | Superseded | A shared Media CPT is created only if Podcasts/Videos/Press/Letters/Homilies genuinely share a data model and lifecycle. |
 | 2026-08 | Accepted | Parish, School, and Job directory data/business logic remain owned by the existing GIS plugin and its custom database tables. |
 | 2026-08 | Accepted | Gravity Forms owns form processing; the theme owns form presentation. |
-| 2026-08 | Accepted | Normal WordPress Media Library and native WordPress search are the baseline. |
+| 2026-08 | Superseded | Normal WordPress Media Library and native WordPress search are the baseline. |
 | 2026-08 | Accepted | Server caching is owned by NGINX/AccelerateWP rather than theme code. |
-| 2026-08 | Accepted | GitHub uses `main` plus focused feature branches; GitHub Actions validates builds while local SFTP handles deployment. |
+| 2026-08 | Superseded | GitHub uses `main` plus focused feature branches; GitHub Actions validates builds while local SFTP handles deployment. |
 | 2026-08 | Accepted | The staging WordPress installation becomes production at launch; there is no separate production WordPress instance in the baseline plan. |
 | 2026-08 | Accepted | ACF global options are limited to genuine global settings such as contact information, office hours, social links, header images, and footer settings. Existing specialized plugins retain ownership of their own global settings, including alerts. |
+
+| 2026-12-16 | Accepted | Three DPI block copies and nine Baltimore blocks are theme-owned; the legacy Contact & Form block is hidden for new insertion in favor of its native pattern. |
+| 2026-12-16 | Accepted | Ministry, Staff, Policy and six media content types are theme-owned. Events stay outside the Media Center. |
+| 2026-12-16 | Accepted | Routine changes go directly to main. Predictive search and editable quicklinks are implemented. Migration packaging is separate from the theme. |
 
 ## 14. Maintaining This Document
 
