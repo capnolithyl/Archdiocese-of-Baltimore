@@ -39,6 +39,7 @@ jobs:
       - name: Verify Policy post type and scoped search
         run: |
           php tests/policy-post-type-smoke.php
+          php tests/ministry-archive-smoke.php
           node tests/policy-layout-smoke.mjs
 
       - name: Verify Resource Directory block

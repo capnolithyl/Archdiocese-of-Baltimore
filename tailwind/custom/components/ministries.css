@@ -1,0 +1,23 @@
+/* Ministries archive: independent columns and accessible native disclosures. */
+.balt-ministry-group > summary::-webkit-details-marker { display: none; }
+.balt-ministry-group > summary::marker { content: ''; }
+.balt-ministry-toggle::before,
+.balt-ministry-toggle::after {
+	content: '';
+	position: absolute;
+	inset: 50% auto auto 50%;
+	width: 12px;
+	height: 1.5px;
+	background: currentColor;
+	transform: translate(-50%, -50%);
+}
+.balt-ministry-toggle::after {
+	transform: translate(-50%, -50%) rotate(90deg);
+	transition: transform 180ms ease;
+}
+.balt-ministry-group[open] .balt-ministry-toggle::after {
+	transform: translate(-50%, -50%) rotate(0deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.balt-ministry-toggle::after { transition: none; }
+}
