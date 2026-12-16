@@ -1,0 +1,786 @@
+[
+  {
+    "name": "Facilities & Real Estate",
+    "slug": "facilities-real-estate",
+    "source": "https://www.policy.archbalt.org/facilities-real-estate/",
+    "groups": [
+      {
+        "name": "100 New Construction, Renovations and Capital Maintenance Projects",
+        "policies": [
+          {
+            "number": 100,
+            "title": "Policies and Procedures for New Construction, Renovations and Capital Maintenance Projects",
+            "legacy_title": "New Construction, Renovations and Capital Maintenance Projects"
+          },
+          {
+            "number": 101,
+            "title": "Capital Project Categories"
+          },
+          {
+            "number": 102,
+            "title": "Contract Policies"
+          },
+          {
+            "number": 103,
+            "title": "Policies for Professionals"
+          },
+          {
+            "number": 104,
+            "title": "Financial Policies"
+          },
+          {
+            "number": 105,
+            "title": "Procedures for Capital Projects"
+          },
+          {
+            "number": 106,
+            "title": "Capital Project Phases"
+          }
+        ],
+        "legacy_name": "Construction & Capital Projects"
+      },
+      {
+        "name": "200 Alienation of Property",
+        "policies": [
+          {
+            "number": 200,
+            "title": "Alienation of Property"
+          },
+          {
+            "number": 201,
+            "title": "Sale of Property"
+          },
+          {
+            "number": 202,
+            "title": "Purchase or Lease of Property"
+          },
+          {
+            "number": 203,
+            "title": "Donated Property"
+          }
+        ],
+        "legacy_name": "Property Transactions"
+      },
+      {
+        "name": "300 Real Estate | School",
+        "policies": [
+          {
+            "number": 300,
+            "title": "Real Estate Transactions Involving Buildings Used or Intended to Be Used as a Schools",
+            "legacy_title": "Real Estate Transactions Involving School Buildings"
+          },
+          {
+            "number": 301,
+            "title": "General Provisions"
+          }
+        ],
+        "legacy_name": "School Real Estate"
+      },
+      {
+        "name": "400 Proceeds of School Property",
+        "policies": [
+          {
+            "number": 400,
+            "title": "Use of Proceeds from the Sale or Lease of School Property"
+          },
+          {
+            "number": 401,
+            "title": "General Provisions"
+          },
+          {
+            "number": 402,
+            "title": "Use of Sale Proceeds"
+          },
+          {
+            "number": 403,
+            "title": "Use of Lease Proceeds from Parish School Buildings"
+          }
+        ],
+        "legacy_name": "School Property Proceeds"
+      },
+      {
+        "name": "500 Policies and Procedures for Cemeteries, Columbaria, and Mausoleums",
+        "policies": [
+          {
+            "number": 500,
+            "title": "Policies and Procedures for Cemeteries Columbaria and Mausoleums",
+            "legacy_title": "Policies and Procedures for Cemeteries, Columbaria and Mausoleums"
+          },
+          {
+            "number": 501,
+            "title": "Approval for Creation of Cemeteries"
+          },
+          {
+            "number": 502,
+            "title": "Maintaining Administrative Records"
+          },
+          {
+            "number": 503,
+            "title": "Financial and Administrative Matters"
+          }
+        ],
+        "legacy_name": "Cemeteries, Columbaria & Mausoleums"
+      },
+      {
+        "name": "600 Guidelines for Use or Rental of Church Facilities by Individuals or Outside Groups",
+        "policies": [
+          {
+            "number": 600,
+            "title": "Guidelines for Use or Rental of Church Facilities by Individuals or Outside Groups"
+          },
+          {
+            "number": 601,
+            "title": "Guidelines"
+          },
+          {
+            "number": 602,
+            "title": "Questions and Answers Guiding Use or Rental of Church Facilities by Individuals or Outside Groups",
+            "legacy_title": "Questions and Answers Guiding Use or Rental of Church Facilities"
+          }
+        ],
+        "legacy_name": "Church Facility Use & Rental"
+      },
+      {
+        "name": "",
+        "policies": [
+          {
+            "number": 700,
+            "title": "Deferred Maintenance Policy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fiscal Services",
+    "slug": "fiscal-services",
+    "source": "https://www.policy.archbalt.org/fiscal-services/",
+    "groups": [
+      {
+        "name": "100 Internal Control Procedures",
+        "policies": [
+          {
+            "number": 100,
+            "title": "Corporate Governance & Leadership"
+          },
+          {
+            "number": 101,
+            "title": "Budgeting"
+          },
+          {
+            "number": 102,
+            "title": "General Ledger & Financial Reporting"
+          },
+          {
+            "number": 103,
+            "title": "Receipts"
+          },
+          {
+            "number": 104,
+            "title": "Special Control Procedures for Schools"
+          },
+          {
+            "number": 105,
+            "title": "Disbursements"
+          },
+          {
+            "number": 106,
+            "title": "Payroll Records"
+          },
+          {
+            "number": 107,
+            "title": "Bank Account and Petty Cash Regulations"
+          },
+          {
+            "number": 108,
+            "title": "Charitable Contributions"
+          },
+          {
+            "number": 109,
+            "title": "Internal Control Policies for Related Organizations"
+          },
+          {
+            "number": 110,
+            "title": "Fundraiser Controls"
+          },
+          {
+            "number": 111,
+            "title": "Bank Fraud Prevention"
+          }
+        ],
+        "legacy_name": "Governance & Internal Controls"
+      },
+      {
+        "name": "200 Ethics | Whistle Blower Policy",
+        "policies": [
+          {
+            "number": 200,
+            "title": "Ethics | Whistle Blower Policy",
+            "legacy_title": "Ethics / Whistle Blower Policy"
+          },
+          {
+            "number": 201,
+            "title": "Reporting Suspected Fraud or Dishonest Conduct"
+          },
+          {
+            "number": 202,
+            "title": "Investigations Procedures"
+          },
+          {
+            "number": 203,
+            "title": "Actions Constituting Fraud"
+          },
+          {
+            "number": 204,
+            "title": "Maintaining Confidentiality"
+          },
+          {
+            "number": 205,
+            "title": "Whistle Blower Protections"
+          }
+        ],
+        "legacy_name": "Ethics & Whistleblower Protection"
+      },
+      {
+        "name": "300 Conflicts of Interest",
+        "policies": [
+          {
+            "number": 300,
+            "title": "Conflicts of Interest"
+          },
+          {
+            "number": 301,
+            "title": "Conflicts of Interest Prohibited"
+          },
+          {
+            "number": 302,
+            "title": "Acceptance of Gifts, Favors or Entertainment"
+          },
+          {
+            "number": 303,
+            "title": "Outside Employment"
+          },
+          {
+            "number": 304,
+            "title": "Capital Projects"
+          },
+          {
+            "number": 305,
+            "title": "Investments / Investment Management"
+          },
+          {
+            "number": 306,
+            "title": "Boards, Councils, and Committees"
+          },
+          {
+            "number": 307,
+            "title": "Duty to Disclose Conflicts of Interests"
+          },
+          {
+            "number": 308,
+            "title": "Questions or Concerns Regarding Conflicts of Interest"
+          }
+        ],
+        "legacy_name": "Conflicts of Interest"
+      },
+      {
+        "name": "400 Internal Audit Policies and Procedures",
+        "policies": [
+          {
+            "number": 400,
+            "title": "Internal Audit Policies and Procedures"
+          },
+          {
+            "number": 401,
+            "title": "Mission Statement and Objectives"
+          },
+          {
+            "number": 402,
+            "title": "Audit Authority"
+          },
+          {
+            "number": 403,
+            "title": "Audit Responsibilities"
+          },
+          {
+            "number": 404,
+            "title": "Audit Process and Procedures"
+          }
+        ],
+        "legacy_name": "Internal Audit"
+      },
+      {
+        "name": "500 Parish & School Reporting Calendar",
+        "policies": [
+          {
+            "number": 500,
+            "title": "Parish & School Reporting Calendar"
+          },
+          {
+            "number": 501,
+            "title": "Reporting Calendar"
+          }
+        ],
+        "legacy_name": "Reporting Calendar"
+      },
+      {
+        "name": "600 Special Assessments of Parishes for the Support of Catholic Schools",
+        "policies": [
+          {
+            "number": 600,
+            "title": "Special Assessments of Parishes for the Support of Catholic Schools"
+          },
+          {
+            "number": 601,
+            "title": "General Provisions"
+          },
+          {
+            "number": 602,
+            "title": "Implementation"
+          },
+          {
+            "number": 603,
+            "title": "Satisfaction of Special Assessment"
+          }
+        ],
+        "legacy_name": "Catholic School Assessments"
+      },
+      {
+        "name": "700 Catholic Community Foundation Endowments",
+        "policies": [
+          {
+            "number": 700,
+            "title": "Catholic Community Foundation Endowments"
+          },
+          {
+            "number": 701,
+            "title": "Recording CCF Funds"
+          }
+        ],
+        "legacy_name": "Foundation Endowments"
+      },
+      {
+        "name": "800 Investment Management",
+        "policies": [
+          {
+            "number": 800,
+            "title": "Investment Management"
+          },
+          {
+            "number": 801,
+            "title": "Organizations Established for Investment Management"
+          },
+          {
+            "number": 802,
+            "title": "Investment Options"
+          },
+          {
+            "number": 803,
+            "title": "Investment Procedures"
+          }
+        ],
+        "legacy_name": "Investment Management"
+      },
+      {
+        "name": "",
+        "policies": [
+          {
+            "number": 900,
+            "title": "Extraordinary Administration"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Human Resources",
+    "slug": "human-resources",
+    "source": "https://www.policy.archbalt.org/human-resources/",
+    "groups": [
+      {
+        "name": "100 General Human Resources Policies",
+        "policies": [
+          {
+            "number": 100,
+            "title": "General Human Resources Policies"
+          },
+          {
+            "number": 101,
+            "title": "Termination Policies"
+          },
+          {
+            "number": 102,
+            "title": "Recruitment (Central Services Only)"
+          }
+        ],
+        "legacy_name": "General Employment Policies"
+      },
+      {
+        "name": "",
+        "policies": [
+          {
+            "number": 200,
+            "title": "Harassment Policy"
+          },
+          {
+            "number": 300,
+            "title": "Telework Policy (Central Services Only)"
+          }
+        ]
+      },
+      {
+        "name": "400 Benefits Policies",
+        "policies": [
+          {
+            "number": 400,
+            "title": "Benefits Policies"
+          },
+          {
+            "number": 401,
+            "title": "Family Medical Leave Act"
+          },
+          {
+            "number": 402,
+            "title": "Leave and Absence (Central Services Only)"
+          }
+        ],
+        "legacy_name": "Benefits & Leave"
+      },
+      {
+        "name": "",
+        "policies": [
+          {
+            "number": 500,
+            "title": "Parental Leave Policy (Central Services Only)"
+          },
+          {
+            "number": 600,
+            "title": "Professional Development Policy (Central Services Only)"
+          },
+          {
+            "number": 700,
+            "title": "Wage and Hour Administration Policy (Central Services Only)"
+          }
+        ]
+      },
+      {
+        "name": "Clergy Pastoral Guidelines",
+        "policies": [
+          {
+            "number": 1101,
+            "title": "Individuals, Departments, and Offices Related to Priests"
+          },
+          {
+            "number": 1102,
+            "title": "Priestly Life and Ministry General Issues"
+          },
+          {
+            "number": 1103,
+            "title": "Compensation for Priests"
+          },
+          {
+            "number": 1104,
+            "title": "Formation"
+          },
+          {
+            "number": 1105,
+            "title": "Pastoral Policies for Priests"
+          },
+          {
+            "number": 1106,
+            "title": "Placement of Priests"
+          },
+          {
+            "number": 1107,
+            "title": "Additional Matters"
+          }
+        ],
+        "legacy_name": "Clergy Pastoral Guidelines"
+      }
+    ]
+  },
+  {
+    "name": "Information Technology",
+    "slug": "information-technology",
+    "source": "https://www.policy.archbalt.org/information-technology-2/",
+    "groups": [
+      {
+        "name": "",
+        "policies": [
+          {
+            "number": 100,
+            "title": "Acceptable Use Policy"
+          },
+          {
+            "number": 200,
+            "title": "Information Security Policy"
+          },
+          {
+            "number": 300,
+            "title": "Data Protection and Privacy Policy"
+          },
+          {
+            "number": 400,
+            "title": "Bring Your Own Device (BYOD) Policy"
+          },
+          {
+            "number": 500,
+            "title": "Password Policy"
+          },
+          {
+            "number": 600,
+            "title": "Incident Response Policy"
+          },
+          {
+            "number": 700,
+            "title": "Disaster Recovery Policy"
+          },
+          {
+            "number": 800,
+            "title": "Social Media Policy"
+          },
+          {
+            "number": 900,
+            "title": "Employee Training and Awareness Policy"
+          },
+          {
+            "number": 1000,
+            "title": "Third-Party Vendor Management Policy"
+          },
+          {
+            "number": 1100,
+            "title": "Electronic Records Management Policy"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Risk Management",
+    "slug": "risk-management",
+    "source": "https://www.policy.archbalt.org/risk-management/",
+    "groups": [
+      {
+        "name": "100 Acceptance of Vehicle Donations Prohibited",
+        "policies": [
+          {
+            "number": 100,
+            "title": "Acceptance of Vehicle Donations Prohibited"
+          },
+          {
+            "number": 101,
+            "title": "General Prohibition on Acceptance of Vehicle Donations"
+          },
+          {
+            "number": 102,
+            "title": "Definitions"
+          },
+          {
+            "number": 103,
+            "title": "Scope"
+          },
+          {
+            "number": 104,
+            "title": "Permitted Exceptions"
+          }
+        ],
+        "legacy_name": "Vehicle Donations"
+      },
+      {
+        "name": "200 Firearms and Weapons Prohibited",
+        "policies": [
+          {
+            "number": 200,
+            "title": "Firearms and Weapons Prohibited"
+          },
+          {
+            "number": 201,
+            "title": "General Prohibition on Firearms and Weapons"
+          }
+        ],
+        "legacy_name": "Firearms & Weapons"
+      }
+    ]
+  },
+  {
+    "name": "Sacraments",
+    "slug": "sacraments",
+    "source": "https://www.policy.archbalt.org/sacraments/",
+    "groups": [
+      {
+        "name": "100 Sacraments of Initiation",
+        "policies": [
+          {
+            "number": 100,
+            "title": "Sacraments of Initiation"
+          },
+          {
+            "number": 101,
+            "title": "Rite of Christian Initiation of Adults"
+          },
+          {
+            "number": 102,
+            "title": "Baptism of Infants"
+          },
+          {
+            "number": 103,
+            "title": "Confirmation"
+          },
+          {
+            "number": 104,
+            "title": "Eucharist"
+          },
+          {
+            "number": 105,
+            "title": "Resources (Policy on Sacraments of Initiation)"
+          }
+        ],
+        "legacy_name": "Sacraments of Initiation"
+      },
+      {
+        "name": "200 Ecclesiastical Funeral Rites",
+        "policies": [
+          {
+            "number": 200,
+            "title": "Ecclesiastical Funeral Rites"
+          },
+          {
+            "number": 201,
+            "title": "Funerals in General"
+          },
+          {
+            "number": 202,
+            "title": "Exclusion from Funeral Rites"
+          },
+          {
+            "number": 203,
+            "title": "Presiders from Outside the Parish"
+          },
+          {
+            "number": 204,
+            "title": "Readers at the Funeral Liturgy"
+          },
+          {
+            "number": 205,
+            "title": "Music at the Funeral Mass"
+          },
+          {
+            "number": 206,
+            "title": "Eulogies and Remembrances"
+          },
+          {
+            "number": 207,
+            "title": "Cremation and the Funeral Liturgy"
+          },
+          {
+            "number": 208,
+            "title": "Rite of Committal (Burial or Interment)"
+          },
+          {
+            "number": 209,
+            "title": "Best Practices for Funeral Rites"
+          }
+        ],
+        "legacy_name": "Ecclesiastical Funeral Rites"
+      },
+      {
+        "name": "300 Penance",
+        "policies": [
+          {
+            "number": 300,
+            "title": "Penance"
+          },
+          {
+            "number": 301,
+            "title": "Sacrament of Penance"
+          },
+          {
+            "number": 302,
+            "title": "Reconciliation of Individual Penitents (First Form)"
+          },
+          {
+            "number": 303,
+            "title": "Reconciliation of Several Penitents with Individual Confession and Absolution (Second Form)"
+          },
+          {
+            "number": 304,
+            "title": "Reconciliation of Several Penitents with General Confession and General Absolution (Third Form)"
+          },
+          {
+            "number": 305,
+            "title": "Non-Sacramental Penitential Services"
+          },
+          {
+            "number": 306,
+            "title": "Special Pastoral Situations"
+          },
+          {
+            "number": 307,
+            "title": "Children’s Celebration of the Sacrament of Penance"
+          },
+          {
+            "number": 308,
+            "title": "Sacrament of Penance and Christian Initiation"
+          }
+        ],
+        "legacy_name": "Penance & Reconciliation"
+      },
+      {
+        "name": "400 Marriage",
+        "policies": [
+          {
+            "number": 400,
+            "title": "Marriage"
+          },
+          {
+            "number": 401,
+            "title": "Preparation for Christian Marriage"
+          },
+          {
+            "number": 402,
+            "title": "Presiding Minister and Witnesses for the Rite of Marriage"
+          },
+          {
+            "number": 403,
+            "title": "Establishing Marriage Celebration Schedules"
+          },
+          {
+            "number": 404,
+            "title": "Style of Marriage Celebrations"
+          }
+        ],
+        "legacy_name": "Marriage"
+      },
+      {
+        "name": "500 Anointing of the Sick",
+        "policies": [
+          {
+            "number": 500,
+            "title": "Anointing of the Sick"
+          },
+          {
+            "number": 501,
+            "title": "Celebration of the Sacrament"
+          },
+          {
+            "number": 502,
+            "title": "Minister of the Sacrament"
+          },
+          {
+            "number": 503,
+            "title": "Recipient of the Sacrament"
+          },
+          {
+            "number": 504,
+            "title": "Viaticum for Dying"
+          },
+          {
+            "number": 505,
+            "title": "Pastoral Care of the Sick in the Absence of a Priest"
+          }
+        ],
+        "legacy_name": "Anointing of the Sick"
+      }
+    ]
+  }
+]

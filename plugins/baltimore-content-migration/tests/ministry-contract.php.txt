@@ -1,0 +1,35 @@
+<?php
+// In-memory test for the consolidated ministry catalog; no WordPress DB needed.
+define('ABSPATH','/tmp/');
+function add_action(...$x){}
+function post_type_exists($x){return true;} function taxonomy_exists($x){return true;}
+function get_post_type_object($x){return (object)['cap'=>(object)['edit_posts'=>'edit_posts','publish_posts'=>'publish_posts']];}
+function get_taxonomy($x){return (object)['cap'=>(object)['manage_terms'=>'manage_terms','assign_terms'=>'assign_terms']];}
+function current_user_can(...$x){return true;} function is_wp_error($x){return $x instanceof WP_Error;}
+class WP_Error { function get_error_message(){return 'Mock assignment failure';} }
+function home_url(){return $GLOBALS['host'];} function site_url(){return $GLOBALS['host'];} function wp_parse_url($u,$c){return parse_url($u,$c);}
+function sanitize_title($s){return trim(preg_replace('/[^a-z0-9]+/','-',strtolower($s)),'-');}
+function get_terms($x){return array_values($GLOBALS['terms']);} function get_posts($x){return array_values($GLOBALS['posts']);}
+function get_post_meta($id,$key,$single){return $GLOBALS['meta'][$id][$key]??'';}
+function wp_insert_term($name,$tax,$args){$id=1000+count($GLOBALS['terms']);$GLOBALS['terms'][$id]=(object)['term_id'=>$id,'parent'=>$args['parent'],'slug'=>$args['slug'],'name'=>$name];$GLOBALS['writes']++;return ['term_id'=>$id];}
+function wp_slash($x){return $x;} function esc_url($s){return htmlspecialchars($s,ENT_QUOTES);}
+function wp_insert_post($data,$error){$id=3000+count($GLOBALS['posts']);$GLOBALS['posts'][$id]=(object)array_merge($data,['ID'=>$id,'post_name'=>sanitize_title($data['post_title'])]);$GLOBALS['meta'][$id]=$data['meta_input'];$GLOBALS['writes']++;return $id;}
+function wp_set_object_terms($id,$terms,$tax,$append){if($GLOBALS['fail_group'])return new WP_Error();$GLOBALS['assign'][$id]=$terms;$GLOBALS['writes']++;return $terms;}
+function wp_update_post($data,$error){$GLOBALS['posts'][$data['ID']]->post_status=$data['post_status'];$GLOBALS['writes']++;return $data['ID'];}
+function get_post($id){return $GLOBALS['posts'][$id];}
+require dirname(__DIR__).'/baltimore-content-migration.php';
+use function Baltimore\Migration\ministry_inventory; use function Baltimore\Migration\ministry_catalog;
+function check($ok,$label){if(!$ok)throw new RuntimeException($label);echo "PASS: $label\n";}
+function reset_db(){$GLOBALS['posts']=$GLOBALS['terms']=$GLOBALS['meta']=$GLOBALS['assign']=[];$GLOBALS['writes']=0;$GLOBALS['host']='https://archbalt.diocesanweb.org';$GLOBALS['fail_group']=false;}
+reset_db(); $rows=ministry_inventory();
+check(count($rows)===35 && count(array_unique(array_filter(array_column($rows,'group'))))===10,'35 records, 10 groups');
+check(count(array_filter($rows,fn($r)=>$r['source']==='menu'))===20,'20 original menu records');
+$preview=ministry_catalog(true,true);check($writes===0 && str_contains($preview[0],'new groups 10'),'Preview does not write');
+$report=ministry_catalog(false,true);check(count($posts)===35 && count($terms)===10 && count($assign)===25 && str_contains($report[0],'published 35'),'Staging imports all records and groups');
+check(count(array_filter($posts,fn($p)=>$p->post_status==='publish'))===35,'All new placeholders published');
+$posts[3000]->post_title='Edited ministry';$posts[3000]->post_content='Human-edited content';$posts[3000]->post_status='trash';$before=serialize([$posts,$terms,$meta,$assign]);$w=$writes;
+$again=ministry_catalog(false,true);check($writes===$w && serialize([$posts,$terms,$meta,$assign])===$before && str_contains($again[0],'Matched 35'),'Rerun retains edited/trashed records');
+reset_db(); $host='https://production.example';try{ministry_catalog(false,true);throw new Exception('Production publish unexpectedly allowed');}catch(RuntimeException $e){check($writes===0,'Production publishing blocked');}
+ministry_catalog(false,false);check(count($posts)===35&&count(array_filter($posts,fn($p)=>$p->post_status==='draft'))===35,'Default import creates drafts');
+reset_db();$r=$rows[0];$posts[5]=(object)['ID'=>5,'post_title'=>'Renamed old record','post_name'=>'old-slug','post_status'=>'draft','post_content'=>'Existing'];$meta[5]['_balt_ministry_legacy_url']=$r['url'];$posts[6]=(object)['ID'=>6,'post_title'=>$r['title'],'post_name'=>'duplicate','post_status'=>'publish'];$report=ministry_catalog(true);check(str_contains($report[0],'conflicts 1')&&$writes===0,'Ambiguous legacy identity flagged');
+reset_db();$fail_group=true;$report=ministry_catalog(false,true);check(count(array_filter($posts,fn($p)=>$p->post_status==='draft'))===25,'Failed group assignment leaves records as drafts');

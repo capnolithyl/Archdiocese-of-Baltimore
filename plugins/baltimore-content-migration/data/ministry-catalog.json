@@ -1,0 +1,247 @@
+[
+  {
+    "title": "The Office of Black Catholic Ministries",
+    "url": "https://www.archbalt.org/black-catholic-ministry/",
+    "group": "The Office of Black Catholic Ministries",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Hispanic Ministry",
+    "url": "https://www.archbalt.org/hispanicministry/",
+    "group": "Hispanic Ministry",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Charismatic Renewal",
+    "url": "https://www.archbalt.org/charismatic",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Marriage & Family Life",
+    "url": "https://www.archbalt.org/marriage-family-life/",
+    "group": "Marriage & Family Life",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "College Campus Ministry",
+    "url": "https://www.archbalt.org/campus-ministry/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Miscarriage Ministry",
+    "url": "https://www.archbalt.org/respect-life-2/pregnancy-loss-2/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Prayer Ministry",
+    "url": "https://www.archbalt.org/in-need-of-prayer/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Deaf Ministry",
+    "url": "https://www.archbalt.org/deaf-ministry/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Prison Ministry",
+    "url": "https://www.archbalt.org/prison-ministry/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Disabilities Ministry",
+    "url": "https://www.archbalt.org/disabilities-ministry/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Respect Life",
+    "url": "https://www.archbalt.org/respect-life/",
+    "group": "Respect Life",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Young Adult Ministry",
+    "url": "https://www.archbalt.org/young-adult-ministry-2/",
+    "group": "Young Adult Ministry",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Divorce Support",
+    "url": "https://www.archbalt.org/divorce-support/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Youth Ministry",
+    "url": "https://www.archbalt.org/youth-ministry/",
+    "group": "Youth Ministry",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Divine Worship",
+    "url": "https://www.archbalt.org/evangelization/divine-worship/",
+    "group": "Divine Worship",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Grief Ministry",
+    "url": "https://www.archbalt.org/grief-ministry/",
+    "group": "Grief Ministry",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Faith Formation",
+    "url": "https://www.archbalt.org/faith-formation/",
+    "group": "Faith Formation",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Mental Wellness Resources",
+    "url": "https://www.archbalt.org/help-is-here/",
+    "group": "Mental Wellness Resources",
+    "source": "menu",
+    "note": "Original menu destination; grouped landing page retained as an overview."
+  },
+  {
+    "title": "Seek the City to Come",
+    "url": "https://www.archbalt.org/seekthecity/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "LGBT Pastoral Accompaniment",
+    "url": "https://www.archbalt.org/lgbt-pastoral-accompaniment/",
+    "group": "",
+    "source": "menu",
+    "note": "Original menu destination."
+  },
+  {
+    "title": "Extraordinary Ministers of Holy Communion Resources",
+    "url": "https://www.archbalt.org/evangelization/divine-worship/emhc-resources/",
+    "group": "Divine Worship",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "I'm a Parishioner",
+    "url": "https://www.archbalt.org/faith-formation/im-a-parishioner/",
+    "group": "Faith Formation",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "I'm a Parish Leader",
+    "url": "https://www.archbalt.org/faith-formation/im-a-parish-leader/",
+    "group": "Faith Formation",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Black Catholic History in Baltimore",
+    "url": "https://www.archbalt.org/black-catholic-ministry/black-catholic-history-in-baltimore/",
+    "group": "The Office of Black Catholic Ministries",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Black Catholic Ministries Resources",
+    "url": "https://www.archbalt.org/black-catholic-ministry/black-catholic-ministries/",
+    "group": "The Office of Black Catholic Ministries",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Mother Mary Lange O.S.P.",
+    "url": "https://www.archbalt.org/black-catholic-ministry/mother-mary-lange-o-s-p/",
+    "group": "The Office of Black Catholic Ministries",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Black Catholic Ministries Office",
+    "url": "https://www.archbalt.org/black-catholic-ministry/black-catholic-ministries-2/",
+    "group": "The Office of Black Catholic Ministries",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Enriching Your Marriage",
+    "url": "https://www.archbalt.org/marriage-family-life/marriage-enrichment/",
+    "group": "Marriage & Family Life",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Resources for Parishes",
+    "url": "https://www.archbalt.org/marriage-family-life/marriage-resources-for-parishes/",
+    "group": "Marriage & Family Life",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Scouting",
+    "url": "https://www.archbalt.org/youth-ministry/scouting/",
+    "group": "Youth Ministry",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Family Life Catechesis",
+    "url": "https://www.archbalt.org/family-life-catechesis/",
+    "group": "Youth Ministry",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Anne Arundel Catholic Young Adults",
+    "url": "https://www.archbalt.org/anne-arundel-catholic/",
+    "group": "Young Adult Ministry",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Project Rachel Baltimore",
+    "url": "https://www.archbalt.org/project-rachel/",
+    "group": "Mental Wellness Resources",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "Respect Life Office",
+    "url": "https://www.archbalt.org/respect-life-2/respect-life-office/",
+    "group": "Respect Life",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  },
+  {
+    "title": "End of Life Care",
+    "url": "https://www.archbalt.org/respect-life-2/end-of-life-care/",
+    "group": "Respect Life",
+    "source": "linked_or_related_page",
+    "note": "Selected source-backed subpage; grouping is provisional for review."
+  }
+]

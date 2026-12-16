@@ -1,0 +1,26 @@
+<?php
+// Lightweight write-safety contract. Does not boot WordPress or test DOM extraction.
+define('ABSPATH','/tmp/');
+function add_action(...$x){} function wp_parse_url($url){return parse_url($url);} function current_user_can(...$a){return true;} function wp_json_encode($x,$flags=0){return json_encode($x,$flags);} function wp_slash($x){return $x;} function is_wp_error($x){return false;}
+function get_post($id){return $GLOBALS['posts'][$id]??null;}
+function get_post_meta($id,$k,$single){return $GLOBALS['meta'][$id][$k]??'';}
+function add_post_meta($id,$k,$v,$unique){$GLOBALS['backups'][]=$v;return true;}
+function update_post_meta($id,$k,$v){$GLOBALS['meta'][$id][$k]=$v;return true;}
+function wp_update_post($v,$err){$p=get_post($v['ID']);foreach($v as $k=>$x)$p->$k=$x;return $p->ID;}
+require dirname(__DIR__).'/baltimore-content-migration.php';
+use function Baltimore\Migration\{live_url_allowed,live_heading_code,live_snapshot,live_apply};
+function check($x,$msg){if(!$x)throw new Exception($msg);echo "PASS: $msg\n";}
+check(live_url_allowed('https://www.policy.archbalt.org/a/'),'Official URL allowed');
+foreach(['http://www.policy.archbalt.org/a','https://policy.archbalt.org.evil.com/a','https://user@policy.archbalt.org/a','https://policy.archbalt.org:123/a'] as $url)check(!live_url_allowed($url),'Unexpected URL rejected: '.$url);
+check(live_heading_code('101 BUDGETING','101')&&!live_heading_code('101.1 Annual Budget','101')&&!live_heading_code('1010 Other','101'),'Policy heading identity checks');
+check(live_heading_code('APPENDIX 1','appendix-1')&&!live_heading_code('APPENDIX 10','appendix-1'),'Appendix identity checks');
+$GLOBALS['posts']=[1=>(object)['ID'=>1,'post_type'=>'balt_policy','post_content'=>'Demo old text','post_excerpt'=>'Demo content only: sample.','post_title'=>'101 Test','post_status'=>'publish','post_name'=>'original','post_parent'=>8,'post_modified_gmt'=>'2026-12-15 12:00:00']];
+$GLOBALS['meta']=[1=>[Baltimore\Migration\KEY=>'policy:fiscal-services:101',Baltimore\Migration\SOURCE=>'https://www.policy.archbalt.org/fiscal-services/101-budgeting/']];$GLOBALS['backups']=[];
+$p=get_post(1);$e=['id'=>1,'snapshot'=>live_snapshot($p),'key'=>'policy:fiscal-services:101','title'=>'101 Test','body'=>'<!-- wp:paragraph --><p>Official body</p><!-- /wp:paragraph -->','resources'=>[],'source_type'=>'html'];
+$preview=['rows'=>[$e]];
+live_apply($preview,[]);check(!$GLOBALS['backups']&&$p->post_content==='Demo old text','Unselected record not changed');
+live_apply($preview,[1]);check($p->post_content===$e['body']&&$p->post_status==='publish'&&$p->post_parent===8&&$p->post_name==='original','Selected body updated without changing status, slug or parent');
+check(count($GLOBALS['backups'])===1&&json_decode($GLOBALS['backups'][0],true)['body']==='Demo old text','Previous body backed up');
+check($p->post_excerpt==='','Demo excerpt cleared');
+$log=live_apply($preview,[1]);check(count($GLOBALS['backups'])===1&&str_contains($log[0],'changed since preview'),'Stale preview rejected');
+$e['snapshot']=live_snapshot($p);$log=live_apply(['rows'=>[$e]],[1]);check(count($GLOBALS['backups'])===1&&str_contains($log[0],'Unchanged'),'Identical repeat no-op');

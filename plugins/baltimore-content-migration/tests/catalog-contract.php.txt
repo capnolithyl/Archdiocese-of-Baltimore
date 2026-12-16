@@ -1,0 +1,35 @@
+<?php
+// Lightweight in-memory contract test, not WordPress integration.
+define('ABSPATH','/tmp/');
+function add_action(...$x){}
+function post_type_exists($x){return true;} function taxonomy_exists($x){return true;}
+function get_post_type_object($x){return (object)['cap'=>(object)['edit_posts'=>'edit_posts']];} function get_taxonomy($x){return (object)['cap'=>(object)['manage_terms'=>'manage_terms','assign_terms'=>'assign_terms']];}
+function current_user_can(...$x){return true;} function is_wp_error($x){return false;}
+function sanitize_title($s){return trim(preg_replace('/[^a-z0-9]+/','-',strtolower(str_replace('&','',$s))),'-');}
+function get_terms($x){return array_values($GLOBALS['terms']);} function get_posts($x){return array_values($GLOBALS['posts']);}
+function get_post_meta($id,$key,$single){return $GLOBALS['meta'][$id][$key]??'';}
+function add_post_meta($id,$key,$value,$unique){$GLOBALS['meta'][$id][$key]=$value;$GLOBALS['writes']++;return true;}
+function wp_get_object_terms($id,$tax,$args){return $GLOBALS['assign'][$id]??[];}
+function wp_insert_term($name,$tax,$args){$id=1000+count($GLOBALS['terms']);$GLOBALS['terms'][$id]=(object)['term_id'=>$id,'parent'=>$args['parent'],'slug'=>$args['slug'],'name'=>$name];$GLOBALS['writes']++;return ['term_id'=>$id];}
+function wp_slash($x){return $x;}
+function wp_insert_post($data,$error){$id=3000+count($GLOBALS['posts']);$GLOBALS['posts'][$id]=(object)array_merge($data,['ID'=>$id]);$GLOBALS['meta'][$id]=$data['meta_input'];$GLOBALS['writes']++;return $id;}
+function wp_set_object_terms($id,$terms,$tax,$append){$GLOBALS['assign'][$id]=$terms;$GLOBALS['writes']++;return $terms;}
+function get_post($id){return $GLOBALS['posts'][$id];}
+function esc_html($x){return htmlspecialchars($x,ENT_QUOTES);}
+require dirname(__DIR__).'/baltimore-content-migration.php';
+use function Baltimore\Migration\inventory; use function Baltimore\Migration\policy_catalog; use function Baltimore\Migration\fixture_specs;
+function check($ok,$msg){if(!$ok)throw new Exception($msg); echo "PASS: $msg\n";}
+$GLOBALS['terms']=$GLOBALS['posts']=$GLOBALS['meta']=$GLOBALS['assign']=[];$GLOBALS['writes']=0;
+$rows=inventory();$sections=array_values(array_unique(array_column($rows,'section_slug')));
+check(count($rows)===163 && count($sections)===6,'163 records in six sections');
+check(count(array_unique(array_map('Baltimore\\Migration\\policy_key',$rows)))===163,'Unique section/code identities');
+$root=[]; foreach($sections as $s) {$r=current(array_filter($rows,fn($r)=>$r['section_slug']===$s));$root[$s]=wp_insert_term($r['section'],'balt_policy_category',['slug'=>$s,'parent'=>0])['term_id'];}
+foreach($rows as $r) if($r['existing_wp_id']) {$id=$r['existing_wp_id'];$GLOBALS['posts'][$id]=(object)['ID'=>$id,'post_title'=>$r['title'],'post_name'=>'original-'.$id,'post_status'=>'publish','post_content'=>'Edited content '.$id,'post_parent'=>123];$GLOBALS['assign'][$id]=[$root[$r['section_slug']]];}
+$before=serialize($GLOBALS['posts']);$writes=$GLOBALS['writes'];$preview=policy_catalog($sections,true);echo $preview[0]."\n";check(str_contains($preview[0],'Matched 142; missing 21; created 0; conflicts 0'),'Existing catalog preview matches 142 and finds 21 missing');check($writes===$GLOBALS['writes'],'Preview makes no content writes');
+$apply=policy_catalog($sections,false);echo $apply[0]."\n";check(str_contains($apply[0],'Matched 142; missing 21; created 21; conflicts 0'),'Apply creates 21 missing records');check(serialize(array_intersect_key($GLOBALS['posts'],unserialize($before)))===$before,'All original posts retain their exact fields');
+$new=array_diff_key($GLOBALS['posts'],unserialize($before));check(count($new)===21 && count(array_filter($new,fn($p)=>$p->post_status==='draft'&&$p->post_content===''))===21,'All missing documents are empty drafts');
+$writes=$GLOBALS['writes'];$again=policy_catalog($sections,false);echo $again[0]."\n";check(str_contains($again[0],'Matched 163; missing 0; created 0; conflicts 0')&&$writes===$GLOBALS['writes'],'Repeat apply is a no-op');
+$first=$rows[0];$id=9999;$GLOBALS['posts'][$id]=(object)['ID'=>$id,'post_title'=>$first['title'],'post_name'=>'duplicate','post_status'=>'draft'];$GLOBALS['assign'][$id]=[$root[$first['section_slug']]];$result=policy_catalog([$first['section_slug']],true);check(str_contains($result[0],'conflicts 1'),'Ambiguous duplicate is flagged, not selected');
+check(count(fixture_specs('media'))===28 && count(fixture_specs('news'))===3,'All 31 legacy media/news fixtures preserved');
+foreach(array_merge(fixture_specs('media'),fixture_specs('news')) as $r) check(is_readable(Baltimore\Migration\ROOT.'/assets/'.$r['image']),'Fixture asset '.$r['image']);
+check(count(Baltimore\Migration\balt_demo_policies_records())===45,'All 45 original Fiscal Services mockup fixtures retained');
