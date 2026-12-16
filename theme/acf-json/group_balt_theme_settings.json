@@ -172,6 +172,38 @@
                     "parent_repeater": "field_balt_social_media"
                 }
             ]
+        },
+        {
+            "key": "field_balt_ministries_tab",
+            "label": "Ministries",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_balt_ministries_hero_title",
+            "label": "Archive Title",
+            "name": "balt_ministries_hero_title",
+            "type": "text",
+            "default_value": "Ministries & Offices"
+        },
+        {
+            "key": "field_balt_ministries_hero_eyebrow",
+            "label": "Archive Eyebrow",
+            "name": "balt_ministries_hero_eyebrow",
+            "type": "text",
+            "default_value": "Archdiocese of Baltimore"
+        },
+        {
+            "key": "field_balt_ministries_hero_image",
+            "label": "Archive Hero Image",
+            "name": "balt_ministries_hero_image",
+            "type": "image",
+            "return_format": "id",
+            "preview_size": "medium",
+            "library": "all",
+            "instructions": "Choose the Ministries & Offices archive hero. If empty, the global default featured image is used."
         }
     ],
     "location": [
@@ -192,5 +224,5 @@
     "active": true,
     "description": "Global organization contact information, office hours, and social-media links.",
     "show_in_rest": 0,
-    "modified": 1787673600
+    "modified": 1797436800
 }

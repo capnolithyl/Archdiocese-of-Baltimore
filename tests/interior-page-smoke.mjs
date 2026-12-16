@@ -10,7 +10,8 @@ assert.equal(customTitle?.required,0);
 assert.equal(customTitle?.default_value,'');
 assert.equal(fields.fields.find(f=>f.name==='balt_section_nav_links')?.max,8);
 assert.equal(fields.fields.find(f=>f.name==='balt_section_nav_links')?.layout,'block','Repeater rows should stack in the narrow sidebar');
-assert.equal(fields.location.length,1);
+assert.equal(fields.location.length,2);
+assert.ok(fields.location[1].some(x=>x.param==='post_type' && x.value==='balt_ministry'), 'Ministries share the interior page settings');
 assert.ok(fields.location[0].some(x=>x.param==='post_type' && x.value==='page'), 'Settings must be available on Default pages');
 assert.ok(fields.location[0].some(x=>x.param==='page_type' && x.operator==='!=' && x.value==='front_page'), 'Do not display irrelevant interior settings on homepage');
 for(const name of ['interior-featured','interior-title']){
