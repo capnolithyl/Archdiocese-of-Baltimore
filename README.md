@@ -1,5 +1,7 @@
 # Archdiocese of Baltimore
 
+**Project continuity:** [Agent instructions](AGENTS.md) · [Current checkpoint](resume.md).
+
 The WordPress website theme and supporting project tools for the Archdiocese of Baltimore.
 
 ## Content editors, support and client reviewers

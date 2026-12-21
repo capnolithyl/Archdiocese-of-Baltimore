@@ -1,0 +1,22 @@
+# Baltimore checkpoint · 2026-12-21
+
+Read [AGENTS.md](AGENTS.md), [README.md](README.md), [architecture](docs/architecture.md) and the related [GIS-2 checkpoint](https://github.com/capnolithyl/GIS-2/blob/main/resume.md).
+
+## Current objective
+Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standalone GIS-2 directory without duplicating its data or behavior in the theme.
+
+## Accomplished / last known state
+- Classic _tw PHP theme, Tailwind 4, ACF Pro, Gravity Forms, theme.json and Gutenberg. Homepage, desktop/mobile header, predictive search and editable quicklinks, footer and reusable interior templates implemented.
+- Media Center with six types (Events excluded); Policy Library with hierarchical navigation and regular editable landing page; Ministries & Offices archive and single views with shared sidebar navigation; Staff CPT and Staff Grid.
+- [Content/support block documentation](docs/blocks.md) and 12 individual guides completed. Legacy Contact & Form remains supported for existing content; use its pattern for new sections. Last implementation/documentation baseline: [Dec 16 commit](https://github.com/capnolithyl/Archdiocese-of-Baltimore/commit/b9567f8fa65961628f49bd22166df1ec26546fa4).
+- Content migration is a separately packaged plugin; setup in [plugins/README.md](plugins/README.md), which references v1.2.0. Owner reported running imports on staging; verify migrated content, headings and links there rather than assuming completeness.
+- GIS-2 v0.6.0 is implemented independently with native parish/school/job posts, worship sites, CSV tools, geocoding and a reusable Gutenberg block. Owner reported importing Baltimore test data and viewing the directory. Latest jobs build delivered; installation/live sync not yet confirmed.
+
+## Next actions
+1. Verify current staging theme, plugin versions and migrated content; complete responsive/design QA, including the ministry sidebar and media player integration.
+2. Finish the full staff table directory; review remaining Figma requirements against current code.
+3. Integrate GIS Directory blocks on Find a Parish, Find a School and jobs pages. Configure approved theme colors; verify list mode now and maps when keys arrive. Follow GIS-2 checkpoint for Paylocity/MassTimes and county boundaries.
+4. Before launch, verify navigation/search, forms, content, accessibility, caching and backups; confirm domain transition and indexing settings.
+
+## Verification / constraints
+Repository features are documented, not a claim of current live deployment, full design approval or launch readiness. No CLI/SFTP deployment performed as part of this checkpoint. Theme source is `theme/`; `npm ci`, `npm run bundle` build the installer, with local deployment separate. Current staging is intended to become production at launch; confirm before any live changes.

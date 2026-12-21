@@ -1,6 +1,6 @@
 # Archdiocese of Baltimore Project Architecture
 
-Last updated: 2026-12-16
+Last updated: 2026-12-21
 
 For editor-facing instructions, see [Website blocks: content and support guide](blocks.md). This document is for technical maintenance.
 
@@ -10,10 +10,11 @@ When implementation and this document disagree, verify the current code and upda
 
 ## 1. Sources of Truth
 
-The project has two code repositories:
+The project uses separate code repositories:
 
 - Theme: `capnolithyl/Archdiocese-of-Baltimore`
 - Shared blocks/content plugin: `marcus-diocesan/dpi-blocks`
+- Standalone directory plugin: [`capnolithyl/GIS-2`](https://github.com/capnolithyl/GIS-2)
 
 GitHub is the canonical source for code. The Figma design is the source of truth for visual design and interaction intent, but the Figma Make React/Tailwind prototype is design documentation rather than production architecture.
 
@@ -202,11 +203,11 @@ Do not add speculative global settings. Donation settings are not required yet. 
 
 ## 8. GIS Integration Boundary
 
-The existing GIS plugin owns the directory application and data model for Parishes, Schools, and Jobs.
+GIS-2 is the planned replacement for legacy DPI GIS and owns the directory application and data model for Parishes, Schools, and Jobs. Consult its [current checkpoint](https://github.com/capnolithyl/GIS-2/blob/main/resume.md) for release and integration status.
 
 ### GIS plugin owns
 
-- Parish, School, and Job data stored in its custom database tables.
+- Parish, School, and Job data in native WordPress CPTs, post metadata and taxonomies. Worship sites are nested parish records; legacy DPI GIS custom tables are not used by GIS-2.
 - Data management/update logic.
 - Querying and filtering business logic.
 - Location search and geolocation behavior.
@@ -226,7 +227,7 @@ The existing GIS plugin owns the directory application and data model for Parish
 
 ### GIS rules
 
-- Find a Parish and Find a School remain separate pages using the existing plugin interfaces.
+- Find a Parish and Find a School remain separate editable pages using the shared GIS Directory Gutenberg block; use the same block for Jobs.
 - Jobs remain plugin-owned; do not create a separate Job CPT in the theme.
 - Do not duplicate Parish/School schedules, language data, contact data, or other plugin-managed fields in ACF merely to style them.
 - Essential directory information must remain usable without direct map manipulation and should remain useful if the map fails.
@@ -367,7 +368,7 @@ This section records decisions that materially affect implementation. Add or sup
 | 2026-08 | Superseded | News remains WordPress Posts; Campaigns remain Pages by default; Resources are not a CPT by default. |
 | 2026-08 | Conditional | Event gets a custom CPT only if this project owns event management. |
 | 2026-08 | Superseded | A shared Media CPT is created only if Podcasts/Videos/Press/Letters/Homilies genuinely share a data model and lifecycle. |
-| 2026-08 | Accepted | Parish, School, and Job directory data/business logic remain owned by the existing GIS plugin and its custom database tables. |
+| 2026-08 | Superseded | Parish, School, and Job directory data/business logic remain owned by the existing GIS plugin and its custom database tables. |
 | 2026-08 | Accepted | Gravity Forms owns form processing; the theme owns form presentation. |
 | 2026-08 | Superseded | Normal WordPress Media Library and native WordPress search are the baseline. |
 | 2026-08 | Accepted | Server caching is owned by NGINX/AccelerateWP rather than theme code. |
@@ -378,6 +379,8 @@ This section records decisions that materially affect implementation. Add or sup
 | 2026-12-16 | Accepted | Three DPI block copies and nine Baltimore blocks are theme-owned; the legacy Contact & Form block is hidden for new insertion in favor of its native pattern. |
 | 2026-12-16 | Accepted | Ministry, Staff, Policy and six media content types are theme-owned. Events stay outside the Media Center. |
 | 2026-12-16 | Accepted | Routine changes go directly to main. Predictive search and editable quicklinks are implemented. Migration packaging is separate from the theme. |
+
+| 2026-12-21 | Accepted | GIS-2 replaces legacy directory custom tables with native WordPress CPTs and metadata, and provides one shared Gutenberg directory block. Theme ownership remains presentation/integration only. |
 
 ## 14. Maintaining This Document
 
