@@ -16,7 +16,7 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 
 - Shared post sharing component added for news, campaigns and events (TEC classic single-event hook); X, Facebook, copy link. Generic editorial single layout now uses the event Figma baseline: archive backlink, navy title, optional date, compact right-aligned sharing, capped uncropped featured image and same-type navigation. Source changes only; build and live verification pending.
 
-- News landing and native category archives now share Media Center slider/card components; dynamic category sidebar, seven recent posts per category, paginated category grids and contextual single-post backlinks. Existing /news/ page uses slug template automatically. Source committed; build and staging verification pending.
+- News landing and native category archives now share Media Center slider/card components; dynamic category sidebar, seven recent posts per category, paginated category grids and contextual single-post backlinks. Existing /news/ page uses slug template automatically. Owner verified category archive rendering; All News homepage fallback fixed in source, deployment pending.
 
 ## Next actions
 1. Install The Events Calendar on staging, build/deploy theme, configure homepage News and Events tabs and verify event ordering, keyboard interaction, editor preview and legacy RSS behavior. Verify current staging theme, plugin versions and migrated content; complete responsive/design QA, including the ministry sidebar and media player integration.
