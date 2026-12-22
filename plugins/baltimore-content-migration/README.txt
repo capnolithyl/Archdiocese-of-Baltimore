@@ -1,4 +1,4 @@
-Baltimore Content Migration 1.4.1
+Baltimore Content Migration 1.4.2
 =================================
 Requirements: WordPress 6.0+, PHP 8.0+, Baltimore theme/CPTs for policies.
 
@@ -64,3 +64,5 @@ root. The theme ZIP builder packages theme/ only, not this plugin.
 1.4.0: Tools > Baltimore Demo Content discovers public admin-visible post types. Generate 1–30 fictional drafts per request with existing taxonomy terms and bundled sample images where supported. The balt_migration_demo_generated action permits type-specific metadata extensions. Trash requires confirmation and only targets records marked by this new generator. Legacy fixtures, migration records, terms and attachments are not deleted. Staging only. Specialized event dates and other custom fields are not populated by the generic generator.
 
 1.4.1: Generate three marked demo terms per eligible public taxonomy and assign new posts to them. Existing terms are not modified; demo terms remain for reuse after posts are trashed.
+
+1.4.2: Ignore attachments and revisions in child-content protection when trashing generated posts; count only non-trashed demo posts in the admin table. Media remains untouched.
