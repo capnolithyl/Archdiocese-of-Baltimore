@@ -7,6 +7,11 @@ $preview = ! empty( $is_preview );
 $page_id = is_numeric( $post_id ?? null ) && (int) $post_id > 0 ? (int) $post_id : (int) get_the_ID();
 $mode = 'category' === get_field( 'mode' ) ? 'category' : 'landing';
 $categories = balt_resource_directory_categories( $page_id, $mode );
+$dropdown_id = wp_unique_id( 'balt-sidebar-' );
+$dropdown_label = __( 'Resource categories', 'baltimore' );
+foreach ( $categories as $category ) {
+	if ( $category['current'] ) { $dropdown_label = $category['label']; break; }
+}
 $sections = 'category' === $mode ? balt_resource_directory_sections( (array) get_field( 'sections' ) ) : array();
 $columns = array( 'left' => array(), 'right' => array() );
 $prefix = wp_unique_id( 'balt-resource-' );
@@ -23,9 +28,13 @@ if ( $sections && ! $preview ) {
 }
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'not-prose balt-full-bleed balt-resource-directory grid w-full max-w-none grid-cols-1 my-0 min-h-0 bg-white font-body desktop:min-h-[600px] desktop:grid-cols-[240px_minmax(0,1fr)]' ) ); ?>>
-	<nav class="balt-resource-directory__sidebar min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] py-3 desktop:border-b-0 desktop:border-e desktop:py-6" aria-label="<?php esc_attr_e( 'Resource categories', 'baltimore' ); ?>">
+	<nav <?php if ( ! $preview && $categories ) : ?>data-sidebar-dropdown<?php endif; ?> class="relative balt-resource-directory__sidebar min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] <?php echo ! $preview && $categories ? '' : 'py-3'; ?> desktop:border-b-0 desktop:border-e desktop:py-6" aria-label="<?php esc_attr_e( 'Resource categories', 'baltimore' ); ?>">
+		<?php if ( ! $preview && $categories ) : ?>
+			<?php get_template_part( 'template-parts/components/sidebar-toggle', null, array( 'label' => $dropdown_label, 'id' => $dropdown_id ) ); ?>
+			<div id="<?php echo esc_attr( $dropdown_id ); ?>" data-sidebar-panel class="balt-sidebar-panel">
+		<?php endif; ?>
 		<?php if ( $categories ) : ?>
-			<ul class="m-0 list-none p-0 max-desktop:grid max-desktop:grid-cols-2">
+			<ul class="m-0 list-none p-0 <?php echo $preview ? 'max-desktop:grid max-desktop:grid-cols-2' : ''; ?>">
 				<?php foreach ( $categories as $category ) : ?>
 					<li>
 						<?php if ( $preview ) : ?>
@@ -39,6 +48,7 @@ if ( $sections && ! $preview ) {
 		<?php elseif ( $preview ) : ?>
 			<p class="balt-resource-directory__empty m-0 text-sm leading-[1.5] text-[#6b6b7b] px-7"><?php esc_html_e( 'Publish the directory landing page and its child category pages to populate this navigation.', 'baltimore' ); ?></p>
 		<?php endif; ?>
+		<?php if ( ! $preview && $categories ) : ?></div><?php endif; ?>
 	</nav>
 	<div class="balt-resource-directory__content min-w-0 px-6 pt-8 pb-12 desktop:px-[clamp(24px,3.275vw,56px)] desktop:py-10">
 		<?php if ( 'landing' === $mode ) : ?>
