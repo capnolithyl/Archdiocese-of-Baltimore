@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 $data = $args['data'];
 $type = $args['type'];
 $posts = $args['posts'];
-$archive = get_post_type_archive_link( $type );
+$archive = $args['archive_url'] ?? get_post_type_archive_link( $type );
 $heading_id = 'media-section-' . $data['slug'];
 $track_id = $heading_id . '-slider';
 ?>
