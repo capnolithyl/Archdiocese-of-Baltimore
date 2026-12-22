@@ -2,9 +2,23 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 function balt_news_url(): string {
+	$page = get_page_by_path( 'news' );
+	if ( $page && 'publish' === $page->post_status && (int) $page->ID !== (int) get_option( 'page_on_front' ) ) {
+		return get_permalink( $page );
+	}
 	$id = (int) get_option( 'page_for_posts' );
-	$page = $id ? get_post( $id ) : get_page_by_path( 'news' );
-	return $page && 'publish' === $page->post_status ? get_permalink( $page ) : get_post_type_archive_link( 'post' );
+	if ( $id && $id !== (int) get_option( 'page_on_front' ) && 'publish' === get_post_status( $id ) ) {
+		return get_permalink( $id );
+	}
+	$pages = get_posts( array(
+		'post_type' => 'page',
+		'post_status' => 'publish',
+		'numberposts' => 1,
+		'post__not_in' => array( (int) get_option( 'page_on_front' ) ),
+		'meta_key' => '_wp_page_template',
+		'meta_value' => 'page-templates/news.php',
+	) );
+	return $pages ? get_permalink( $pages[0] ) : home_url( '/news/' );
 }
 
 function balt_news_categories(): array {
