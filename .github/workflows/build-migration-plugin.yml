@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'plugins/baltimore-content-migration/**'
+      - '.github/workflows/build-migration-plugin.yml'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +28,6 @@ jobs:
         run: zip -r ../baltimore-content-migration.zip baltimore-content-migration
       - uses: actions/upload-artifact@v4
         with:
-          name: baltimore-content-migration
+          name: baltimore-content-migration-build
           path: baltimore-content-migration.zip
           if-no-files-found: error
