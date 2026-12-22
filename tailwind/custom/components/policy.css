@@ -42,3 +42,14 @@
 
 	.balt-policy-group:nth-child(2) { @apply border-t-[color:var(--policy-border)]; }
 }
+
+/* Shared mobile sidebar disclosure; desktop and no-JS navigation stay in flow. */
+@media (width < 62rem) {
+	[data-sidebar-dropdown][data-sidebar-ready] > [data-sidebar-toggle] { @apply flex; }
+	[data-sidebar-dropdown][data-sidebar-ready] > [data-sidebar-panel] {
+		@apply absolute inset-x-0 top-full z-30 overflow-y-auto overscroll-contain border-b border-[#e5e7eb] bg-[#f4f4f4] shadow-lg;
+		max-height: min(60dvh, 24rem);
+	}
+	[data-sidebar-dropdown][data-sidebar-ready]:not([data-sidebar-open]) > [data-sidebar-panel] { @apply hidden; }
+	[data-sidebar-open] > [data-sidebar-toggle] [data-sidebar-chevron] { @apply rotate-180; }
+}

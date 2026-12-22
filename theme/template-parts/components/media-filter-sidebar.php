@@ -2,8 +2,11 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 $selected = $args['selected'] ?? array();
 $page_id = (int) ( $args['page_id'] ?? get_the_ID() );
+$dropdown_id = wp_unique_id( 'balt-sidebar-' );
 ?>
-<aside class="min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-r desktop:border-b-0">
+<aside data-sidebar-dropdown class="relative min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-r desktop:border-b-0">
+	<?php get_template_part( 'template-parts/components/sidebar-toggle', null, array( 'label' => __( 'Filter by category', 'baltimore' ), 'id' => $dropdown_id ) ); ?>
+	<div id="<?php echo esc_attr( $dropdown_id ); ?>" data-sidebar-panel class="balt-sidebar-panel">
 	<form method="get" action="<?php echo esc_url( get_permalink( $page_id ) ); ?>" data-media-form class="py-6">
 		<?php if ( ! get_option( 'permalink_structure' ) ) : ?><input type="hidden" name="page_id" value="<?php echo esc_attr( $page_id ); ?>"><?php endif; ?>
 		<fieldset class="m-0 min-w-0 border-0 p-0">
@@ -20,4 +23,5 @@ $page_id = (int) ( $args['page_id'] ?? get_the_ID() );
 		<a data-media-clear class="ms-6 inline-flex min-h-11 items-center text-xs font-semibold tracking-[1.5px] text-tertiary uppercase no-underline hover:underline aria-disabled:opacity-40" href="<?php echo esc_url( get_permalink( $page_id ) ); ?>" aria-disabled="<?php echo $selected ? 'false' : 'true'; ?>"><?php esc_html_e( 'Clear all', 'baltimore' ); ?></a>
 		<button data-media-apply type="submit" class="btn btn-primary ms-6 my-2"><?php esc_html_e( 'Apply filters', 'baltimore' ); ?></button>
 	</form>
+	</div>
 </aside>

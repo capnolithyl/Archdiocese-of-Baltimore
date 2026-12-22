@@ -20,8 +20,11 @@ $link = static function ( $post, $term = null ) use ( $current, $label, $ministr
 	<li data-policy-item><a class="relative block text-primary no-underline wrap-anywhere <?php echo $ministry ? 'min-h-11 border-b border-[#e5e7eb] px-7 py-3 text-[13px] font-bold leading-[17.875px]' : 'px-5 py-2.5 text-sm font-semibold leading-snug'; ?>" href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>"<?php if ( (int) $post->ID === $current ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $label( $post, $term ) ); ?></a></li>
 	<?php
 };
+$dropdown_id = wp_unique_id( 'balt-sidebar-' );
 ?>
-<nav class="balt-policy-sidebar min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-b-0 desktop:border-e" aria-label="<?php echo esc_attr( $ministry ? __( 'Ministries navigation', 'baltimore' ) : __( 'Policies in this category', 'baltimore' ) ); ?>" data-policy-filter data-policy-nav data-policy-active="<?php echo esc_attr( $active ); ?>">
+<nav data-sidebar-dropdown class="relative balt-policy-sidebar min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-b-0 desktop:border-e" aria-label="<?php echo esc_attr( $ministry ? __( 'Ministries navigation', 'baltimore' ) : __( 'Policies in this category', 'baltimore' ) ); ?>" data-policy-filter data-policy-nav data-policy-active="<?php echo esc_attr( $active ); ?>">
+	<?php get_template_part( 'template-parts/components/sidebar-toggle', null, array( 'label' => $current ? get_the_title( $current ) : $name, 'id' => $dropdown_id ) ); ?>
+	<div id="<?php echo esc_attr( $dropdown_id ); ?>" data-sidebar-panel class="balt-sidebar-panel">
 	<?php if ( ! $ministry ) : ?>
 	<div class="balt-policy-sidebar__header grid gap-3 px-5 pt-5 pb-4">
 		<?php if ( $term_url ) : ?>
@@ -30,7 +33,7 @@ $link = static function ( $post, $term = null ) use ( $current, $label, $ministr
 		<?php get_template_part( 'template-parts/components/policy-filter' ); ?>
 	</div>
 	<?php endif; ?>
-	<div class="balt-policy-sidebar__list pb-4 max-desktop:max-h-[280px] max-desktop:overflow-y-auto">
+	<div class="balt-policy-sidebar__list pb-4">
 		<ul data-policy-nav-root class="m-0 list-none p-0">
 			<?php if ( $ministry ) : ?>
 				<li class="border-b border-[#e5e7eb] px-7 pt-6 pb-3"><h2 class="m-0 font-heading text-[22px] font-extrabold leading-[33px] text-foreground"><?php if ( $archive_url ) : ?><a class="no-underline" href="<?php echo esc_url( $archive_url ); ?>"><?php esc_html_e( 'Ministries', 'baltimore' ); ?></a><?php else : ?><?php esc_html_e( 'Ministries', 'baltimore' ); ?><?php endif; ?></h2></li>
@@ -55,4 +58,5 @@ $link = static function ( $post, $term = null ) use ( $current, $label, $ministr
 		<?php endforeach; ?>
 	</div>
 	<p class="balt-policy-empty px-5 py-4 text-sm text-[#6b6b7b]" data-policy-empty<?php if ( $entries ) : ?> hidden<?php endif; ?>><?php echo esc_html( $ministry ? __( 'No ministries are available yet.', 'baltimore' ) : __( 'No matching policies found.', 'baltimore' ) ); ?></p>
+	</div>
 </nav>
