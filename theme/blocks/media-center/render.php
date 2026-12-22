@@ -108,7 +108,7 @@ $view_tag   = empty( $is_preview ) ? 'a' : 'span';
 					),
 				);
 			}
-			$posts       = get_posts( $query );
+			$posts       = 'balt_podcast' === $tab['post_type'] ? array() : get_posts( $query );
 			$archive_url = ( ! $tab['taxonomy'] ? balt_media_center_filtered_url( $tab['post_type'] ) : '' ) ?: $tab['archive_url'];
 			?>
 			<div
@@ -120,7 +120,9 @@ $view_tag   = empty( $is_preview ) ? 'a' : 'span';
 				class="mt-10<?php echo $selected ? '' : ' hidden'; ?>"
 				<?php if ( ! $selected ) : ?>hidden<?php endif; ?>
 			>
-				<?php if ( $posts ) : ?>
+				<?php if ( 'balt_podcast' === $tab['post_type'] ) : ?>
+					<?php balt_captivate_player( true ); ?>
+				<?php elseif ( $posts ) : ?>
 					<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
 						<?php foreach ( $posts as $item ) : ?>
 							<article>

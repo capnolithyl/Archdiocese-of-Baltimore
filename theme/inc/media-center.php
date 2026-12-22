@@ -22,7 +22,7 @@ function balt_media_center_source_choices(): array {
 		return $choices;
 	}
 
-	$choices = array();
+	$choices = array( 'type:balt_podcast' => __( 'Podcasts (Captivate)', 'baltimore' ) );
 	foreach ( get_post_types( array( 'public' => true ), 'objects' ) as $type => $object ) {
 		if ( in_array( $type, array( 'attachment', 'page', 'balt_event', 'tribe_events' ), true ) ) {
 			continue;
@@ -58,6 +58,9 @@ add_filter( 'acf/load_field/key=field_balt_media_center_tab_source', 'balt_media
 
 /** Validate a saved tab source and resolve its label, query scope and archive link. */
 function balt_media_center_resolve_source( string $source ): ?array {
+	if ( 'type:balt_podcast' === $source ) {
+		return array( 'post_type' => 'balt_podcast', 'type_label' => __( 'Podcast', 'baltimore' ), 'label' => __( 'Podcasts', 'baltimore' ), 'archive_url' => balt_media_center_filtered_url( 'balt_podcast' ), 'taxonomy' => '', 'term_id' => 0 );
+	}
 	$parts = explode( ':', $source );
 	if ( ! in_array( $parts[0] ?? '', array( 'type', 'term' ), true ) ) {
 		return null;
@@ -113,7 +116,8 @@ function balt_media_center_resolve_source( string $source ): ?array {
 
 /** Media hub excludes events without deleting any previously created records. */
 function balt_media_center_types(): array {
-	return array_diff_key( balt_media_types(), array( 'balt_event' => true ) );
+	$types = array_diff_key( balt_media_types(), array( 'balt_event' => true ) );
+	return array_slice( $types, 0, 1, true ) + array( 'balt_podcast' => array( 'singular' => __( 'Podcast', 'baltimore' ), 'plural' => __( 'Podcasts', 'baltimore' ), 'slug' => 'podcasts', 'icon' => 'dashicons-microphone' ) ) + $types;
 }
 
 /** Accept only the six public media slugs, in design order. Empty means all. */
@@ -148,6 +152,12 @@ function balt_media_center_filtered_url( string $post_type ): string {
 function balt_media_center_sections( array $selected ): void {
 	foreach ( balt_media_center_types() as $type => $data ) {
 		if ( $selected && ! in_array( $data['slug'], $selected, true ) ) { continue; }
+		if ( 'balt_podcast' === $type ) {
+			echo '<section class="py-8"><h2 class="mb-6 font-heading text-3xl font-bold">' . esc_html( $data['plural'] ) . '</h2>';
+			balt_captivate_player( false );
+			echo '</section>';
+			continue;
+		}
 		$posts = get_posts( array(
 			'post_type' => $type, 'post_status' => 'publish', 'has_password' => false,
 			'numberposts' => 7, 'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ),
