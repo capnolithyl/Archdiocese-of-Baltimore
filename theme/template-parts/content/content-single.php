@@ -7,9 +7,15 @@ $archive = get_post_type_archive_link( $post_type );
 $label = $object ? $object->labels->name : '';
 if ( 'post' === $post_type ) {
 	$label = __( 'News', 'baltimore' );
-	$news = get_page_by_path( 'news' );
-	if ( $news && 'publish' === $news->post_status ) {
-		$archive = get_permalink( $news );
+	$archive = balt_news_url();
+	$categories = get_the_category();
+	if ( $categories ) {
+		$term = $categories[0];
+		$link = get_term_link( $term );
+		if ( ! is_wp_error( $link ) ) {
+			$archive = $link;
+			$label = $term->name;
+		}
 	}
 }
 if ( 'tribe_events' === $post_type && function_exists( 'tribe_get_events_link' ) ) {
