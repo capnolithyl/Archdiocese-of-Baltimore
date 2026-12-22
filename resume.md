@@ -1,4 +1,4 @@
-# Baltimore checkpoint · 2026-12-21
+# Baltimore checkpoint · 2026-12-22
 
 Read [AGENTS.md](AGENTS.md), [README.md](README.md), [architecture](docs/architecture.md) and the related [GIS-2 checkpoint](https://github.com/capnolithyl/GIS-2/blob/main/resume.md).
 
@@ -12,8 +12,10 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 - Content migration is a separately packaged plugin; setup in [plugins/README.md](plugins/README.md), which references v1.2.0. Owner reported running imports on staging; verify migrated content, headings and links there rather than assuming completeness.
 - GIS-2 v0.6.0 is implemented independently with native parish/school/job posts, worship sites, CSV tools, geocoding and a reusable Gutenberg block. Owner reported importing Baltimore test data and viewing the directory. Latest jobs build delivered; installation/live sync not yet confirmed.
 
+- RSS News now supports optional 1–4 configurable tabs, RSS/local public content/upcoming The Events Calendar events, per-tab counts and links. Existing untabbed mode retained. Source changes committed; build, staging and live event integration still require verification. GIS work paused by owner.
+
 ## Next actions
-1. Verify current staging theme, plugin versions and migrated content; complete responsive/design QA, including the ministry sidebar and media player integration.
+1. Install The Events Calendar on staging, build/deploy theme, configure homepage News and Events tabs and verify event ordering, keyboard interaction, editor preview and legacy RSS behavior. Verify current staging theme, plugin versions and migrated content; complete responsive/design QA, including the ministry sidebar and media player integration.
 2. Finish the full staff table directory; review remaining Figma requirements against current code.
 3. Integrate GIS Directory blocks on Find a Parish, Find a School and jobs pages. Configure approved theme colors; verify list mode now and maps when keys arrive. Follow GIS-2 checkpoint for Paylocity/MassTimes and county boundaries.
 4. Before launch, verify navigation/search, forms, content, accessibility, caching and backups; confirm domain transition and indexing settings.

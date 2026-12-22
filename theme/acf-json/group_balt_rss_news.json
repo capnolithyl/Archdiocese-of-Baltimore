@@ -69,13 +69,173 @@
       "new_lines": ""
     },
     {
+      "key": "field_balt_rss_news_enable_tabs",
+      "name": "enable_tabs",
+      "label": "Enable tabs",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0
+    },
+    {
+      "key": "field_balt_rss_news_tabs",
+      "name": "tabs",
+      "label": "Tabs",
+      "type": "repeater",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_balt_rss_news_enable_tabs",
+            "operator": "==",
+            "value": "1"
+          }
+        ]
+      ],
+      "min": 1,
+      "max": 4,
+      "layout": "block",
+      "button_label": "Add Tab",
+      "collapsed": "field_balt_rss_news_tab_label",
+      "sub_fields": [
+        {
+          "key": "field_balt_rss_news_tab_label",
+          "name": "tab_label",
+          "label": "Tab label",
+          "type": "text",
+          "required": 1
+        },
+        {
+          "key": "field_balt_rss_news_tab_source",
+          "name": "tab_source",
+          "label": "Content source",
+          "type": "select",
+          "choices": {
+            "rss": "External RSS feeds",
+            "events": "Upcoming events (The Events Calendar)",
+            "local": "WordPress posts / custom post types"
+          },
+          "default_value": "rss",
+          "ui": 1,
+          "required": 1
+        },
+        {
+          "key": "field_balt_rss_news_tab_feeds",
+          "label": "RSS Feeds",
+          "name": "feeds",
+          "type": "repeater",
+          "instructions": "Add 1–6 RSS feeds. The newest six unique articles across all feeds will appear, sorted by publication date. If no feeds have been saved, Catholic Review Local News is used.",
+          "required": 1,
+          "conditional_logic": [
+            [
+              {
+                "field": "field_balt_rss_news_tab_source",
+                "operator": "==",
+                "value": "rss"
+              }
+            ]
+          ],
+          "wrapper": {
+            "width": "",
+            "class": "",
+            "id": ""
+          },
+          "layout": "row",
+          "pagination": 0,
+          "min": 1,
+          "max": 6,
+          "collapsed": "field_balt_rss_news_tab_feed_url",
+          "button_label": "Add RSS Feed",
+          "rows_per_page": 6,
+          "sub_fields": [
+            {
+              "key": "field_balt_rss_news_tab_feed_url",
+              "label": "Feed URL",
+              "name": "url",
+              "type": "url",
+              "instructions": "Full RSS or Atom URL, such as a WordPress category /feed/ endpoint.",
+              "required": 1,
+              "conditional_logic": 0,
+              "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+              },
+              "default_value": "https://catholicreview.org/category/local-news/feed/",
+              "placeholder": "https://example.com/feed/"
+            }
+          ]
+        },
+        {
+          "key": "field_balt_rss_news_tab_content",
+          "name": "tab_content",
+          "label": "WordPress content",
+          "type": "select",
+          "choices": {},
+          "ui": 1,
+          "conditional_logic": [
+            [
+              {
+                "field": "field_balt_rss_news_tab_source",
+                "operator": "==",
+                "value": "local"
+              }
+            ]
+          ],
+          "required": 1
+        },
+        {
+          "key": "field_balt_rss_news_event_category",
+          "name": "event_category",
+          "label": "Event category",
+          "type": "select",
+          "choices": {
+            "0": "All events"
+          },
+          "default_value": "0",
+          "ui": 1,
+          "conditional_logic": [
+            [
+              {
+                "field": "field_balt_rss_news_tab_source",
+                "operator": "==",
+                "value": "events"
+              }
+            ]
+          ]
+        },
+        {
+          "key": "field_balt_rss_news_item_count",
+          "name": "item_count",
+          "label": "Number of items",
+          "type": "number",
+          "min": 1,
+          "max": 6,
+          "default_value": 6
+        },
+        {
+          "key": "field_balt_rss_news_tab_link",
+          "name": "tab_link",
+          "label": "View All Link",
+          "type": "link",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
       "key": "field_balt_rss_news_feeds",
       "label": "RSS Feeds",
       "name": "feeds",
       "type": "repeater",
       "instructions": "Add 1–6 RSS feeds. The newest six unique articles across all feeds will appear, sorted by publication date. If no feeds have been saved, Catholic Review Local News is used.",
       "required": 1,
-      "conditional_logic": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_balt_rss_news_enable_tabs",
+            "operator": "==",
+            "value": "0"
+          }
+        ]
+      ],
       "wrapper": {
         "width": "",
         "class": "",
@@ -114,7 +274,15 @@
       "type": "link",
       "instructions": "Left alignment places this link beside the heading; centered alignment keeps the button below the cards.",
       "required": 0,
-      "conditional_logic": 0,
+      "conditional_logic": [
+        [
+          {
+            "field": "field_balt_rss_news_enable_tabs",
+            "operator": "==",
+            "value": "0"
+          }
+        ]
+      ],
       "wrapper": {
         "width": "",
         "class": "",
@@ -141,5 +309,5 @@
   "active": true,
   "description": "Figma Archdiocese News section. Fetches up to six newest items from RSS/Atom feeds.",
   "show_in_rest": 0,
-  "modified": 1795643000
+  "modified": 1797930000
 }

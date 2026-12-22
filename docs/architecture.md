@@ -1,6 +1,6 @@
 # Archdiocese of Baltimore Project Architecture
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 For editor-facing instructions, see [Website blocks: content and support guide](blocks.md). This document is for technical maintenance.
 
@@ -132,7 +132,7 @@ Create a Custom Post Type when an object has its own identity, URL, metadata, ar
 | Parishes | GIS plugin custom data | GIS plugin | Not a theme CPT. |
 | Schools | GIS plugin custom data | GIS plugin | Not a theme CPT. |
 | Jobs | GIS plugin custom data | GIS plugin | Not a theme CPT. |
-| Events | Separate event content | Event plugin / legacy `balt_event` | Legacy CPT remains registered; Events are excluded from Media Center. |
+| Events | The Events Calendar (`tribe_events`) | The Events Calendar | RSS News optional tabs query upcoming events via plugin API. Legacy CPT remains registered; Events are excluded from Media Center. |
 | Podcasts/Videos/Press/Letters/Homilies | Separate `balt_*` CPTs | Baltimore theme | Each has its own hierarchical categories and archive. Dedicated Media Center page aggregates six media types; specialized player integrations remain separate. |
 | Policies | `balt_policy` | Baltimore theme | Hierarchical records and `balt_policy_category` with nested groups; regular page hosts the directory. |
 

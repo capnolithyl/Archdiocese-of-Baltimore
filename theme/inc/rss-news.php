@@ -106,3 +106,77 @@ function balt_rss_news_articles( array $urls ): array {
 		'home_url' => $home_url,
 	);
 }
+
+/** Optional tab sources reuse the Media Center's validated public content choices. */
+add_filter( 'acf/load_field/key=field_balt_rss_news_tab_content', static function ( $field ) {
+	$field['choices'] = balt_media_center_source_choices();
+	return $field;
+} );
+add_filter( 'acf/load_field/key=field_balt_rss_news_event_category', static function ( $field ) {
+	$field['choices'] = array( '0' => __( 'All events', 'baltimore' ) );
+	if ( taxonomy_exists( 'tribe_events_cat' ) ) {
+		$terms = get_terms( array( 'taxonomy' => 'tribe_events_cat', 'hide_empty' => false ) );
+		if ( ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $term ) {
+				$field['choices'][ $term->term_id ] = $term->name;
+			}
+		}
+	}
+	return $field;
+} );
+
+function balt_rss_news_tab_data( array $row ): array {
+	$source = $row['tab_source'] ?? 'rss';
+	$limit = max( 1, min( 6, (int) ( $row['item_count'] ?? 6 ) ) );
+	$result = array( 'articles' => array(), 'home_url' => '', 'external' => 'rss' === $source );
+	if ( 'rss' === $source ) {
+		$urls = array_column( array_filter( (array) ( $row['feeds'] ?? array() ), 'is_array' ), 'url' );
+		$result = array_merge( $result, balt_rss_news_articles( $urls ) );
+		$result['articles'] = array_slice( $result['articles'], 0, $limit );
+		return $result;
+	}
+	$query = array( 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => $limit, 'ignore_sticky_posts' => true );
+	if ( 'events' === $source ) {
+		if ( ! function_exists( 'tribe_get_events' ) || ! function_exists( 'tribe_get_start_date' ) || ! post_type_exists( 'tribe_events' ) ) {
+			return $result;
+		}
+		$query['eventDisplay'] = 'list';
+		$query['start_date'] = current_time( 'mysql' );
+		$query['orderby'] = 'event_date';
+		$query['order'] = 'ASC';
+		$category = absint( $row['event_category'] ?? 0 );
+		if ( $category ) {
+			$query['tax_query'] = array( array( 'taxonomy' => 'tribe_events_cat', 'field' => 'term_id', 'terms' => $category ) );
+		}
+		$posts = tribe_get_events( $query );
+		$result['home_url'] = function_exists( 'tribe_get_events_link' ) ? tribe_get_events_link() : get_post_type_archive_link( 'tribe_events' );
+	} elseif ( 'local' === $source ) {
+		$scope = balt_media_center_resolve_source( (string) ( $row['tab_content'] ?? '' ) );
+		if ( ! $scope ) { return $result; }
+		$query['post_type'] = $scope['post_type'];
+		$query['orderby'] = 'date';
+		$query['order'] = 'DESC';
+		if ( $scope['taxonomy'] ) {
+			$query['tax_query'] = array( array( 'taxonomy' => $scope['taxonomy'], 'field' => 'term_id', 'terms' => $scope['term_id'] ) );
+		}
+		$posts = get_posts( $query );
+		$result['home_url'] = $scope['archive_url'] ?: ( 'post' === $scope['post_type'] ? get_permalink( (int) get_option( 'page_for_posts' ) ) : '' );
+	} else {
+		return $result;
+	}
+	foreach ( $posts as $item ) {
+		if ( 'publish' !== $item->post_status || '' !== $item->post_password ) { continue; }
+		$date = get_post_timestamp( $item );
+		if ( 'events' === $source ) {
+			$start = tribe_get_start_date( $item->ID, true, 'Y-m-d H:i:s' );
+			$parsed = date_create_immutable( $start, wp_timezone() );
+			$date = $parsed ? $parsed->getTimestamp() : 0;
+		}
+		$result['articles'][] = array(
+			'title' => get_the_title( $item ), 'link' => get_permalink( $item ),
+			'date' => $date, 'image_id' => get_post_thumbnail_id( $item ),
+			'excerpt' => wp_trim_words( wp_strip_all_tags( get_the_excerpt( $item ) ), 24, '…' ),
+		);
+	}
+	return $result;
+}

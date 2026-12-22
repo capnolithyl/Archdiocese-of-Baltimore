@@ -2,28 +2,15 @@
 
 [Back to the block guide](../blocks.md)
 
-Display the latest news from an external publisher automatically.
-
-## When to use it
-
-Use for Catholic Review news or another approved RSS/Atom source, not for locally authored articles.
+Display recent articles or upcoming events using the existing Baltimore card grid.
 
 ## Settings
 
-| Setting | What it does |
-| --- | --- |
-| Eyebrow, Heading, Subheading | Introductory text; Heading Alignment offers Default, Left or Center. |
-| RSS Feeds | Add 1–6 valid feed URLs. With no saved feed, Catholic Review Local News is used. |
-| View All Link | Optional explicit destination and label. Otherwise the block uses the first working feed's publisher page. |
+- Eyebrow, Heading, Subheading and Heading Alignment control the introduction.
+- With Enable tabs off, the original RSS feeds and View All Link settings work unchanged.
+- With Enable tabs on, add and reorder one to four tabs. Give each a label, choose a source, select one to six cards and optionally override its View All link.
+- RSS: enter up to six RSS/Atom URLs per tab. Articles are deduplicated and sorted newest first; cached for about 30 minutes.
+- WordPress: choose a public post type or category. Published articles appear newest first.
+- Upcoming events: activate The Events Calendar, publish events, and optionally select an event category. The tab uses event dates and links to the calendar by default. Without the plugin, it displays an empty state.
 
-## Editing tips
-
-The block shows up to six unique articles, newest first, across all feeds. Links open on the original publisher in a new tab. Feed results are cached for approximately 30 minutes. Images depend on what the publisher provides.
-
-**Example:** Display the latest Catholic Review Local News articles using https://catholicreview.org/category/local-news/feed/.
-
-## Common questions and troubleshooting
-
-If stories look old, allow for caching and check the publisher. If one source stops working, other valid feeds can still supply articles. Use an actual feed URL rather than an ordinary article URL.
-
-Before publishing, preview the page on desktop and mobile, replace placeholder content, and check links and images.
+For the homepage, enable tabs, add News (Catholic Review RSS) and Events (Upcoming events). Preview both tabs on desktop and mobile. Existing blocks need no migration.
