@@ -1,4 +1,4 @@
-Baltimore Content Migration 1.2.0
+Baltimore Content Migration 1.3.0
 =================================
 Requirements: WordPress 6.0+, PHP 8.0+, Baltimore theme/CPTs for policies.
 
@@ -58,3 +58,5 @@ imported records remain ordinary WordPress content.
 Repository location: plugins/baltimore-content-migration/ (outside theme/).
 Package for WordPress by zipping that directory with its folder name at the ZIP
 root. The theme ZIP builder packages theme/ only, not this plugin.
+
+1.3.0: News fixture recovery adds 15 fictional drafts across three demo categories. Existing posts are preserved; publish the new drafts manually to test the news archive. Existing bundled images are reused.
