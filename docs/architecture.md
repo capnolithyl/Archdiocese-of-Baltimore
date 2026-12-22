@@ -404,4 +404,8 @@ Small implementation details do not need an ADR entry. Decisions that would surp
 
 ### Generic editorial singles
 
-`single.php` and `template-parts/content/content-single.php` use the white event-inspired layout (Figma 446:17644), with a 1000px outer container, responsive gutters, optional actual featured image capped at 360px, and same-type adjacent post navigation. `balt_single_archive_url`, `balt_single_archive_label` and `balt_single_show_date` customize the header. News prefers the published News page; other types use registered archives. Publication date defaults to posts only. Dedicated policy/ministry templates and TEC plugin templates are unchanged.
+`single.php` and `template-parts/content/content-single.php` use the white event-inspired layout (Figma 446:17644), with a 1000px outer container, responsive gutters, optional actual featured image capped at 360px, and same-type adjacent post navigation. `balt_single_archive_url`, `balt_single_archive_label` and `balt_single_show_date` customize the header. News prefers its first assigned category, falling back to the News landing page; other types use registered archives. Publication date defaults to posts only. Dedicated policy/ministry templates and TEC plugin templates are unchanged.
+
+### News archive
+
+The existing News page (`page-news.php`), optional News Archive page template and native posts index use `template-parts/layout/news-hub.php`. Category archives use the same shell and native pagination. The hub queries seven recent public non-password-protected posts per populated category and reuses Media Center slider/card markup and JavaScript. Category navigation uses normal links, not AJAX filters. No new content types or database migration.
