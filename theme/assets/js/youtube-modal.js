@@ -1,0 +1,27 @@
+document.addEventListener('click', (event) => {
+	const link = event.target.closest?.('a[data-balt-youtube]');
+	if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0 || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+	const id = link.dataset.baltYoutube;
+	if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+	event.preventDefault();
+	const dialog = document.createElement('dialog');
+	dialog.className = 'fixed inset-0 m-auto w-[min(960px,94vw)] max-w-none rounded-control bg-white p-4 backdrop:bg-black/75';
+	dialog.setAttribute('aria-label', 'YouTube video');
+	const close = document.createElement('button');
+	close.type = 'button';
+	close.className = 'mb-3 cursor-pointer font-semibold text-primary';
+	close.textContent = 'Close video ×';
+	const frame = document.createElement('iframe');
+	frame.className = 'block aspect-video w-full border-0';
+	frame.title = link.querySelector('h3')?.textContent || 'YouTube video';
+	frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+	frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+	frame.allowFullscreen = true;
+	dialog.append(close, frame);
+	document.body.append(dialog);
+	close.addEventListener('click', () => dialog.close());
+	dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+	dialog.addEventListener('close', () => { dialog.remove(); link.focus(); }, { once: true });
+	dialog.showModal();
+	close.focus();
+});

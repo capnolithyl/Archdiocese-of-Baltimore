@@ -409,3 +409,6 @@ Small implementation details do not need an ADR entry. Decisions that would surp
 ### News archive
 
 The existing News page (`page-news.php`), optional News Archive page template and native posts index use `template-parts/layout/news-hub.php`. Category archives use the same shell and native pagination. The hub queries seven recent public non-password-protected posts per populated category and reuses Media Center slider/card markup and JavaScript. Category navigation uses normal links, not AJAX filters. No new content types or database migration.
+
+### External media
+Podcast and video CPTs are no longer registered; existing records are retained. Media Center keeps stable source keys. YouTube uses the public channel Atom feed with hourly transient caching and seven-day stale fallback; cards link to YouTube with progressive enhancement via a native dialog and privacy-enhanced embed. Captivate uses configured iframe URLs.

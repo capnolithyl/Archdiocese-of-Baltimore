@@ -7,7 +7,7 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 
 ## Accomplished / last known state
 - Classic _tw PHP theme, Tailwind 4, ACF Pro, Gravity Forms, theme.json and Gutenberg. Homepage, desktop/mobile header, predictive search and editable quicklinks, footer and reusable interior templates implemented.
-- Media Center with five local types plus Captivate Podcasts (Events excluded); Policy Library with hierarchical navigation and regular editable landing page; Ministries & Offices archive and single views with shared sidebar navigation; Staff CPT and Staff Grid.
+- Media Center with four local types plus Captivate Podcasts and YouTube Videos (Events excluded); Policy Library with hierarchical navigation and regular editable landing page; Ministries & Offices archive and single views with shared sidebar navigation; Staff CPT and Staff Grid.
 - [Content/support block documentation](docs/blocks.md) and 12 individual guides completed. Legacy Contact & Form remains supported for existing content; use its pattern for new sections. Last implementation/documentation baseline: [Dec 16 commit](https://github.com/capnolithyl/Archdiocese-of-Baltimore/commit/b9567f8fa65961628f49bd22166df1ec26546fa4).
 - Content migration is a separately packaged plugin; setup in [plugins/README.md](plugins/README.md), now v1.4.2 (fix demo Trash child attachment guard; owner reported skipped posts in prior version) with reusable demo taxonomy terms and staging-only generic demo generation and ownership-scoped Trash actions; CI and runtime verification pending. Owner reported running imports on staging; verify migrated content, headings and links there rather than assuming completeness.
 - GIS-2 v0.6.0 is implemented independently with native parish/school/job posts, worship sites, CSV tools, geocoding and a reusable Gutenberg block. Owner reported importing Baltimore test data and viewing the directory. Latest jobs build delivered; installation/live sync not yet confirmed.
@@ -27,4 +27,4 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 ## Verification / constraints
 Repository features are documented, not a claim of current live deployment, full design approval or launch readiness. No CLI/SFTP deployment performed as part of this checkpoint. Theme source is `theme/`; `npm ci`, `npm run bundle` build the installer, with local deployment separate. Current staging is intended to become production at launch; confirm before any live changes.
 
-- Podcast CPT unregistered without deleting records; page and block retain Podcasts via shared Captivate iframe. Configure show/latest URLs in Customizer > Podcast Settings; deployment and runtime verification pending.
+- Podcast and Video CPTs unregistered without deleting records; shared Captivate players and cached YouTube RSS cards retain both sources. Configure URLs/channel in Customizer. Deployment and live feed verification pending.

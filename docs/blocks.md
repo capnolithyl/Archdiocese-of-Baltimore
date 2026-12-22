@@ -67,3 +67,6 @@ The old Pillars and Community Slider blocks are no longer part of this site's su
 If a block or field is missing, note the page URL, the block name, the settings you chose and what you expected to see. Include a screenshot if useful. Some controls depend on the chosen style or content source. A missing feature may require a site configuration change rather than a new block.
 
 This guide documents the implemented theme settings, not a live audit of every page. Site-specific content, form configuration and media integrations should be verified before launch.
+
+### External media sources
+Podcasts use Captivate players configured in Appearance → Customize → Podcast Settings. Videos use the latest three uploads from the channel configured in Video Settings; the Media Center page shows seven. Select Videos (YouTube) or Podcasts (Captivate) in the block tabs. No individual WordPress video or podcast posts are required.

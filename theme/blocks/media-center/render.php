@@ -108,7 +108,7 @@ $view_tag   = empty( $is_preview ) ? 'a' : 'span';
 					),
 				);
 			}
-			$posts       = 'balt_podcast' === $tab['post_type'] ? array() : get_posts( $query );
+			$posts       = 'balt_podcast' === $tab['post_type'] ? array() : ( 'balt_video' === $tab['post_type'] ? balt_youtube_videos( 3 ) : get_posts( $query ) );
 			$archive_url = ( ! $tab['taxonomy'] ? balt_media_center_filtered_url( $tab['post_type'] ) : '' ) ?: $tab['archive_url'];
 			?>
 			<div
@@ -125,6 +125,7 @@ $view_tag   = empty( $is_preview ) ? 'a' : 'span';
 				<?php elseif ( $posts ) : ?>
 					<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
 						<?php foreach ( $posts as $item ) : ?>
+							<?php if ( 'balt_video' === $tab['post_type'] ) { get_template_part( 'template-parts/components/youtube-card', null, array( 'item' => $item, 'slider' => false ) ); continue; } ?>
 							<article>
 								<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" class="group block text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
 									<div class="h-60 overflow-hidden rounded-control bg-surface sm:h-[290px] lg:h-[340px]">

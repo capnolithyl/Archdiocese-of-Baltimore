@@ -18,7 +18,7 @@ $track_id = $heading_id . '-slider';
 		<div class="balt-media-slider relative mt-6" data-media-slider>
 			<div id="<?php echo esc_attr( $track_id ); ?>" class="balt-media-track flex snap-x snap-mandatory gap-6 overflow-x-auto pb-1" data-media-track tabindex="0" role="region" aria-label="<?php echo esc_attr( sprintf( __( '%s slider', 'baltimore' ), $data['plural'] ) ); ?>">
 				<?php foreach ( $posts as $item ) : ?>
-					<?php get_template_part( 'template-parts/components/media-hub-card', null, array( 'item' => $item, 'type' => $type, 'data' => $data ) ); ?>
+					<?php if ( 'balt_video' === $type ) { get_template_part( 'template-parts/components/youtube-card', null, array( 'item' => $item, 'slider' => true ) ); } else { get_template_part( 'template-parts/components/media-hub-card', null, array( 'item' => $item, 'type' => $type, 'data' => $data ) ); } ?>
 				<?php endforeach; ?>
 			</div>
 			<?php foreach ( array( 'prev' => __( 'Previous', 'baltimore' ), 'next' => __( 'Next', 'baltimore' ) ) as $direction => $label ) : ?>

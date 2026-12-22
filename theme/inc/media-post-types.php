@@ -10,7 +10,6 @@ function balt_media_types(): array {
 		'balt_campaign' => array( 'singular' => __( 'Campaign', 'baltimore' ), 'plural' => __( 'Campaigns', 'baltimore' ), 'slug' => 'campaigns', 'icon' => 'dashicons-megaphone' ),
 		'balt_event'    => array( 'singular' => __( 'Event', 'baltimore' ), 'plural' => __( 'Events', 'baltimore' ), 'slug' => 'events', 'icon' => 'dashicons-calendar-alt' ),
 
-		'balt_video'    => array( 'singular' => __( 'Video', 'baltimore' ), 'plural' => __( 'Videos', 'baltimore' ), 'slug' => 'videos', 'icon' => 'dashicons-video-alt3' ),
 		'balt_press'    => array( 'singular' => __( 'Press Release', 'baltimore' ), 'plural' => __( 'Press', 'baltimore' ), 'slug' => 'press', 'icon' => 'dashicons-media-document' ),
 		'balt_letter'   => array( 'singular' => __( 'Letter', 'baltimore' ), 'plural' => __( 'Letters', 'baltimore' ), 'slug' => 'letters', 'icon' => 'dashicons-email-alt' ),
 		'balt_homily'   => array( 'singular' => __( 'Homily', 'baltimore' ), 'plural' => __( 'Homilies', 'baltimore' ), 'slug' => 'homilies', 'icon' => 'dashicons-book-alt' ),
