@@ -9,9 +9,10 @@
 		const results = root.querySelector('[data-media-results]');
 		const status = root.querySelector('[data-media-status]');
 		const error = root.querySelector('[data-media-error]');
-		const clear = form.querySelector('[data-media-clear]');
-		const apply = form.querySelector('[data-media-apply]');
-		const boxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+		if (!results) return;
+		const clear = form?.querySelector('[data-media-clear]');
+		const apply = form?.querySelector('[data-media-apply]');
+		const boxes = Array.from(form?.querySelectorAll('input[type="checkbox"]') || []);
 		const selected = () => boxes.filter(box => box.checked).map(box => box.value);
 		let request;
 		let observers = [];
@@ -48,6 +49,7 @@
 				update();
 			}
 		};
+		if (!form) { initSliders(); return; }
 		const syncClear = () => clear.setAttribute('aria-disabled', String(!selected().length));
 		const readURL = () => {
 			const params = new URL(location.href).searchParams;
@@ -117,7 +119,7 @@
 		};
 	};
 	window.baltMediaCenterInit = init;
-	const start = () => document.querySelectorAll('[data-media-hub]').forEach(init);
+	const start = () => document.querySelectorAll('[data-media-hub], [data-news-hub]').forEach(init);
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
 	else start();
 })();
