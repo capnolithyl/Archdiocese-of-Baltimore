@@ -53,3 +53,10 @@
 	[data-sidebar-dropdown][data-sidebar-ready]:not([data-sidebar-open]) > [data-sidebar-panel] { @apply hidden; }
 	[data-sidebar-open] > [data-sidebar-toggle] [data-sidebar-chevron] { @apply rotate-180; }
 }
+
+@media (width < 62rem) {
+	/* A minimum-height parent grid must not stretch the collapsed sidebar row. */
+	[data-sidebar-dropdown] { align-self: start; }
+	.balt-policy-detail:has(> [data-sidebar-dropdown]),
+	div:has(> [data-sidebar-dropdown]) { grid-template-rows: auto minmax(0, 1fr); }
+}
