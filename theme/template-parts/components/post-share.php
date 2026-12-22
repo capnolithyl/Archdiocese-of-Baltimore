@@ -15,9 +15,9 @@ $items = array(
 	'instagram' => array( 'label' => 'Instagram', 'url' => '' ),
 	'copy' => array( 'label' => __( 'Copy link', 'baltimore' ), 'url' => '' ),
 );
-$classes = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-primary/20 bg-white px-3 py-2 font-body text-sm font-semibold text-primary no-underline hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+$classes = 'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-primary/20 bg-white px-3 py-2 font-body text-sm font-semibold text-primary no-underline hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 ?>
-<section class="not-prose mb-8 flex flex-wrap items-center gap-3 border-b border-foreground/10 pb-5" aria-label="<?php esc_attr_e( 'Share this post', 'baltimore' ); ?>" data-balt-share data-url="<?php echo esc_attr( $url ); ?>" data-title="<?php echo esc_attr( $title ); ?>" data-copied="<?php esc_attr_e( 'Link copied!', 'baltimore' ); ?>" data-instagram="<?php esc_attr_e( 'Link copied. Paste it into Instagram.', 'baltimore' ); ?>" data-manual="<?php esc_attr_e( 'Copy this link manually:', 'baltimore' ); ?>">
+<section class="not-prose flex flex-wrap items-center gap-2" aria-label="<?php esc_attr_e( 'Share this post', 'baltimore' ); ?>" data-balt-share data-url="<?php echo esc_attr( $url ); ?>" data-title="<?php echo esc_attr( $title ); ?>" data-copied="<?php esc_attr_e( 'Link copied!', 'baltimore' ); ?>" data-instagram="<?php esc_attr_e( 'Link copied. Paste it into Instagram.', 'baltimore' ); ?>" data-manual="<?php esc_attr_e( 'Copy this link manually:', 'baltimore' ); ?>">
 	<span class="font-body text-sm font-bold uppercase tracking-wider text-muted"><?php esc_html_e( 'Share', 'baltimore' ); ?></span>
 	<?php foreach ( $items as $key => $item ) : ?>
 		<?php if ( $item['url'] ) : ?>
@@ -26,7 +26,7 @@ $classes = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-contr
 			<button type="button" hidden data-share-action="<?php echo esc_attr( $key ); ?>" class="<?php echo esc_attr( $classes . ' hidden' ); ?>">
 		<?php endif; ?>
 			<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><?php echo $icons[ $key ]; ?></svg>
-			<span><?php echo esc_html( $item['label'] ); ?></span>
+			<span class="sr-only"><?php echo esc_html( $item['label'] ); ?></span>
 		<?php if ( $item['url'] ) : ?></a><?php else : ?></button><?php endif; ?>
 	<?php endforeach; ?>
 	<span class="w-full text-sm text-muted empty:hidden" role="status" data-share-status></span>

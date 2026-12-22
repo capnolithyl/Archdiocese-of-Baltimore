@@ -17,11 +17,11 @@ get_header();
 			the_post();
 			get_template_part( 'template-parts/content/content', 'single' );
 
-			if ( is_singular( 'post' ) ) {
+			if ( is_post_type_viewable( get_post_type() ) ) {
 				the_post_navigation(
 					array(
-						'next_text' => '<span class="post-navigation__label text-tertiary text-xs font-bold tracking-[0.12em] uppercase">' . esc_html__( 'Next Story', 'baltimore' ) . '</span><span class="post-navigation__title font-heading text-foreground text-xl font-semibold leading-snug">%title</span>',
-						'prev_text' => '<span class="post-navigation__label text-tertiary text-xs font-bold tracking-[0.12em] uppercase">' . esc_html__( 'Previous Story', 'baltimore' ) . '</span><span class="post-navigation__title font-heading text-foreground text-xl font-semibold leading-snug">%title</span>',
+						'next_text' => '<span class="post-navigation__label text-tertiary text-xs font-bold tracking-[0.12em] uppercase">' . esc_html__( 'Next', 'baltimore' ) . '</span><span class="post-navigation__title font-heading text-foreground text-xl font-semibold leading-snug">%title</span>',
+						'prev_text' => '<span class="post-navigation__label text-tertiary text-xs font-bold tracking-[0.12em] uppercase">' . esc_html__( 'Previous', 'baltimore' ) . '</span><span class="post-navigation__title font-heading text-foreground text-xl font-semibold leading-snug">%title</span>',
 					)
 				);
 			}

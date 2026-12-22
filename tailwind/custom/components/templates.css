@@ -62,7 +62,7 @@
 }
 
 .template-single-page .post-navigation {
-	@apply max-w-content mx-auto mb-16 px-6;
+	@apply max-w-[1000px] mx-auto mb-16 px-gutter;
 }
 
 .template-single-page .post-navigation .nav-links {
@@ -83,14 +83,8 @@
 	}
 
 	.template-single-page .post-navigation .nav-next {
-		@apply text-right;
+		@apply col-start-2 text-right;
 	}
 }
 
-@media (min-width: 64rem) {
 
-	.template-single-page .post-navigation {
-		@apply px-0;
-	}
-
-}

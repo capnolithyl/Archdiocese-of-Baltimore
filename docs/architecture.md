@@ -401,3 +401,7 @@ Small implementation details do not need an ADR entry. Decisions that would surp
 ## Post sharing
 
 `theme/inc/post-share.php` owns eligibility and asset loading. Extend the `balt_share_post_types` filter to add public post types; custom single templates call `balt_render_post_share()` before the article body. The generic single template and TEC classic single-event hook are integrated. The component uses canonical permalinks, direct X/Facebook links and native share or clipboard fallback for Instagram. No social SDKs. Verify the active TEC single template on staging.
+
+### Generic editorial singles
+
+`single.php` and `template-parts/content/content-single.php` use the white event-inspired layout (Figma 446:17644), with a 1000px outer container, responsive gutters, optional actual featured image capped at 360px, and same-type adjacent post navigation. `balt_single_archive_url`, `balt_single_archive_label` and `balt_single_show_date` customize the header. News prefers the published News page; other types use registered archives. Publication date defaults to posts only. Dedicated policy/ministry templates and TEC plugin templates are unchanged.
