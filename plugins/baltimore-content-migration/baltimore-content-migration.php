@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Baltimore Content Migration
  * Description: Non-destructive migration catalog and legacy fixture recovery for the Archdiocese of Baltimore.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author: Diocesan
@@ -25,3 +25,5 @@ require_once ROOT.'/includes/admin.php';
 // No activation, deactivation or uninstall data operations. All work is explicit.
 add_action('admin_menu', __NAMESPACE__.'\\menu');
 add_action('admin_post_baltimore_migration_run', __NAMESPACE__.'\\handle');
+
+require_once ROOT.'/includes/demo.php';

@@ -1,4 +1,4 @@
-Baltimore Content Migration 1.3.0
+Baltimore Content Migration 1.4.0
 =================================
 Requirements: WordPress 6.0+, PHP 8.0+, Baltimore theme/CPTs for policies.
 
@@ -60,3 +60,5 @@ Package for WordPress by zipping that directory with its folder name at the ZIP
 root. The theme ZIP builder packages theme/ only, not this plugin.
 
 1.3.0: News fixture recovery adds 15 fictional drafts across three demo categories. Existing posts are preserved; publish the new drafts manually to test the news archive. Existing bundled images are reused.
+
+1.4.0: Tools > Baltimore Demo Content discovers public admin-visible post types. Generate 1–30 fictional drafts per request with existing taxonomy terms and bundled sample images where supported. The balt_migration_demo_generated action permits type-specific metadata extensions. Trash requires confirmation and only targets records marked by this new generator. Legacy fixtures, migration records, terms and attachments are not deleted. Staging only. Specialized event dates and other custom fields are not populated by the generic generator.

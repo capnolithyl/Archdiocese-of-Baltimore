@@ -13,10 +13,10 @@ function screen(): void {
     $sections=balt_demo_policies_categories(); $counts=array_count_values(array_column(inventory(),'section_slug'));
     ?>
     <div class="wrap"><h1>Baltimore Content Migration</h1>
-    <p>Permanent native WordPress content. Activation, deactivation and deletion of this plugin do not change imported records. No cleanup or bulk deletion action is provided.</p>
+    <p>Permanent native WordPress content. Activation, deactivation and deletion of this plugin do not change imported records. Migrated content has no cleanup action.</p>
     <?php if($active): ?><div class="notice notice-warning"><p>Deactivate the legacy demo/import plugins before applying changes. Do not run their Remove/Cleanup buttons. Preview is still available.</p></div><?php endif; ?>
     <?php if(is_array($log)): ?><details open><summary><strong>Last run report (<?php echo esc_html((string)count($log)); ?> messages)</strong></summary><div style="max-height:420px;overflow:auto;background:white;padding:12px;"><ul><?php foreach($log as $line): ?><li><?php echo esc_html($line); ?></li><?php endforeach; ?></ul></div></details><?php endif; ?>
-    <h2>Policy catalog: 163 records</h2><p>Preview matches the current database. Apply adds missing source metadata to existing records and creates missing documents as empty drafts. It does not replace policy wording, change existing taxonomy assignments, publish drafts, or rename existing folders. The audit IDs bundled in the catalog are reference only.</p>
+    <p><a class="button" href="<?php echo esc_url(admin_url('tools.php?page=baltimore-demo-content')); ?>">Demo Content Manager</a></p><h2>Policy catalog: 163 records</h2><p>Preview matches the current database. Apply adds missing source metadata to existing records and creates missing documents as empty drafts. It does not replace policy wording, change existing taxonomy assignments, publish drafts, or rename existing folders. The audit IDs bundled in the catalog are reference only.</p>
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
     <?php wp_nonce_field('baltimore_migration_run'); ?><input type="hidden" name="action" value="baltimore_migration_run"><input type="hidden" name="collection" value="policies">
     <?php foreach($sections as $slug=>$record): ?><label style="display:block;margin:8px 0;"><input type="checkbox" name="sections[]" value="<?php echo esc_attr($slug); ?>" checked> <?php echo esc_html($record[0].' ('.($counts[$slug]??0).')'); ?></label><?php endforeach; ?>
@@ -30,7 +30,7 @@ function screen(): void {
     <p><button class="button" name="mode" value="preview">Preview ministries</button> <button class="button button-primary" name="mode" value="apply" <?php disabled((bool)$active); ?>>Import missing ministries</button></p></form>
 
     <hr><h2>Legacy fictional fixtures</h2><p>Optional staging-only recovery. Existing posts, images, terms and editorial changes are left alone. Missing fixture posts are restored as drafts; unavailable historical CPTs are skipped. These are NOT live Archdiocese content.</p>
-    <?php if(staging()): foreach(['media'=>'Media Center (28 fixtures)','news'=>'News (3 fixtures)'] as $key=>$label): ?>
+    <?php if(staging()): foreach(['media'=>'Media Center (28 fixtures)','news'=>'News (18 fixtures)'] as $key=>$label): ?>
     <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin:12px 0;">
     <?php wp_nonce_field('baltimore_migration_run'); ?><input type="hidden" name="action" value="baltimore_migration_run"><input type="hidden" name="collection" value="<?php echo esc_attr($key); ?>"><strong><?php echo esc_html($label); ?></strong> <button class="button" name="mode" value="preview">Preview</button> <button class="button" name="mode" value="apply" <?php disabled((bool)$active); ?>>Restore missing drafts</button></form>
     <?php endforeach; else: ?><p>Fixture recovery disabled outside staging.</p><?php endif; ?>
