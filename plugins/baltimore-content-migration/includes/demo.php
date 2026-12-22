@@ -15,9 +15,9 @@ function demo_screen(): void {
     if(!staging()) { echo '<p>Available only on Baltimore staging.</p></div>'; return; }
     $log=get_transient('balt_demo_log_'.get_current_user_id());
     if(is_array($log)) { echo '<ul>'; foreach($log as $line) echo '<li>'.esc_html($line).'</li>'; echo '</ul>'; }
-    echo '<table class="widefat striped"><thead><tr><th>Post type</th><th>Generated (including Trash)</th><th>Actions</th></tr></thead><tbody>';
+    echo '<table class="widefat striped"><thead><tr><th>Post type</th><th>Generated (not trashed)</th><th>Actions</th></tr></thead><tbody>';
     foreach(demo_types() as $type=>$object) {
-        echo '<tr><td>'.esc_html($object->labels->name).' <code>'.esc_html($type).'</code></td><td>'.count(demo_ids($type)).'</td><td>';
+        echo '<tr><td>'.esc_html($object->labels->name).' <code>'.esc_html($type).'</code></td><td>'.count(array_filter(demo_ids($type),static fn($id)=>get_post_status($id)!=='trash')).'</td><td>';
         echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'">';
         wp_nonce_field('balt_demo_'.$type);
         echo '<input type="hidden" name="action" value="balt_demo_run"><input type="hidden" name="type" value="'.esc_attr($type).'"><label>Quantity <input type="number" name="quantity" min="1" max="30" value="10" style="width:70px"></label> <button class="button button-primary" name="mode" value="generate">Generate drafts</button> <button class="button" name="mode" value="delete">Trash generated posts</button> <label><input type="checkbox" name="confirm" value="1"> Confirm trash</label></form></td></tr>';
@@ -96,7 +96,7 @@ function demo_handle(): void {
             foreach(demo_ids($type) as $id) {
                 if(get_post_type($id)!==$type||get_post_meta($id,DEMO_OWNER,true)!=='1'||get_post_status($id)==='trash'||!current_user_can('delete_post',$id)) continue;
                 // Never trash a parent of real content.
-                $children=get_posts(['post_type'=>'any','post_parent'=>$id,'post_status'=>STATUSES,'numberposts'=>-1,'fields'=>'ids']);
+                $children=get_posts(['post_type'=>array_values(array_diff(get_post_types([], 'names'),['attachment','revision'])),'post_parent'=>$id,'post_status'=>STATUSES,'numberposts'=>-1,'fields'=>'ids']);
                 foreach($children as $child) if(get_post_meta($child,DEMO_OWNER,true)!=='1') { $log[]='Skipped parent #'.$id; continue 2; }
                 $log[]=wp_trash_post($id)?'Moved #'.$id.' to Trash.':'Could not trash #'.$id;
             }
