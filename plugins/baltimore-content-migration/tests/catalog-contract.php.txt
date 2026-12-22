@@ -30,6 +30,10 @@ $apply=policy_catalog($sections,false);echo $apply[0]."\n";check(str_contains($a
 $new=array_diff_key($GLOBALS['posts'],unserialize($before));check(count($new)===21 && count(array_filter($new,fn($p)=>$p->post_status==='draft'&&$p->post_content===''))===21,'All missing documents are empty drafts');
 $writes=$GLOBALS['writes'];$again=policy_catalog($sections,false);echo $again[0]."\n";check(str_contains($again[0],'Matched 163; missing 0; created 0; conflicts 0')&&$writes===$GLOBALS['writes'],'Repeat apply is a no-op');
 $first=$rows[0];$id=9999;$GLOBALS['posts'][$id]=(object)['ID'=>$id,'post_title'=>$first['title'],'post_name'=>'duplicate','post_status'=>'draft'];$GLOBALS['assign'][$id]=[$root[$first['section_slug']]];$result=policy_catalog([$first['section_slug']],true);check(str_contains($result[0],'conflicts 1'),'Ambiguous duplicate is flagged, not selected');
-check(count(fixture_specs('media'))===28 && count(fixture_specs('news'))===3,'All 31 legacy media/news fixtures preserved');
+check(count(fixture_specs('media'))===28 && count(fixture_specs('news'))===18,'28 media and 18 news fixtures available');
 foreach(array_merge(fixture_specs('media'),fixture_specs('news')) as $r) check(is_readable(Baltimore\Migration\ROOT.'/assets/'.$r['image']),'Fixture asset '.$r['image']);
 check(count(Baltimore\Migration\balt_demo_policies_records())===45,'All 45 original Fiscal Services mockup fixtures retained');
+
+$news=fixture_specs('news');
+check(count(array_unique(array_column($news,'slug')))===18,'Unique news identities');
+check(count(array_unique(array_column($news,'term_slug')))===4,'Four news categories');
