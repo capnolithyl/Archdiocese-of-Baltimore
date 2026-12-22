@@ -235,8 +235,11 @@ jobs:
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
 
-          const types = ['campaign', 'event', 'podcast', 'video', 'press', 'letter', 'homily'];
+          const types = ['campaign', 'event', 'press', 'letter', 'homily'];
           const source = readFileSync('theme/inc/media-post-types.php', 'utf8');
+          for (const type of ['podcast', 'video']) {
+            if (source.includes("'balt_" + type + "'")) throw new Error('External media must not register CPT: ' + type);
+          }
           for (const type of types) {
             if (!source.includes("'balt_" + type + "'")) throw new Error('Missing media post type: ' + type);
           }
