@@ -1,3 +1,5 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 ?>
 <aside class="min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-r desktop:border-b-0">
 	<nav class="py-6" aria-label="<?php echo esc_attr( $args['label'] ); ?>">
