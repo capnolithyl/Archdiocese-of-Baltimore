@@ -4,34 +4,29 @@
 		root.dataset.ready = 'true';
 		const status = root.querySelector('[data-share-status]');
 		const manual = root.querySelector('[data-share-manual]');
-		const copy = async (instagram) => {
-			try {
-				await navigator.clipboard.writeText(root.dataset.url);
-				manual.hidden = true;
-				status.textContent = instagram ? root.dataset.instagram : root.dataset.copied;
-			} catch {
-				manual.hidden = false;
-				manual.focus();
-				manual.select();
-				status.textContent = root.dataset.manual;
-			}
-		};
-		root.querySelectorAll('[data-share-action]').forEach(button => {
+		let timer;
+		root.querySelectorAll('[data-share-action="copy"]').forEach(button => {
 			button.hidden = false;
 			button.classList.remove('hidden');
 			button.addEventListener('click', async () => {
-				const instagram = button.dataset.shareAction === 'instagram';
+				clearTimeout(timer);
 				status.textContent = '';
-				if (instagram && navigator.share) {
-					try {
-						await navigator.share({title: root.dataset.title, url: root.dataset.url});
-						return;
-					} catch (error) {
-						if (error.name === 'AbortError') return;
-					}
+				try {
+					await navigator.clipboard.writeText(root.dataset.url);
+					manual.hidden = true;
+					status.textContent = root.dataset.copied;
+					timer = setTimeout(() => { status.textContent = ''; }, 2500);
+				} catch {
+					manual.hidden = false;
+					status.textContent = root.dataset.manual;
+					manual.focus();
+					manual.select();
 				}
-				await copy(instagram);
 			});
+		});
+		manual.addEventListener('blur', () => {
+			manual.hidden = true;
+			status.textContent = '';
 		});
 	});
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
