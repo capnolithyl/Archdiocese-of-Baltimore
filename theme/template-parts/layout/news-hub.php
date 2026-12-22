@@ -19,7 +19,7 @@ $title = $category ? single_cat_title( '', false ) : ( $page_id ? get_the_title(
 				<?php else : get_template_part( 'template-parts/content/content', 'none' ); endif; ?>
 			<?php else : ?>
 				<?php if ( $page_id && ! is_home() && have_posts() ) : the_post(); ?>
-					<?php if ( post_password_required() ) : the_content(); return; endif; ?>
+					<?php if ( post_password_required() ) : the_content(); echo '</div></div></main>'; return; endif; ?>
 					<?php if ( trim( get_the_content() ) ) : ?><div <?php balt_content_class( 'entry-content my-8' ); ?>><?php the_content(); ?></div><?php endif; ?>
 				<?php endif; ?>
 				<?php
