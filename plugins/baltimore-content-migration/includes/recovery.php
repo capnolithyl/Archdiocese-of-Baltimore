@@ -7,7 +7,7 @@ function staging(): bool {
 function fixture_specs(string $collection): array {
     $rows=[];
     if($collection==='news') {
-        foreach(balt_demo_news_records() as $key=>$r) $rows[]=['type'=>'post','slug'=>'baltimore-demo-'.$key,'title'=>'[Demo] '.$r['title'],'excerpt'=>$r['excerpt'],'body'=>'<!-- wp:paragraph --><p><strong>Demo content only. This is not a real event or announcement.</strong></p><!-- /wp:paragraph -->' . "\n\n" . '<!-- wp:paragraph --><p>'.esc_html($r['body']).'</p><!-- /wp:paragraph -->','date'=>$r['date'],'tax'=>'category','term_slug'=>'baltimore-demo-news','term_name'=>'Baltimore Demo News','image'=>'news/'.$r['image'],'meta'=>['_balt_demo_news_owner'=>'baltimore-demo-news-v1','_balt_demo_news_key'=>$key]];
+        foreach(balt_demo_news_records() as $key=>$r) $rows[]=['type'=>'post','slug'=>'baltimore-demo-'.$key,'title'=>'[Demo] '.$r['title'],'excerpt'=>$r['excerpt'],'body'=>'<!-- wp:paragraph --><p><strong>Demo content only. This is not a real event or announcement.</strong></p><!-- /wp:paragraph -->' . "\n\n" . '<!-- wp:paragraph --><p>'.esc_html($r['body']).'</p><!-- /wp:paragraph -->','date'=>$r['date'],'tax'=>'category','term_slug'=>$r['term_slug']??'baltimore-demo-news','term_name'=>$r['term_name']??'Baltimore Demo News','image'=>'news/'.$r['image'],'meta'=>['_balt_demo_news_owner'=>'baltimore-demo-news-v1','_balt_demo_news_key'=>$key]];
     } elseif($collection==='media') {
         foreach(balt_mc_demo_specs() as $type=>$config) foreach($config['posts'] as $i=>$sample) {
             $n=$i+1; $cat=$i%count($config['categories']); $stem=str_replace('_','-',$type);
