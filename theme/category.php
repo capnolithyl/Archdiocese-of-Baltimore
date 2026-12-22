@@ -1,10 +1,5 @@
 <?php
-/**
- * Category archive template.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/#category
- *
- * @package Archdiocese_of_Baltimore
- */
-
-require get_template_directory() . '/archive.php';
+/** News archive. */
+get_header();
+get_template_part( 'template-parts/layout/news-hub' );
+get_footer();
