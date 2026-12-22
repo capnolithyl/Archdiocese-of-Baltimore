@@ -27,4 +27,4 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 ## Verification / constraints
 Repository features are documented, not a claim of current live deployment, full design approval or launch readiness. No CLI/SFTP deployment performed as part of this checkpoint. Theme source is `theme/`; `npm ci`, `npm run bundle` build the installer, with local deployment separate. Current staging is intended to become production at launch; confirm before any live changes.
 
-- Podcast and Video CPTs unregistered without deleting records; shared Captivate players and cached YouTube RSS cards retain both sources. Configure URLs/channel in Customizer. Deployment and live feed verification pending.
+- Podcast and Video CPTs unregistered without deleting records; shared Captivate players and cached YouTube RSS cards retain both sources. Configure URLs/channel in Customizer. Shared media slider and YouTube cards now match the existing thumbnail hover zoom. External YouTube See All opens a new tab; native smooth anchor scrolling accounts for the fixed header. Deployment and live feed verification pending.

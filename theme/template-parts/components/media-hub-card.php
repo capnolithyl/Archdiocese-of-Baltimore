@@ -14,7 +14,7 @@ if ( is_array( $terms ) && $terms ) { $label = $terms[0]->name; }
 	<a class="group block text-dark no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" href="<?php echo esc_url( get_permalink( $id ) ); ?>">
 		<div class="relative overflow-hidden rounded-control bg-surface <?php echo 'balt_podcast' === $type ? 'aspect-square' : 'aspect-[4/3]'; ?>">
 			<?php if ( has_post_thumbnail( $id ) ) : ?>
-				<?php echo get_the_post_thumbnail( $id, 'large', array( 'alt' => '', 'loading' => 'lazy', 'class' => 'size-full object-cover' ) ); ?>
+				<?php echo get_the_post_thumbnail( $id, 'large', array( 'alt' => '', 'loading' => 'lazy', 'class' => 'size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100' ) ); ?>
 			<?php endif; ?>
 		</div>
 		<p class="mt-4 flex flex-wrap items-center gap-2 text-xs font-medium leading-4 tracking-[0.3px] text-[#99a1af]">
