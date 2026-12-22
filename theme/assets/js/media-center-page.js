@@ -119,7 +119,7 @@
 		};
 	};
 	window.baltMediaCenterInit = init;
-	const start = () => document.querySelectorAll('[data-media-hub], [data-news-hub]').forEach(init);
+	const start = () => document.querySelectorAll('[data-media-hub], [data-news-hub], [data-staff-hub]').forEach(init);
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
 	else start();
 })();

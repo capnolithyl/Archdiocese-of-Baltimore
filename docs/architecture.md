@@ -412,3 +412,6 @@ The existing News page (`page-news.php`), optional News Archive page template an
 
 ### External media
 Podcast and video CPTs are no longer registered; existing records are retained. Media Center keeps stable source keys. YouTube uses the public channel Atom feed with hourly transient caching and seven-day stale fallback; cards link to YouTube with progressive enhancement via a native dialog and privacy-enhanced embed. Captivate uses configured iframe URLs.
+
+### Staff archive
+The native `/staff/` archive and `balt_staff_department` taxonomy templates reuse the Media Center slider/card components and shared News-style sidebar. Staff cards display role metadata instead of publication dates. Department sliders include all public, unprotected directly assigned members; unassigned staff have a separate section. Category pages use the paginated native query. Ordering is menu order, then title.
