@@ -46,6 +46,7 @@ $eyebrow    = ! empty( $categories ) ? $categories[0]->name : balt_get_content_t
 	<?php endif; ?>
 
 	<div class="template-single__content-wrap max-w-editorial mx-auto px-6 py-12 lg:px-0 lg:py-16">
+		<?php balt_render_post_share(); ?>
 		<div <?php balt_content_class( 'entry-content template-single__content max-w-none' ); ?>>
 			<?php
 			the_content(

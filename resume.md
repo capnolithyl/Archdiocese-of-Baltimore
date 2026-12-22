@@ -14,6 +14,8 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 
 - RSS News now supports optional 1–4 configurable tabs, RSS/local public content/upcoming The Events Calendar events, per-tab counts and links. Existing untabbed mode retained. Source changes committed; build, staging and live event integration still require verification. GIS work paused by owner.
 
+- Shared post sharing component added for news, campaigns and events (TEC classic single-event hook); X, Facebook, Instagram native share/copy fallback, copy link. Build and live verification pending.
+
 ## Next actions
 1. Install The Events Calendar on staging, build/deploy theme, configure homepage News and Events tabs and verify event ordering, keyboard interaction, editor preview and legacy RSS behavior. Verify current staging theme, plugin versions and migrated content; complete responsive/design QA, including the ministry sidebar and media player integration.
 2. Finish the full staff table directory; review remaining Figma requirements against current code.

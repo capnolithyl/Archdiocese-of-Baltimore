@@ -397,3 +397,7 @@ Update this file whenever a change affects one or more of the following:
 - a previously accepted architectural decision.
 
 Small implementation details do not need an ADR entry. Decisions that would surprise a future developer, change where code/data belongs, or make a later refactor expensive do.
+
+## Post sharing
+
+`theme/inc/post-share.php` owns eligibility and asset loading. Extend the `balt_share_post_types` filter to add public post types; custom single templates call `balt_render_post_share()` before the article body. The generic single template and TEC classic single-event hook are integrated. The component uses canonical permalinks, direct X/Facebook links and native share or clipboard fallback for Instagram. No social SDKs. Verify the active TEC single template on staging.
