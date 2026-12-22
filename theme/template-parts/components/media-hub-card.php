@@ -7,7 +7,7 @@ $id = $item->ID;
 $title = get_the_title( $id );
 $label = $data['singular'];
 // Preserve editorial category labels (e.g. Statement or Pastoral Letter).
-$terms = get_the_terms( $id, $type . '_category' );
+$terms = get_the_terms( $id, 'post' === $type ? 'category' : $type . '_category' );
 if ( is_array( $terms ) && $terms ) { $label = $terms[0]->name; }
 ?>
 <article class="balt-media-slide min-w-0 shrink-0 snap-start">
