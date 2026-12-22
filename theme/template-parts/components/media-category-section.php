@@ -11,7 +11,7 @@ $track_id = $heading_id . '-slider';
 	<header class="flex flex-wrap items-center justify-between gap-3">
 		<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="m-0 font-heading text-[clamp(1.875rem,3vw,2.5rem)] font-black leading-[1.25] text-foreground"><?php echo esc_html( $data['plural'] ); ?></h2>
 		<?php if ( $archive ) : ?>
-			<a href="<?php echo esc_url( $archive ); ?>" class="inline-flex items-center gap-1.5 text-xs font-semibold leading-[18px] tracking-[1.5px] text-primary uppercase no-underline hover:underline" aria-label="<?php echo esc_attr( sprintf( __( 'See all %s', 'baltimore' ), $data['plural'] ) ); ?>"><?php esc_html_e( 'See all', 'baltimore' ); ?><svg aria-hidden="true" viewBox="0 0 13 13" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round"><path d="M2.7083 6.5h7.5834M6.5 2.7083l3.7917 3.7917-3.7917 3.7917"/></svg></a>
+			<a href="<?php echo esc_url( $archive ); ?>"<?php if ( 'balt_video' === $type ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?> class="inline-flex items-center gap-1.5 text-xs font-semibold leading-[18px] tracking-[1.5px] text-primary uppercase no-underline hover:underline" aria-label="<?php echo esc_attr( sprintf( __( 'See all %s', 'baltimore' ), $data['plural'] ) ); ?>"><?php esc_html_e( 'See all', 'baltimore' ); ?><svg aria-hidden="true" viewBox="0 0 13 13" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.08333" stroke-linecap="round" stroke-linejoin="round"><path d="M2.7083 6.5h7.5834M6.5 2.7083l3.7917 3.7917-3.7917 3.7917"/></svg></a>
 		<?php endif; ?>
 	</header>
 	<?php if ( $posts ) : ?>
