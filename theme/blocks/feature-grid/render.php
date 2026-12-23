@@ -100,9 +100,9 @@ if ( 'compact' === get_field( 'style' ) ) {
 
 $columns = match ( $count ) {
 	1       => 'grid-cols-1 max-w-[474px]',
-	2, 4    => 'grid-cols-1 sm:grid-cols-2 max-w-[960px]',
-	5       => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-6',
-	default => 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+	2, 4    => 'grid-cols-1 xs:grid-cols-2 max-w-[960px]',
+	5       => 'grid-cols-1 xs:grid-cols-2 lg:grid-cols-6',
+	default => 'grid-cols-1 xs:grid-cols-2 lg:grid-cols-3',
 };
 
 $heading_id = wp_unique_id( 'balt-feature-grid-' );
@@ -135,7 +135,7 @@ $heading_id = wp_unique_id( 'balt-feature-grid-' );
 					$tag         = $has_link && empty( $is_preview ) ? 'a' : 'div';
 					$span        = 5 === $count ? ( $index < 3 ? 'lg:col-span-2' : 'lg:col-span-3' ) : '';
 					?>
-					<<?php echo $tag; ?> class="relative flex min-h-[336px] flex-col items-center bg-white px-6 py-12 text-center no-underline text-foreground before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-center before:scale-x-0 before:bg-secondary before:transition-transform before:duration-300 before:ease-out motion-reduce:before:transition-none md:py-16 <?php echo esc_attr( $span ); ?> <?php echo $has_link ? 'group transition-colors duration-300 ease-out hover:bg-surface hover:before:scale-x-100 focus-visible:bg-surface focus-visible:before:scale-x-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none' : ''; ?>"<?php if ( 'a' === $tag ) : ?> href="<?php echo esc_url( $link['url'] ); ?>"<?php if ( $link['download'] ) : ?> download<?php endif; ?><?php if ( '_blank' === ( $link['target'] ?? '' ) ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?><?php endif; ?>>
+					<<?php echo $tag; ?> class="relative flex min-h-[336px] min-w-0 flex-col items-center bg-white px-6 py-12 text-center no-underline text-foreground before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:origin-center before:scale-x-100 md:before:scale-x-0 before:bg-secondary before:transition-transform before:duration-300 before:ease-out motion-reduce:before:transition-none md:py-16 <?php echo esc_attr( $span ); ?> <?php echo $has_link ? 'group transition-colors duration-300 ease-out hover:bg-surface hover:before:scale-x-100 focus-visible:bg-surface focus-visible:before:scale-x-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none' : ''; ?>"<?php if ( 'a' === $tag ) : ?> href="<?php echo esc_url( $link['url'] ); ?>"<?php if ( $link['download'] ) : ?> download<?php endif; ?><?php if ( '_blank' === ( $link['target'] ?? '' ) ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?><?php endif; ?>>
 						<?php if ( $icon ) : ?>
 							<span class="mb-7 flex size-[58px] shrink-0 items-center justify-center text-[58px] leading-none text-secondary transition-transform duration-300 ease-out group-hover:scale-110 group-focus-visible:scale-110 motion-reduce:transition-none [&_svg]:size-[58px]" aria-hidden="true">
 								<i class="<?php echo esc_attr( $icon ); ?>"></i>
@@ -143,7 +143,7 @@ $heading_id = wp_unique_id( 'balt-feature-grid-' );
 						<?php endif; ?>
 
 						<?php if ( $title ) : ?>
-							<h3 class="text-base font-bold leading-6 tracking-[0.025em] text-foreground"><?php echo esc_html( $title ); ?></h3>
+							<h3 class="max-w-full wrap-break-word text-base font-bold leading-6 tracking-[0.025em] text-foreground"><?php echo esc_html( $title ); ?></h3>
 						<?php endif; ?>
 
 						<span class="my-3 flex items-center gap-1.5" aria-hidden="true">
@@ -153,7 +153,7 @@ $heading_id = wp_unique_id( 'balt-feature-grid-' );
 						</span>
 
 						<?php if ( $description ) : ?>
-							<p class="max-w-[240px] text-sm leading-[23px] text-muted"><?php echo esc_html( $description ); ?></p>
+							<p class="max-w-[240px] wrap-break-word text-sm leading-[22.75px] text-muted"><?php echo esc_html( $description ); ?></p>
 						<?php endif; ?>
 					</<?php echo $tag; ?>>
 				<?php endforeach; ?>

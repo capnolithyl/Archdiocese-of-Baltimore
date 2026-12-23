@@ -65,6 +65,7 @@
 	--spacing-gutter: clamp(1.25rem, 3vw, 2.5rem);
 
 	/* 992px desktop transition for the Image CTA Grid. Use rem for Tailwind breakpoint ordering. */
+	--breakpoint-xs: 25rem;
 	--breakpoint-desktop: 62rem;
 	--breakpoint-policy-resources: 75rem;
 
