@@ -23,12 +23,17 @@ $link = static function ( $post, $term = null ) use ( $current, $label, $ministr
 $dropdown_id = wp_unique_id( 'balt-sidebar-' );
 ?>
 <nav data-sidebar-dropdown class="relative balt-policy-sidebar min-w-0 border-b border-[#e5e7eb] bg-[#f4f4f4] desktop:border-b-0 desktop:border-e" aria-label="<?php echo esc_attr( $ministry ? __( 'Ministries navigation', 'baltimore' ) : __( 'Policies in this category', 'baltimore' ) ); ?>" data-policy-filter data-policy-nav data-policy-active="<?php echo esc_attr( $active ); ?>">
-	<?php get_template_part( 'template-parts/components/sidebar-toggle', null, array( 'label' => $current ? get_the_title( $current ) : $name, 'id' => $dropdown_id ) ); ?>
+	<?php if ( ! $ministry && $term_url ) : ?>
+		<div class="px-5 pt-1 desktop:hidden">
+			<a class="balt-policy-back flex min-h-11 items-center leading-[18px] text-tertiary text-xs font-semibold leading-tight tracking-[1.5px] uppercase no-underline" href="<?php echo esc_url( $term_url ); ?>"><?php echo esc_html( sprintf( __( '← All %s', 'baltimore' ), $name ) ); ?></a>
+		</div>
+	<?php endif; ?>
+	<?php get_template_part( 'template-parts/components/sidebar-toggle', null, array( 'label' => $current ? get_the_title( $current ) : $name, 'id' => $dropdown_id, 'compact' => ! $ministry ) ); ?>
 	<div id="<?php echo esc_attr( $dropdown_id ); ?>" data-sidebar-panel class="balt-sidebar-panel">
 	<?php if ( ! $ministry ) : ?>
 	<div class="balt-policy-sidebar__header grid gap-3 px-5 pt-5 pb-4">
 		<?php if ( $term_url ) : ?>
-			<a class="balt-policy-back text-tertiary text-xs font-semibold leading-tight tracking-[1.5px] uppercase no-underline" href="<?php echo esc_url( $term_url ); ?>"><?php echo esc_html( sprintf( __( '← All %s', 'baltimore' ), $name ) ); ?></a>
+			<a class="balt-policy-back hidden desktop:block text-tertiary text-xs font-semibold leading-tight tracking-[1.5px] uppercase no-underline" href="<?php echo esc_url( $term_url ); ?>"><?php echo esc_html( sprintf( __( '← All %s', 'baltimore' ), $name ) ); ?></a>
 		<?php endif; ?>
 		<?php get_template_part( 'template-parts/components/policy-filter' ); ?>
 	</div>
