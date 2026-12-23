@@ -29,6 +29,8 @@ $members=[['name'=>'First & Last','role'=>'Director','photo'=>42],['name'=>'Othe
 $f=['eyebrow'=>'Meet the Team','heading'=>'Our Team','members'=>$members,'team_link'=>['url'=>'/team/','title'=>'Meet Everyone','target'=>'_blank']];
 $html=render_staff($f);
 check(substr_count($html,'<article ')===2,'Skip empty members');
+check(substr_count($html,'xs:w-[calc((100%_-_2rem)/2)]')===3,'Members and team CTA share 400px breakpoint');
+check(substr_count($html,'aspect-square w-48 max-w-full')===3,'Portraits and CTA stay square within narrow columns');
 foreach(['First &amp; Last','Director','Other Person','/portrait.jpg','border-[#F5F3EE]','desktop:size-56','Meet Everyone','href="/team/"','target="_blank" rel="noopener noreferrer"','fa-solid fa-users','aria-labelledby="balt-staff-grid-test"'] as $t)check(str_contains($html,$t),'Missing '.$t);
 check(str_contains($html,'>O</span>'),'Missing photo fallback');
 check(strpos($html,'First &amp; Last')<strpos($html,'Other Person'),'Editor order must be preserved');
