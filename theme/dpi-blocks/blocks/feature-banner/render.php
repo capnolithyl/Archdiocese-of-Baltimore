@@ -54,7 +54,7 @@ $slick = array(
 			$subheading = trim( (string) ( $slide['content'] ?? '' ) );
 			$buttons    = array_slice( (array) ( $slide['buttons'] ?? array() ), 0, 2 );
 			?>
-			<article class="relative m-0! h-[748px] overflow-hidden bg-darkest text-white">
+			<article class="relative m-0! min-h-[748px] md:h-[748px] overflow-hidden bg-darkest text-white">
 				<?php if ( $image_id ) : ?>
 					<?php echo wp_get_attachment_image( $image_id, 'full', false, array( 'class' => 'absolute inset-0 size-full object-cover', 'alt' => '' ) ); ?>
 				<?php endif; ?>
@@ -63,27 +63,27 @@ $slick = array(
 				<div class="absolute inset-y-0 left-0 w-full bg-linear-to-r from-darkest via-darkest/90 to-transparent md:w-[52%]" aria-hidden="true"></div>
 				<div class="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-darkest/65 to-transparent" aria-hidden="true"></div>
 
-				<div class="relative z-10 mx-auto flex h-full max-w-wide items-center px-gutter md:pl-[clamp(40px,calc(848px_-_50vw),96px)]">
-					<div class="max-w-[620px]">
+				<div class="relative z-10 mx-auto flex min-h-[748px] md:h-full max-w-wide items-center px-6 py-16 md:py-0 md:pr-gutter md:pl-[clamp(40px,calc(848px_-_50vw),96px)]">
+					<div class="w-full min-w-0 max-w-[620px]">
 						<?php if ( $eyebrow ) : ?>
 							<p class="font-body text-lg font-semibold leading-[27px] tracking-[0.22em] text-secondary uppercase"><?php echo esc_html( $eyebrow ); ?></p>
 						<?php endif; ?>
 
 						<?php if ( $heading ) : ?>
-							<h2 class="mt-5 font-heading text-[clamp(2.75rem,4vw,4rem)] font-black leading-[1.25] text-white text-balance"><?php echo esc_html( $heading ); ?></h2>
+							<h2 class="mt-5 font-heading text-[40px] md:text-[clamp(2.75rem,4vw,4rem)] font-black leading-[1.25] text-white text-balance"><?php echo esc_html( $heading ); ?></h2>
 						<?php endif; ?>
 
 						<?php if ( $subheading ) : ?>
-							<p class="mt-5 font-body text-lg leading-[1.625] text-white/75"><?php echo esc_html( $subheading ); ?></p>
+							<p class="mt-5 font-body text-base md:text-lg leading-[1.625] text-white/75"><?php echo esc_html( $subheading ); ?></p>
 						<?php endif; ?>
 
 						<?php if ( $buttons ) : ?>
-							<div class="mt-7 flex flex-wrap items-center gap-4">
+							<div class="mt-7 flex flex-col items-stretch gap-3 md:flex-row md:flex-wrap md:items-center md:gap-4">
 								<?php foreach ( $buttons as $index => $row ) : ?>
 									<?php
 									$link = $row['link'] ?? null;
 									if ( is_array( $link ) && ! empty( $link['url'] ) ) {
-										echo wp_kses_post( dpi_blocks_render_link( $link, 0 === $index ? 'btn btn-gold' : 'btn btn-outline', ! empty( $is_preview ) ) );
+										echo wp_kses_post( dpi_blocks_render_link( $link, 0 === $index ? 'btn btn-gold w-full md:w-auto' : 'btn btn-outline w-full md:w-auto', ! empty( $is_preview ) ) );
 									}
 									?>
 								<?php endforeach; ?>
