@@ -76,13 +76,13 @@ $columns = match ( count( $items ) ) {
 	default => 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-6',
 };
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => 'not-prose balt-full-bleed relative mt-0! w-full max-w-none overflow-hidden border-t-4 border-[#C5382D] bg-primary py-section text-white' ) ); ?><?php if ( $heading ) : ?> aria-labelledby="<?php echo esc_attr( $heading_id ); ?>"<?php endif; ?>>
+<section <?php echo get_block_wrapper_attributes( array( 'class' => 'not-prose balt-full-bleed relative mt-0! w-full max-w-none overflow-hidden border-t-4 border-[#C5382D] bg-primary py-16 md:py-section text-white' ) ); ?><?php if ( $heading ) : ?> aria-labelledby="<?php echo esc_attr( $heading_id ); ?>"<?php endif; ?>>
 	<?php if ( $image_id ) : ?>
 		<?php echo wp_get_attachment_image( $image_id, 'full', false, array( 'class' => 'absolute inset-0 size-full object-cover', 'alt' => '' ) ); ?>
 	<?php endif; ?>
 	<div class="absolute inset-0 bg-linear-[158deg] from-[#001A3D]/95 via-primary/90 to-foreground/95" aria-hidden="true"></div>
 
-	<div class="relative mx-auto w-full max-w-wide px-gutter text-center">
+	<div class="relative mx-auto w-full max-w-wide px-6 md:px-gutter text-center">
 		<div class="<?php echo $left_heading ? 'text-left' : 'text-center'; ?>">
 		<?php if ( $eyebrow ) : ?>
 			<p class="font-body text-lg font-bold leading-[27px] tracking-[0.19em] text-white/60 uppercase"><?php echo esc_html( $eyebrow ); ?></p>
@@ -102,7 +102,7 @@ $columns = match ( count( $items ) ) {
 			<?php foreach ( $items as $item ) : ?>
 				<li class="flex min-h-[160px] flex-col items-center justify-center gap-3 px-3 py-7 text-center sm:px-4 <?php echo esc_attr( $item_style ); ?>">
 					<?php if ( '' !== $item['value'] ) : ?>
-						<strong class="font-body text-[clamp(1.75rem,2.9vw,3rem)] font-extrabold leading-none tracking-[-0.025em] text-white"><?php echo esc_html( $item['value'] ); ?></strong>
+						<strong class="font-body text-[clamp(2rem,2.9vw,3rem)] font-extrabold leading-none tracking-[-0.025em] text-white"><?php echo esc_html( $item['value'] ); ?></strong>
 					<?php endif; ?>
 					<?php if ( '' !== $item['label'] ) : ?>
 						<span class="font-body text-sm leading-[1.375] text-white/60"><?php echo esc_html( $item['label'] ); ?></span>
@@ -112,7 +112,7 @@ $columns = match ( count( $items ) ) {
 		</ul>
 
 		<?php if ( $buttons ) : ?>
-			<div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+			<div class="mt-10 flex flex-col items-center justify-center gap-3 md:flex-row md:flex-wrap">
 				<?php foreach ( $buttons as $index => $row ) : ?>
 					<?php
 					$link = $row['link'] ?? null;
