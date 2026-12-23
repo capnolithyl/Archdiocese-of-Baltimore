@@ -20,7 +20,7 @@ Complete the Archdiocese of Baltimore WordPress rebuild and integrate the standa
 
 ## Next actions
 1. Install The Events Calendar on staging, build/deploy theme, configure homepage News and Events tabs and verify event ordering, keyboard interaction, editor preview and legacy RSS behavior. Verify current staging theme, plugin versions and migrated content; complete responsive/design QA, including the ministry sidebar and media player integration.
-2. Verify the Staff archive and shared mobile sidebar dropdowns (mobile grid row stretch and nested ministry scroll fixed in source) (News, Staff, Policies, Ministries, Media Center, Diocese Resources) on staging; verify Feature Grid at 399/400/402px using new xs breakpoint; verify Feature Banner stacked mobile CTAs; review remaining Figma requirements. Full staff table remains separate.
+2. Verify the Staff archive and shared mobile sidebar dropdowns (mobile grid row stretch and nested ministry scroll fixed in source) (News, Staff, Policies, Ministries, Media Center, Diocese Resources) on staging; verify Feature Grid and Image CTA Grid at 399/400/402px using new xs breakpoint; verify Feature Banner stacked mobile CTAs; review remaining Figma requirements. Full staff table remains separate.
 3. Integrate GIS Directory blocks on Find a Parish, Find a School and jobs pages. Configure approved theme colors; verify list mode now and maps when keys arrive. Follow GIS-2 checkpoint for Paylocity/MassTimes and county boundaries.
 4. Before launch, verify navigation/search, forms, content, accessibility, caching and backups; confirm domain transition and indexing settings.
 
