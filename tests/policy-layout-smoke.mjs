@@ -108,3 +108,5 @@ for(const p of ['theme/style.css','theme/style-editor.css']) {
  assert.ok(compiled.includes('data-policy-nav-ready'),p+' missing stable ministry panel layout');
 }
 console.log('Ministry stable-height panel layout contracts passed');
+
+assert.equal((category.match(/class="balt-policy-star text-secondary"/g)||[]).length,2,'Both grouped and standalone top-level policies need stars');

@@ -20,7 +20,7 @@ wp_enqueue_script( 'balt-policy-filter', get_template_directory_uri() . '/assets
 			<?php foreach ( $entries as $entry ) : ?>
 				<section class="balt-policy-group min-w-0 border-t border-[#e5e7eb] py-6" data-policy-group>
 					<?php if ( $entry['term'] ) : ?>
-						<h2 data-policy-folder-label class="m-0 font-body text-base font-bold leading-snug text-primary"><?php echo esc_html( $entry['term']->name ); ?></h2>
+						<h2 data-policy-folder-label class="m-0 flex items-start gap-3 font-body text-[15px] font-bold leading-snug text-primary"><span class="balt-policy-star text-secondary" aria-hidden="true">★</span><span class="min-w-0 wrap-anywhere"><?php echo esc_html( $entry['term']->name ); ?></span></h2>
 						<ul class="m-0 list-none p-0">
 							<?php foreach ( $entry['posts'] as $post ) : ?>
 								<li class="mt-3 text-[15px] font-medium leading-snug" data-policy-item><a class="flex items-start gap-3 text-primary no-underline wrap-anywhere" href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>"><?php echo esc_html( get_the_title( $post->ID ) ); ?></a></li>

@@ -74,3 +74,6 @@
 	.balt-policy-detail:has(> [data-sidebar-dropdown]),
 	div:has(> [data-sidebar-dropdown]) { grid-template-rows: auto minmax(0, 1fr); }
 }
+
+/* Top-level policy markers, independent of viewport width. */
+.balt-policy-star { @apply mt-[3px] flex-[0_0_15px] text-center text-[15px] leading-[15px]; }
